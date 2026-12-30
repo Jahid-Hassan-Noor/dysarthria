@@ -1,0 +1,29 @@
+{
+  "annotation_counts_by_speaker": {
+    "F01": 228,
+    "F03": 1075,
+    "F04": 667,
+    "FC01": 294,
+    "FC02": 2176,
+    "FC03": 1908,
+    "M01": 739,
+    "M02": 766,
+    "M03": 800,
+    "M04": 652,
+    "M05": 573,
+    "MC01": 2141,
+    "MC02": 1112,
+    "MC03": 1655,
+    "MC04": 1608
+  },
+  "frozen_recordings": 17630,
+  "mapping_sha256": "43e2fc9a4ff0aa5cce6fee8a62df821048f9380557c20cebf8fb1fcb70a81a71",
+  "match_basis": "exact original speaker/session/microphone/utterance path identity",
+  "matched_recordings": 16394,
+  "mic_transcript_conflicts": 0,
+  "source_rows": 16394,
+  "source_sha256": "b07df83c13ce4a3f114dbf1d469419b234716974df1f83d6e1f2c44a0ac5cc47",
+  "source_url": "https://huggingface.co/datasets/jindaznb/np-torgo/resolve/c8727bcc236e546df3bc8551a67f71e1c1596408/torgo%20%281%29.csv",
+  "speakers": 15,
+  "unmatched_local_recordings": 1236
+}

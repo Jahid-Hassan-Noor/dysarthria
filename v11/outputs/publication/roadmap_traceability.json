@@ -1,0 +1,29 @@
+{
+  "figures": {
+    "fig14_roadmap_matching": {
+      "csv": "bc30b2db4c7bfa56c15a807d8f0768a96d88d56f59a304b705857ab630137753",
+      "pdf": "2b24b4a850784a030cfe86f4494562d8615ce27c1d057054da5f08ae81f860f5",
+      "png": "4ce134816f96e47ea777b8f16903f8f6d4abb86ea012bbe59c63a45b4984a1b7"
+    },
+    "fig15_roadmap_artifact_controls": {
+      "csv": "3b97ab631145fc05543c02fb4f1884835859193c84c2c0c2552816f5b7b773cc",
+      "pdf": "d5749d2ac77193651e7e3eef81b0615d5af0880255c6da72d0397ae8a391c1a1",
+      "png": "63188ba13d3a83bd252b104451269adbae845cbedf4cb980af5e2c2f06c28056"
+    },
+    "fig16_roadmap_mitigation": {
+      "csv": "86dd1bfc61ff1ff928e1e6d26ef14bd99cc52f8f76609c6109e4e0c7caa5ae82",
+      "pdf": "0cf035ff0d133517ccc3906ddd8c5ea487d53785c5d97bcc8cb18056bc8266ca",
+      "png": "3878256e8efd7ae063ebc5994f25dffb01f42ecce582b73d37bc788c05fb7456"
+    },
+    "fig17_roadmap_all_layers": {
+      "csv": "960b3a399c3c084fa2a07ac23d4ab241a4633407c9fef3bdc14f0f2280599946",
+      "pdf": "3d5e2ff8dea40178d6f8adc34b169be16162b45b209bc672beea094824b2bf5c",
+      "png": "0ecca14c6603f2e52911305ee1dab60f543d3e04ca940b77eaed2e4287c2453f"
+    },
+    "fig18_roadmap_training_size": {
+      "csv": "e06070351a6ffb2bd79cce9d38cce01aa198966c72c2f3875743f0f76e196d8d",
+      "pdf": "abe52aeaec16335d28843a105ed1c7c46a7ba9e6cf63868f61585d6c90542435",
+      "png": "dc2ceaf756b44c100486b9d81aa391f9b9f4517cd3beb262ca54572e3572911c"
+    }
+  }
+}

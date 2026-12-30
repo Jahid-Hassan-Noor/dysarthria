@@ -1,0 +1,80 @@
+experiment_id,applicable_models,evaluation_setting,priority,dependencies
+E01,M01-M14,"E01,E02,E03,E04",1,protocol and applicable model outputs
+E02,M01-M14,"E01,E02,E03,E04",1,protocol and applicable model outputs
+E03,M01-M14,"E01,E02,E03,E04",1,protocol and applicable model outputs
+E04,M01-M14,"E01,E02,E03,E04",1,protocol and applicable model outputs
+E06,M01-M14,"E01,E02,E03,E04",2,protocol and applicable model outputs
+E07,M01-M14,"E01,E02,E03,E04",2,protocol and applicable model outputs
+E08,M01-M14,"E01,E02,E03,E04",2,protocol and applicable model outputs
+E09,M13,"E01,E02,E03,E04",2,manifest and frozen partitions
+E10,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E11,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E12,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E13,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E14,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E15,"M01,M03,M05","E01,E02,E03,E04",2,protocol and applicable model outputs
+E16,M14,"E01,E02,E03,E04",2,manifest and frozen partitions
+E17,"M01,M03,M05","E01,E02,E03,E04",2,protocol and applicable model outputs
+E18,"M01,M03,M05","E01,E02,E03,E04",2,protocol and applicable model outputs
+E19,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E20,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E21,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E22,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E23,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E24,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E25,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E26,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E27,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E28,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E29,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E30,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E31,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E32,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E33,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E34,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E35,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E36,M13,"E01,E02,E03,E04",3,manifest and frozen partitions
+E37,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E38,M13,"E01,E02,E03,E04",3,manifest and frozen partitions
+E39,"M01,M03,M05","E01,E02,E03,E04",3,protocol and applicable model outputs
+E40,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E41,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E42,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E43,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E44,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E45,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E46,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E47,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E48,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E49,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E50,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E51,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E52,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E53,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E54,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E55,"M01,M03,M05","E01,E02,E03,E04",4,protocol and applicable model outputs
+E56,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E57,"M01,M03,M05",E02; E03 where channel available,5,protocol and applicable model outputs
+E58,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E59,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E60,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E61,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E62,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E63,"M01,M03,M05","E02,E03 (verified UA intelligibility only; severity independent)",5,protocol and applicable model outputs
+E64,"M01,M03,M05","E02,E03 (verified UA intelligibility only; severity independent)",5,protocol and applicable model outputs
+E65,"M01,M03,M05","E02,E03 (verified UA intelligibility only; severity independent)",5,protocol and applicable model outputs
+E66,M01-M14,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E67,M01-M14,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E68,M01-M14,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E69,M01-M14,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E70,M01-M14,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E71,"M01,M08,M09","E01,E02,E03,E04",5,protocol and applicable model outputs
+E72,M01-M06,"E01,E02,E03,E04",5,protocol and applicable model outputs
+E73,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E74,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E75,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E76,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E77,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E78,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E79,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs
+E80,"M01,M03,M05","E01,E02,E03,E04",5,protocol and applicable model outputs

@@ -1,0 +1,5 @@
+{
+  "code_sha256": "40a038a0fc2d5a814cfb99fc68d1f89cc558b2ca47a40f42cd38dfa18f9650e9",
+  "scope": "exploratory; source OOF calibration; matched mean and recording attention on fixed 10-recording bags; last-layer fixed random projection; historical channel prediction reanalysis",
+  "split_sha256": "c04e10d4e15a4c7c1307e11029ee33c5cedb003890dbb9b1f3c7db8ef1586380"
+}

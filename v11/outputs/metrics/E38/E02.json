@@ -1,0 +1,8 @@
+{
+  "n_speakers": 28,
+  "prediction_sha256": "78f4d67b9b75b8929241ff7343608025bf5e7383e01304dbd932c7ccc41787c3",
+  "predictions": "private/runs/E38/E02/22e15f8e77544e06aa8340e1be215eee9dc342a5c4f01d319018b9537fa8d606/predictions.csv",
+  "run_key": "22e15f8e77544e06aa8340e1be215eee9dc342a5c4f01d319018b9537fa8d606",
+  "seconds": 0.06407049999688752,
+  "validated": true
+}

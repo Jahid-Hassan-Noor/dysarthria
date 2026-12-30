@@ -1,0 +1,15 @@
+{
+ "version":"V11","status":"prospective for not-yet-run V11 analyses; historical data already exposed",
+ "unit":"physical speaker; repeated seeds are repeated measurements",
+ "primary_channel":"UA-Speech normalized M3; TORGO frozen array/head inventory",
+ "primary_metrics":["roc_auc","balanced_accuracy"],
+ "secondary_metrics":["accuracy","pr_auc","sensitivity","specificity","precision","f1","macro_f1","brier","ece","log_loss"],
+ "threshold":"maximize specificity subject to >=0.90 source inner OOF sensitivity, highest threshold breaks ties",
+ "fixed_baseline":"speaker summaries; train-only StandardScaler + balanced logistic C=1; uncalibrated",
+ "paired_bootstrap":"2000 diagnosis-stratified shared physical-speaker draws; mean seed AUC difference",
+ "equivalence":"blocked pending clinically justified prespecified margin; numerical matching is not equivalence",
+ "multiplicity":"initial V11 benchmark descriptive; no confirmatory p-values until hypothesis families and exchangeability are approved; planned Holm within families",
+ "representative_models_for_mechanisms":["M01","M03","M05"],"selection_basis":"pre-result architecture diversity and reviewer priorities",
+ "limitations":["43 people total, not recording-level independent samples","neither corpus untouched prospective validation","V9 HuBERT preprocessing differs","duration may encode legitimate clinical information","raw UA duration refers to normalized official release container","TORGO prompt index path-aligned only","active speech proxy is energy-based, not speech-verified"],
+ "factorial_interventions":{"constraint":"total = active speech + silence","planned_contrasts":["fix active and vary silence","fix total and trade active versus silence","sham equal-length processing","dose-response with alternative algorithm"]}
+}

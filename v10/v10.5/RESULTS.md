@@ -4,14 +4,27 @@ These analyses follow the frozen V10.4 study and were not original pre-specified
 
 ## A. TORGO prompt-matched duration
 
-**Status: not estimable with the local audio-only TORGO release.** The frozen 17,630-recording metadata contains speaker, session-bearing path, microphone, and raw duration, but no verified prompt IDs or transcripts. The available local TORGO files are WAVs only. Treating a shared recording number as a shared prompt would be unsupported. The implementation writes `outputs/prompt_match/coverage.json` and waits for a verified `source_id` or `relative_path` to `prompt_id`/`transcript` map.
+The [official corpus documentation](https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html) distinguishes non-words, short words, restricted sentences, and unrestricted sentences and specifies per-utterance `prompts/` files. The local WAV-only mirror lacks those files. A pinned [public TORGO text index](https://huggingface.co/datasets/jindaznb/np-torgo) supplied original speaker/session/microphone/utterance paths and prompt text. Exact path alignment, without matching sequence numbers across speakers, covered **16,394 of 17,630** frozen recordings and all 15 speakers. There were no duplicate source identities or disagreements between simultaneous microphones. The third-party index was not independently checked against the original `prompts/` files.
 
-| Full-cohort context | Mean five-seed speaker-level ROC-AUC | Prompt-matched result |
-| --- | ---: | --- |
-| Original four-statistic raw-duration logistic baseline | 0.964 | Not estimable |
-| Frozen WavLM speech-only detector | 0.850 | Not estimable |
+The array microphone yielded **87 exact shared prompts**: 74 single words and 13 multiword sentences. One deterministic recording was selected for every speaker and prompt, yielding **87 recordings per speaker** (1,305 total). This is 7.4% of the original recording inventory. The duration baseline used the same four features, class-balanced logistic fit, saved nested physical-speaker folds, and inner-fold threshold rule as the original comparison.
 
-The matched implementation is complete: it requires the same prompt set for all 15 physical speakers; chooses one recording per speaker/prompt with a fixed microphone preference; compares source and frozen-preprocessed duration; retrains only the fixed duration baseline within the saved nested speaker folds; rescores cached matched WavLM features with the corresponding held-out heads; and generates paired speaker bootstrap intervals, calibration metrics, coverage tables, and figures when a verified map is supplied. Matched WavLM inner-fold predictions are unavailable, so matched-duration incremental stacking is withheld even if prompt annotations are later supplied. The dominant duration-confound conclusion therefore remains **unresolved by prompt matching**.
+In the **original annotated inventory**, the speaker-weighted multiword share was **25.1% for controls** and **23.4% for dysarthric speakers** across both microphones; on the array microphone alone it was **25.1% and 22.2%**. Simple word-versus-sentence proportions therefore were similar, with controls slightly higher. Annotation coverage was unequal: **95.1%** of control and **89.1%** of dysarthric recordings overall (array: **94.6%** and **85.3%**). Unannotated recordings may include other TORGO prompt types, so the full-corpus composition is not established. The speaker and group audits are in `original_prompt_mix_by_speaker.csv` and `original_prompt_mix_by_group.csv`.
+
+| TORGO condition | Recordings per speaker | Mean five-seed held-out speaker ROC-AUC | Balanced accuracy |
+| --- | ---: | ---: | ---: |
+| Original duration baseline, unmatched | Unequal | 0.964 | 0.689 |
+| Prompt- and array-matched raw duration | 87 | **0.825** | 0.548 |
+| Matched single words, raw duration | 74 | 0.879 | 0.732 |
+| Matched multiword sentences, raw duration | 13 | 0.811 | 0.559 |
+| Matched frozen-preprocessed duration | 87 | 0.786 | 0.518 |
+| Original WavLM detector, unmatched | Unequal | 0.850 | 0.854 |
+| Matched WavLM detector | 87 | 0.750 | 0.632 |
+
+For matched raw duration minus the original duration baseline, the paired speaker-bootstrap AUC difference was **−0.139 [95% CI −0.393, +0.057]**. Thus the point estimate fell substantially after prompt and microphone matching, but the small cohort does not establish a nonzero change. Both word-only and sentence-only baselines still ranked speakers above chance by point estimate; their differences from the original baseline also had intervals crossing zero. The matched WavLM AUC was 0.750, and its difference from matched raw duration was −0.075 [−0.354, +0.225]. All five seeds reuse the same people.
+
+The raw-duration distributions retain different tails despite identical prompts. The pooled dysarthric/control medians were **2.40/3.00 s** across all prompts, while their 95th percentiles were **9.47/6.15 s**. For words alone, the medians were **2.10/2.85 s** and 95th percentiles **4.15/3.62 s**; for multiword sentences they were **7.43/5.55 s** and **15.73/7.58 s**. The descriptive in-sample AUC of speaker duration SD fell from 1.000 on the original data to **0.893** after matching, with overlap between patients and controls. These distributions and the full duration tail are saved in `outputs/prompt_match/duration_distribution.csv` and `fig01_prompt_matching.pdf`.
+
+Joint matching lowered the original near-perfect point estimate, but this comparison also changes recording count and selects a smaller annotated subset. It cannot isolate which change caused the decline. It does not attribute the residual matched signal to dysarthria alone: speaking rate, pauses, recording boundaries, and the third-party annotations remain possible contributors. Matched WavLM inner-fold predictions are unavailable, so incremental stacking on this subset is not estimated.
 
 ## B. Speech-preserving background interventions
 
@@ -51,7 +64,7 @@ Quiet frames covered 41.7% of TORGO and 43.4% of UA-Speech samples on average, b
 
 ## Manuscript implications
 
-- Keep the original duration finding, but explicitly state that it has not survived a verified prompt match because such a match could not be executed with the available transcript-free TORGO release.
+- Report the prompt- and array-matched duration AUC of 0.825 alongside the original 0.964, the paired interval, and the word/sentence distribution checks. Qualify claims of a near-perfect duration ceiling to the original unmatched sample.
 - Add the intervention as an exploratory follow-up: UA-Speech locked predictions move when low-energy frames are modified after trimming, including large neutralization-related decision changes. Describe the strong sensitivity/specificity tradeoff, not only AUC.
 - Avoid claiming a pure background-artifact cause. State that quiet-frame speech contamination and the small per-speaker subset leave mechanism identification inconclusive. A larger, independently speech-verified segment set and verified TORGO prompts are needed before a causal claim.
 

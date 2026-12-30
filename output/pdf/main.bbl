@@ -1,0 +1,298 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{darley1969differential}
+F.~L. Darley, A.~E. Aronson, J.~R. Brown, Differential diagnostic patterns of
+  dysarthria, Journal of Speech and Hearing Research 12~(2) (1969) 246--269.
+\newblock \href {https://doi.org/10.1044/jshr.1202.246}
+  {\path{doi:10.1044/jshr.1202.246}}.
+
+\bibitem{berisha2024responsible}
+V.~Berisha, J.~M. Liss, Responsible development of clinical speech {AI}:
+  Bridging the gap between clinical research and technology, npj Digital
+  Medicine 7 (2024) 208.
+\newblock \href {https://doi.org/10.1038/s41746-024-01199-1}
+  {\path{doi:10.1038/s41746-024-01199-1}}.
+
+\bibitem{rudzicz2012torgo}
+F.~Rudzicz, A.~K. Namasivayam, T.~Wolff, The {TORGO} database of acoustic and
+  articulatory speech from speakers with dysarthria, Language Resources and
+  Evaluation 46~(4) (2012) 523--541.
+\newblock \href {https://doi.org/10.1007/s10579-011-9145-0}
+  {\path{doi:10.1007/s10579-011-9145-0}}.
+
+\bibitem{kim2008uaspeech}
+H.~Kim, M.~Hasegawa-Johnson, A.~Perlman, J.~Gunderson, T.~S. Huang, K.~Watkin,
+  S.~Frame, Dysarthric speech database for universal access research, in: Proc.
+  Interspeech, 2008, pp. 1741--1744.
+\newblock \href {https://doi.org/10.21437/Interspeech.2008-480}
+  {\path{doi:10.21437/Interspeech.2008-480}}.
+
+\bibitem{baevski2020wav2vec}
+A.~Baevski, Y.~Zhou, A.~Mohamed, M.~Auli, wav2vec 2.0: A framework for
+  self-supervised learning of speech representations, in: Advances in Neural
+  Information Processing Systems, Vol.~33, 2020, pp. 12449--12460.
+
+\bibitem{hsu2021hubert}
+W.-N. Hsu, B.~Bolte, Y.-H.~H. Tsai, K.~Lakhotia, R.~Salakhutdinov, A.~Mohamed,
+  {HuBERT}: Self-supervised speech representation learning by masked prediction
+  of hidden units, IEEE/ACM Transactions on Audio, Speech, and Language
+  Processing 29 (2021) 3451--3460.
+\newblock \href {https://doi.org/10.1109/TASLP.2021.3122291}
+  {\path{doi:10.1109/TASLP.2021.3122291}}.
+
+\bibitem{chen2022wavlm}
+S.~Chen, C.~Wang, Z.~Chen, Y.~Wu, S.~Liu, Z.~Chen, J.~Li, N.~Kanda,
+  T.~Yoshioka, X.~Xiao, J.~Wu, L.~Zhou, S.~Ren, Y.~Qian, Y.~Qian, J.~Wu,
+  M.~Zeng, X.~Yu, F.~Wei, {WavLM}: Large-scale self-supervised pre-training for
+  full stack speech processing, IEEE Journal of Selected Topics in Signal
+  Processing 16~(6) (2022) 1505--1518.
+\newblock \href {https://doi.org/10.1109/JSTSP.2022.3188113}
+  {\path{doi:10.1109/JSTSP.2022.3188113}}.
+
+\bibitem{javanmardi2024pretrained}
+F.~Javanmardi, S.~R. Kadiri, P.~Alku, Pre-trained models for detection and
+  severity level classification of dysarthria from speech, Speech Communication
+  158 (2024) 103047.
+\newblock \href {https://doi.org/10.1016/j.specom.2024.103047}
+  {\path{doi:10.1016/j.specom.2024.103047}}.
+
+\bibitem{kapoor2023leakage}
+S.~Kapoor, A.~Narayanan, Leakage and the reproducibility crisis in
+  machine-learning-based science, Patterns 4~(9) (2023) 100804.
+\newblock \href {https://doi.org/10.1016/j.patter.2023.100804}
+  {\path{doi:10.1016/j.patter.2023.100804}}.
+
+\bibitem{joshy2022severity}
+A.~A. Joshy, R.~Rajan, Automated dysarthria severity classification: A study on
+  acoustic features and deep learning techniques, IEEE Transactions on Neural
+  Systems and Rehabilitation Engineering 30 (2022) 1147--1157.
+\newblock \href {https://doi.org/10.1109/TNSRE.2022.3169814}
+  {\path{doi:10.1109/TNSRE.2022.3169814}}.
+
+\bibitem{berisha2022reported}
+V.~Berisha, C.~Krantsevich, G.~Stegmann, S.~Hahn, J.~Liss, Are reported
+  accuracies in the clinical speech machine learning literature
+  overoptimistic?, in: Proc. Interspeech, 2022, pp. 2453--2457.
+\newblock \href {https://doi.org/10.21437/Interspeech.2022-691}
+  {\path{doi:10.21437/Interspeech.2022-691}}.
+
+\bibitem{cabitza2021external}
+F.~Cabitza, A.~Campagner, F.~Soares, L.~Garc{\'i}a~de Guadiana-Romualdo,
+  F.~Challa, A.~Sulejmani, M.~Seghezzi, A.~Carobene, The importance of being
+  external. methodological insights for the external validation of machine
+  learning models in medicine, Computer Methods and Programs in Biomedicine 208
+  (2021) 106288.
+\newblock \href {https://doi.org/10.1016/j.cmpb.2021.106288}
+  {\path{doi:10.1016/j.cmpb.2021.106288}}.
+
+\bibitem{botelho2022challenges}
+C.~Botelho, T.~Schultz, A.~Abad, I.~Trancoso, Challenges of using longitudinal
+  and cross-domain corpora on studies of pathological speech, in: Proc.
+  Interspeech, 2022, pp. 1921--1925.
+\newblock \href {https://doi.org/10.21437/Interspeech.2022-10995}
+  {\path{doi:10.21437/Interspeech.2022-10995}}.
+
+\bibitem{tjaden2004rate}
+K.~Tjaden, G.~E. Wilding, Rate and loudness manipulations in dysarthria:
+  Acoustic and perceptual findings, Journal of Speech, Language, and Hearing
+  Research 47~(4) (2004) 766--783.
+\newblock \href {https://doi.org/10.1044/1092-4388(2004/058)}
+  {\path{doi:10.1044/1092-4388(2004/058)}}.
+
+\bibitem{zech2018variable}
+J.~R. Zech, M.~A. Badgeley, M.~Liu, A.~B. Costa, J.~J. Titano, E.~K. Oermann,
+  Variable generalization performance of a deep learning model to detect
+  pneumonia in chest radiographs: A cross-sectional study, PLoS Medicine
+  15~(11) (2018) e1002683.
+\newblock \href {https://doi.org/10.1371/journal.pmed.1002683}
+  {\path{doi:10.1371/journal.pmed.1002683}}.
+
+\bibitem{degrave2021shortcuts}
+A.~J. DeGrave, J.~D. Janizek, S.-I. Lee, {AI} for radiographic {COVID-19}
+  detection selects shortcuts over signal, Nature Machine Intelligence 3 (2021)
+  610--619.
+\newblock \href {https://doi.org/10.1038/s42256-021-00338-7}
+  {\path{doi:10.1038/s42256-021-00338-7}}.
+
+\bibitem{geirhos2020shortcut}
+R.~Geirhos, J.-H. Jacobsen, C.~Michaelis, R.~Zemel, W.~Brendel, M.~Bethge,
+  F.~A. Wichmann, Shortcut learning in deep neural networks, Nature Machine
+  Intelligence 2 (2020) 665--673.
+\newblock \href {https://doi.org/10.1038/s42256-020-00257-z}
+  {\path{doi:10.1038/s42256-020-00257-z}}.
+
+\bibitem{schu2023torgo}
+G.~Schu, P.~Janbakhshi, I.~Kodrasi, On using the {UA-Speech} and {TORGO}
+  databases to validate automatic dysarthric speech classification approaches,
+  in: Proc. IEEE International Conference on Acoustics, Speech and Signal
+  Processing (ICASSP), 2023, pp. 1--5.
+\newblock \href {https://doi.org/10.1109/ICASSP49357.2023.10095981}
+  {\path{doi:10.1109/ICASSP49357.2023.10095981}}.
+
+\bibitem{wihlborg2026evaluating}
+L.~Wihlborg, J.~Goodall, D.~Wheatley, J.~J. Webber, J.~Tam, C.~Weaver, S.~Pal,
+  S.~Chandran, S.~Seth, O.~Watts, C.~Valentini-Botinhao, Evaluating pretrained
+  speech embedding systems for dysarthria detection across heterogenous
+  datasets, in: Proc. IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP), 2026, pp. 14952--14956.
+\newblock \href {https://doi.org/10.1109/ICASSP55912.2026.11462994}
+  {\path{doi:10.1109/ICASSP55912.2026.11462994}}.
+
+\bibitem{liu2024cleverhans}
+Y.-L. Liu, R.~Feng, J.-H. Yuan, Z.-H. Ling, Clever {Hans} effect found in
+  automatic detection of {Alzheimer's} disease through speech, in: Proc.
+  Interspeech 2024, 2024, pp. 2435--2439.
+\newblock \href {https://doi.org/10.21437/Interspeech.2024-1018}
+  {\path{doi:10.21437/Interspeech.2024-1018}}.
+
+\bibitem{brown2023shortcut}
+A.~Brown, N.~Tomasev, J.~Freyberg, Y.~Liu, A.~Karthikesalingam, J.~Schrouff,
+  Detecting shortcut learning for fair medical {AI} using shortcut testing,
+  Nature Communications 14 (2023) 4314.
+\newblock \href {https://doi.org/10.1038/s41467-023-39902-7}
+  {\path{doi:10.1038/s41467-023-39902-7}}.
+
+\bibitem{belinkov2022probing}
+Y.~Belinkov, Probing classifiers: Promises, shortcomings, and advances,
+  Computational Linguistics 48~(1) (2022) 207--219.
+\newblock \href {https://doi.org/10.1162/coli_a_00422}
+  {\path{doi:10.1162/coli_a_00422}}.
+
+\bibitem{elazar2021amnesic}
+Y.~Elazar, S.~Ravfogel, A.~Jacovi, Y.~Goldberg, Amnesic probing: Behavioral
+  explanation with amnesic counterfactuals, Transactions of the Association for
+  Computational Linguistics 9 (2021) 160--175.
+\newblock \href {https://doi.org/10.1162/tacl_a_00359}
+  {\path{doi:10.1162/tacl_a_00359}}.
+
+\bibitem{pencina2008evaluating}
+M.~J. Pencina, R.~B. D'Agostino, Sr., R.~B. D'Agostino, Jr., R.~S. Vasan,
+  Evaluating the added predictive ability of a new marker: From area under the
+  {ROC} curve to reclassification and beyond, Statistics in Medicine 27~(2)
+  (2008) 157--172.
+\newblock \href {https://doi.org/10.1002/sim.2929}
+  {\path{doi:10.1002/sim.2929}}.
+
+\bibitem{yang2022torchaudio}
+Y.-Y. Yang, M.~Hira, Z.~Ni, A.~Astafurov, C.~Chen, C.~Puhrsch, D.~Pollack,
+  D.~Genzel, D.~Greenberg, E.~Z. Yang, J.~Lian, J.~Hwang, J.~Chen,
+  P.~Goldsborough, S.~Narenthiran, S.~Watanabe, S.~Chintala,
+  V.~Quenneville-B{\'e}lair, {TorchAudio}: Building blocks for audio and speech
+  processing, in: Proc. IEEE International Conference on Acoustics, Speech and
+  Signal Processing (ICASSP), 2022, pp. 6982--6986.
+\newblock \href {https://doi.org/10.1109/ICASSP43922.2022.9747236}
+  {\path{doi:10.1109/ICASSP43922.2022.9747236}}.
+
+\bibitem{xiong2025mitigating}
+Y.~Xiong, V.~Berisha, J.~Liss, C.~Chakrabarti, Mitigating overfitting during
+  speech foundation model fine-tuning: Applications to dysarthric speech
+  detection, in: Proc. Interspeech, 2025, pp. 2133--2137.
+\newblock \href {https://doi.org/10.21437/Interspeech.2025-567}
+  {\path{doi:10.21437/Interspeech.2025-567}}.
+
+\bibitem{ilse2018attention}
+M.~Ilse, J.~M. Tomczak, M.~Welling, Attention-based deep multiple instance
+  learning, in: Proc. 35th International Conference on Machine Learning (ICML),
+  Vol.~80 of Proceedings of Machine Learning Research, 2018, pp. 2127--2136.
+
+\bibitem{loshchilov2019adamw}
+I.~Loshchilov, F.~Hutter, Decoupled weight decay regularization, International
+  Conference on Learning Representations (ICLR) (2019).
+
+\bibitem{varma2006bias}
+S.~Varma, R.~Simon, Bias in error estimation when using cross-validation for
+  model selection, BMC Bioinformatics 7 (2006) 91.
+\newblock \href {https://doi.org/10.1186/1471-2105-7-91}
+  {\path{doi:10.1186/1471-2105-7-91}}.
+
+\bibitem{flanagan1966phase}
+J.~L. Flanagan, R.~M. Golden, Phase vocoder, Bell System Technical Journal
+  45~(9) (1966) 1493--1509.
+\newblock \href {https://doi.org/10.1002/j.1538-7305.1966.tb01706.x}
+  {\path{doi:10.1002/j.1538-7305.1966.tb01706.x}}.
+
+\bibitem{mcfee2015librosa}
+B.~McFee, C.~Raffel, D.~Liang, D.~P.~W. Ellis, M.~McVicar, E.~Battenberg,
+  O.~Nieto, librosa: Audio and music signal analysis in {Python}, in: Proc.
+  14th Python in Science Conference, 2015, pp. 18--25.
+\newblock \href {https://doi.org/10.25080/Majora-7b98e3ed-003}
+  {\path{doi:10.25080/Majora-7b98e3ed-003}}.
+
+\bibitem{alsayegh2025benchmarking}
+A.~Alsayegh, T.~Masood, Benchmarking commercial speech recognition and
+  multimodal large language models on dysarthric speech: Severity-stratified
+  baselines and architecture-specific prompting effects, International Journal
+  of Intelligent Systems 2026~(1) (2026) 6065038.
+\newblock \href {https://doi.org/10.1155/int/6065038}
+  {\path{doi:10.1155/int/6065038}}.
+
+\bibitem{wu2025dars}
+M.~Wu, X.~Liu, J.~Fan, H.~Tang, Y.~Zhang, Y.~Zhang, {DARS}: Dysarthria-aware
+  rhythm-style synthesis for {ASR} enhancement, in: Proc. Asia Pacific Signal
+  and Information Processing Association Annual Summit and Conference (APSIPA
+  ASC), 2025, pp. 1104--1109.
+\newblock \href {https://doi.org/10.1109/APSIPAASC65261.2025.11249129}
+  {\path{doi:10.1109/APSIPAASC65261.2025.11249129}}.
+
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, K.~Q. Weinberger, On calibration of modern neural
+  networks, in: Proc. International Conference on Machine Learning (ICML),
+  2017, pp. 1321--1330.
+
+\bibitem{field2007bootstrap}
+C.~A. Field, A.~H. Welsh, Bootstrapping clustered data, Journal of the Royal
+  Statistical Society: Series B (Statistical Methodology) 69~(3) (2007)
+  369--390.
+\newblock \href {https://doi.org/10.1111/j.1467-9868.2007.00593.x}
+  {\path{doi:10.1111/j.1467-9868.2007.00593.x}}.
+
+\bibitem{hanley1982auc}
+J.~A. Hanley, B.~J. McNeil, The meaning and use of the area under a receiver
+  operating characteristic ({ROC}) curve, Radiology 143~(1) (1982) 29--36.
+\newblock \href {https://doi.org/10.1148/radiology.143.1.7063747}
+  {\path{doi:10.1148/radiology.143.1.7063747}}.
+
+\bibitem{han2022sounds}
+J.~Han, T.~Xia, D.~Spathis, E.~Bondareva, C.~Brown, J.~Chauhan, T.~Dang,
+  A.~Grammenos, A.~Hasthanasombat, A.~Floto, P.~Cicuta, C.~Mascolo, Sounds of
+  {COVID-19}: Exploring realistic performance of audio-based digital testing,
+  npj Digital Medicine 5 (2022) 16.
+\newblock \href {https://doi.org/10.1038/s41746-021-00553-x}
+  {\path{doi:10.1038/s41746-021-00553-x}}.
+
+\bibitem{driedger2016review}
+J.~Driedger, M.~M{\"u}ller, A review of time-scale modification of music
+  signals, Applied Sciences 6~(2) (2016) 57.
+\newblock \href {https://doi.org/10.3390/app6020057}
+  {\path{doi:10.3390/app6020057}}.
+
+\bibitem{coppock2024audio}
+H.~Coppock, G.~Nicholson, I.~Kiskin, V.~Koutra, K.~Baker, J.~Budd, R.~Payne,
+  E.~Karoune, D.~Hurley, A.~Titcomb, et~al., Audio-based {AI} classifiers show
+  no evidence of improved {COVID-19} screening over simple symptoms checkers,
+  Nature Machine Intelligence 6 (2024) 229--242.
+\newblock \href {https://doi.org/10.1038/s42256-023-00773-8}
+  {\path{doi:10.1038/s42256-023-00773-8}}.
+
+\bibitem{hires2023parkinson}
+M.~Hire{\v{s}}, P.~Drot{\'a}r, N.~D. Pah, Q.~C. Ngo, D.~K. Kumar, On the
+  inter-dataset generalization of machine learning approaches to {Parkinson's}
+  disease detection from voice, International Journal of Medical Informatics
+  179 (2023) 105237.
+\newblock \href {https://doi.org/10.1016/j.ijmedinf.2023.105237}
+  {\path{doi:10.1016/j.ijmedinf.2023.105237}}.
+
+\bibitem{collins2024tripodai}
+G.~S. Collins, K.~G.~M. Moons, P.~Dhiman, R.~D. Riley, A.~L. Beam,
+  B.~Van~Calster, et~al., {TRIPOD+AI} statement: updated guidance for reporting
+  clinical prediction models that use regression or machine learning methods,
+  BMJ 385 (2024) e078378.
+\newblock \href {https://doi.org/10.1136/bmj-2023-078378}
+  {\path{doi:10.1136/bmj-2023-078378}}.
+
+\end{thebibliography}

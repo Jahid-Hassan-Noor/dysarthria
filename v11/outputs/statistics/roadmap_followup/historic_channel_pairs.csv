@@ -1,0 +1,8 @@
+channel,scope,reference_people,delta,lower,upper,n_speakers,draws,mean_absolute_probability_change
+M2,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,0.024615384615384612,-0.01846153846153846,0.1031153846153844,23,2000,0.0441571138253
+M3,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,0.0,0.0,0.0,28,2000,0.0
+M4,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,-0.08284023668639054,-0.2165680473372781,0.0,26,2000,0.07352472178242536
+M5,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,0.0041025641025641026,-0.024615384615384615,0.03692307692307692,28,2000,0.07518191895950202
+M6,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,0.008205128205128205,-0.02153846153846154,0.04307692307692308,28,2000,0.09248602758558006
+M7,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,-0.019487179487179485,-0.06871794871794872,0.0010256410256410254,28,2000,0.035533083277699454
+M8,"historical locked V10 reanalysis; paired available speakers, not new extraction",28,-0.10989010989010989,-0.24068681318681318,-0.016456043956044105,27,2000,0.11664445719415113

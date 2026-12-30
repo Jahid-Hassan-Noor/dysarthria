@@ -1,0 +1,17 @@
+setting,algorithm,rate,mean_abs_effect,mean_abs_roundtrip,artifact_gate_pass,interpretation
+E01,pv,0.8,0.08459387068066197,0.1783207713021854,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E01,pv,1.25,0.0874890845275584,0.17044430555935405,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E01,wsola,0.8,0.021190947388755668,0.02677827917237843,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E01,wsola,1.25,0.025547570234832496,0.04919801423292102,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E02,pv,0.8,0.0007072662787545433,0.001537238033642688,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E02,pv,1.25,0.0005433893810277622,0.001278207680868813,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E02,wsola,0.8,0.00011656443684925275,0.00017507808130211498,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E02,wsola,1.25,0.00017567750259680652,0.00020179041572002915,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E03,pv,0.8,0.1064442832368882,0.2117470580980039,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E03,pv,1.25,0.0829827067713264,0.20182292171685562,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E03,wsola,0.8,0.009138179798476581,0.01267972428598327,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E03,wsola,1.25,0.0127102909204551,0.014956897774306662,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E04,pv,0.8,0.04776416574478219,0.06103822247962628,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E04,pv,1.25,0.04570918848838221,0.07483253520645818,False,descriptive probability-shift gate only; independent speech/pitch verification absent
+E04,wsola,0.8,0.008295494637694818,0.008211363655518392,True,descriptive probability-shift gate only; independent speech/pitch verification absent
+E04,wsola,1.25,0.012671192574169411,0.01663017628547502,False,descriptive probability-shift gate only; independent speech/pitch verification absent

@@ -1,0 +1,73 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Held-out speaker probabilities}{2}{section.1}\protected@file@percent }
+\newlabel{sec:probs}{{S1}{2}{Held-out speaker probabilities}{section.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Held-out speaker probabilities $P(\text  {dysarthria})$ by seed. Stratum: corpus severity label (TORGO) or intelligibility category and percentage (UA-Speech).\relax }}{2}{table.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:probs}{{S1}{2}{Held-out speaker probabilities $P(\text {dysarthria})$ by seed. Stratum: corpus severity label (TORGO) or intelligibility category and percentage (UA-Speech).\relax }{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S1}{\ignorespaces TORGO held-out speaker probabilities by seed, with the corpus severity label of each dysarthric speaker. Boxed cells: errors at the fold's inner-selected threshold. Control MC04 is misclassified in four seeds and the moderately affected F03 in three.\relax }}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:heatT}{{S1}{3}{TORGO held-out speaker probabilities by seed, with the corpus severity label of each dysarthric speaker. Boxed cells: errors at the fold's inner-selected threshold. Control MC04 is misclassified in four seeds and the moderately affected F03 in three.\relax }{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S2}{\ignorespaces UA-Speech M3 speaker probabilities from the five locked TORGO models, with the intelligibility category and percentage of each dysarthric speaker. Boxed cells: errors at the seed's locked threshold. All 21 errors are dysarthric speakers of mid or high intelligibility.\relax }}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:heatU}{{S2}{3}{UA-Speech M3 speaker probabilities from the five locked TORGO models, with the intelligibility category and percentage of each dysarthric speaker. Boxed cells: errors at the seed's locked threshold. All 21 errors are dysarthric speakers of mid or high intelligibility.\relax }{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Training and representation diagnostics}{3}{section.2}\protected@file@percent }
+\newlabel{sec:training}{{S2}{3}{Training and representation diagnostics}{section.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S3}{\ignorespaces Training loss (binary cross-entropy) and inner-validation loss (speaker log-loss) of the 75 nested inner fits (5 seeds $\times $ 5 outer $\times $ 3 inner folds; thin lines) and their mean (thick line). Right: fits still training at each epoch; later-epoch means include only these fits.\relax }}{3}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:train}{{S3}{3}{Training loss (binary cross-entropy) and inner-validation loss (speaker log-loss) of the 75 nested inner fits (5 seeds $\times $ 5 outer $\times $ 3 inner folds; thin lines) and their mean (thick line). Right: fits still training at each epoch; later-epoch means include only these fits.\relax }{figure.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S4}{\ignorespaces Epochs selected by early stopping in the 75 inner fits and used by the 25 outer final fits (points: fits; boxes: interquartile range and median). The best inner epoch ranged from 1 to 40 (median 16) and reached the 40-epoch limit in four fits, so the limit may have constrained those fits. Final fits used 5--39 epochs (median 12).\relax }}{4}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:epochs}{{S4}{4}{Epochs selected by early stopping in the 75 inner fits and used by the 25 outer final fits (points: fits; boxes: interquartile range and median). The best inner epoch ranged from 1 to 40 (median 16) and reached the 40-epoch limit in four fits, so the limit may have constrained those fits. Final fits used 5--39 epochs (median 12).\relax }{figure.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S5}{\ignorespaces Calibration on TORGO after averaging each speaker's probability over the five seeds (exploratory). (a) Reliability diagram with equal-count bins (three speakers per bin); dashed line: perfect calibration. (b) Seed-mean probabilities by diagnosis.\relax }}{4}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:calib}{{S5}{4}{Calibration on TORGO after averaging each speaker's probability over the five seeds (exploratory). (a) Reliability diagram with equal-count bins (three speakers per bin); dashed line: perfect calibration. (b) Seed-mean probabilities by diagnosis.\relax }{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Microphone channels, utterance budget and matched prompts}{5}{section.3}\protected@file@percent }
+\newlabel{sec:channels}{{S3}{5}{Microphone channels, utterance budget and matched prompts}{section.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces UA-Speech channels scored by the locked TORGO models (five-seed means; accuracy as mean $\pm $ SD). All: every available recording. Matched: the 17{,}553 recordings of the 23 speakers that are present on every channel.\relax }}{5}{table.caption.7}\protected@file@percent }
+\newlabel{tab:channels}{{S2}{5}{UA-Speech channels scored by the locked TORGO models (five-seed means; accuracy as mean $\pm $ SD). All: every available recording. Matched: the 17{,}553 recordings of the 23 speakers that are present on every channel.\relax }{table.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Utterance budget: speakers scored from a random subset of their recordings. Accuracy: mean $\pm $ SD over seeds; ROC-AUC: mean over seeds and draws.\relax }}{5}{table.caption.8}\protected@file@percent }
+\newlabel{tab:budget}{{S3}{5}{Utterance budget: speakers scored from a random subset of their recordings. Accuracy: mean $\pm $ SD over seeds; ROC-AUC: mean over seeds and draws.\relax }{table.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S6}{\ignorespaces UA-Speech M3 with matched prompts: seed-mean probability of 25 speakers on all their recordings ($x$) and on the 306 prompts recorded by all of them ($y$), with the locked models and thresholds. Seven of 125 speaker--seed decisions changed. Three speakers whose transcripts did not support matching are omitted.\relax }}{6}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:matched}{{S6}{6}{UA-Speech M3 with matched prompts: seed-mean probability of 25 speakers on all their recordings ($x$) and on the 306 prompts recorded by all of them ($y$), with the locked models and thresholds. Seven of 125 speaker--seed decisions changed. Three speakers whose transcripts did not support matching are omitted.\relax }{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S4}Duration control and incremental value}{6}{section.4}\protected@file@percent }
+\newlabel{sec:duration}{{S4}{6}{Duration control and incremental value}{section.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S7}{\ignorespaces Median recording duration per speaker versus seed-mean detector probability (whiskers: range over five seeds). (a) TORGO held-out speakers. (b) UA-Speech M3 with the locked models.\relax }}{7}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:durscore}{{S7}{7}{Median recording duration per speaker versus seed-mean detector probability (whiskers: range over five seeds). (a) TORGO held-out speakers. (b) UA-Speech M3 with the locked models.\relax }{figure.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Speaker-level duration statistics on TORGO from raw recording durations (seconds). Short: fraction of recordings shorter than 0.5\nobreakspace  {}s.\relax }}{7}{table.caption.11}\protected@file@percent }
+\newlabel{tab:durfeat}{{S4}{7}{Speaker-level duration statistics on TORGO from raw recording durations (seconds). Short: fraction of recordings shorter than 0.5~s.\relax }{table.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Per-seed paired comparison on TORGO held-out speakers: reference detector versus duration-only classifier, each at its own inner-selected threshold. Paired speaker-bootstrap 95\% intervals of the mean differences (10{,}000 resamples, one draw shared across seeds): ROC-AUC $-0.304$ to 0.054; balanced accuracy $-0.018$ to 0.336.\relax }}{7}{table.caption.12}\protected@file@percent }
+\newlabel{tab:durpair}{{S5}{7}{Per-seed paired comparison on TORGO held-out speakers: reference detector versus duration-only classifier, each at its own inner-selected threshold. Paired speaker-bootstrap 95\% intervals of the mean differences (10{,}000 resamples, one draw shared across seeds): ROC-AUC $-0.304$ to 0.054; balanced accuracy $-0.018$ to 0.336.\relax }{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces Secondary exploratory incremental-value analysis over the four duration statistics on TORGO (leave-one-speaker-out stacking; five-seed means). Difference: with minus without the detector, with 95\% speaker-bootstrap interval.\relax }}{8}{table.caption.13}\protected@file@percent }
+\newlabel{tab:increment}{{S6}{8}{Secondary exploratory incremental-value analysis over the four duration statistics on TORGO (leave-one-speaker-out stacking; five-seed means). Difference: with minus without the detector, with 95\% speaker-bootstrap interval.\relax }{table.caption.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S5}Test-time speaking-rate intervention}{8}{section.5}\protected@file@percent }
+\newlabel{sec:rate}{{S5}{8}{Test-time speaking-rate intervention}{section.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Discrimination and locked-threshold decisions by condition (five-seed means; 95\% speaker-bootstrap intervals). ROC-AUC values are from the pre-specified analysis; their intervals, sensitivity and specificity are exploratory. Cropped: recordings longer than 12\nobreakspace  {}s after stretching.\relax }}{9}{table.caption.14}\protected@file@percent }
+\newlabel{tab:ratecond}{{S7}{9}{Discrimination and locked-threshold decisions by condition (five-seed means; 95\% speaker-bootstrap intervals). ROC-AUC values are from the pre-specified analysis; their intervals, sensitivity and specificity are exploratory. Cropped: recordings longer than 12~s after stretching.\relax }{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S6}Follow-up analyses}{9}{section.6}\protected@file@percent }
+\newlabel{sec:followup}{{S6}{9}{Follow-up analyses}{section.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S8}{\ignorespaces Follow-up analyses on TORGO (five-seed means; 95\% speaker-bootstrap intervals in brackets).\relax }}{10}{table.caption.15}\protected@file@percent }
+\newlabel{tab:followup}{{S8}{10}{Follow-up analyses on TORGO (five-seed means; 95\% speaker-bootstrap intervals in brackets).\relax }{table.caption.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S9}{\ignorespaces Follow-up analyses by seed (ROC-AUC). Spread subset: 50 recordings per speaker of 1--6\nobreakspace  {}s; the unprocessed input and the rate-1.0 pass gave identical results.\relax }}{10}{table.caption.16}\protected@file@percent }
+\newlabel{tab:followupseed}{{S9}{10}{Follow-up analyses by seed (ROC-AUC). Spread subset: 50 recordings per speaker of 1--6~s; the unprocessed input and the rate-1.0 pass gave identical results.\relax }{table.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S7}TORGO prompt- and microphone-matched duration}{11}{section.7}\protected@file@percent }
+\newlabel{sec:torgoprompt}{{S7}{11}{TORGO prompt- and microphone-matched duration}{section.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S10}{\ignorespaces TORGO prompt-matched speaker ROC-AUC by seed. Original rows use the unmatched inventory; matched rows use the array microphone and identical prompts for every speaker.\relax }}{11}{table.caption.17}\protected@file@percent }
+\newlabel{tab:torgopromptseed}{{S10}{11}{TORGO prompt-matched speaker ROC-AUC by seed. Original rows use the unmatched inventory; matched rows use the array microphone and identical prompts for every speaker.\relax }{table.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S11}{\ignorespaces Original TORGO prompt-type composition in the path-aligned public text index. Multiword share is the mean of physical-speaker fractions, so speakers have equal weight within diagnosis. Coverage is the fraction of all frozen WAV records with a text annotation.\relax }}{12}{table.caption.18}\protected@file@percent }
+\newlabel{tab:torgomix}{{S11}{12}{Original TORGO prompt-type composition in the path-aligned public text index. Multiword share is the mean of physical-speaker fractions, so speakers have equal weight within diagnosis. Coverage is the fraction of all frozen WAV records with a text annotation.\relax }{table.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {S8}{\ignorespaces Prompt- and microphone-matched TORGO duration analysis. (a) Each point is a seed's held-out physical-speaker ROC-AUC; bars mark means. (b) Empirical cumulative distributions of raw recording duration on all 87 shared array-microphone prompts, showing the full upper tail. Original rows in panel (a) use unequal numbers of recordings per speaker.\relax }}{12}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:torgoprompt}{{S8}{12}{Prompt- and microphone-matched TORGO duration analysis. (a) Each point is a seed's held-out physical-speaker ROC-AUC; bars mark means. (b) Empirical cumulative distributions of raw recording duration on all 87 shared array-microphone prompts, showing the full upper tail. Original rows in panel (a) use unequal numbers of recordings per speaker.\relax }{figure.caption.19}{}}
+\gdef \@abspage@last{12}

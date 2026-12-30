@@ -1,0 +1,361 @@
+==== v7/README.md
+# Dysarthria V7 methodology repair
+
+Open `dysarthria_v7_methodology_fixed.ipynb` from the project root. Its first 112 cells are the original V6 notebook, including the historical V6 results. Run only the appended V7 section in a fresh project environment. The appendix imports `v7.methodology`, `v7.external`, and `v7.figures`; all new outputs are under `v7/outputs`.
+
+For a resumable command-line run from the project root:
+
+```sh
+.venv/bin/python -m v7.run_v7
+```
+
+The TORGO mapping audit is `outputs/torgo_physical_speaker_mapping_audit.csv`; exact grouped speaker membership is saved in each seed/fold `split_manifest.json`. Five all-TORGO deployment checkpoints are in `outputs/deployment_seed42` through `outputs/deployment_seed46`. Their thresholds and calibration parameters are TORGO-derived and locked before official UASpeech inference.
+
+The earlier V7 external result is the five deployment-checkpoint zero-shot evaluation on prespecified UASpeech M3. `outputs/official_per_seed_metrics.csv` and `outputs/official_five_seed_mean_speaker_cluster_ci.csv` contain its per-seed and physical-speaker summaries. These results predate the full corrected comparison and are historical until final TORGO model selection. `outputs/official_zero_shot_audit.json` records source hashes and the absence of UASpeech training, fine-tuning, threshold selection, calibration, or model selection.
+
+TORGO calibration diagnostics are split into `outputs/torgo_grouped_validation_calibration_comparison.csv` for the inner OOF scores used to fit temperature and `outputs/torgo_outer_calibration_comparison.csv` for untouched outer-test speakers. Use the latter to assess calibration transfer without fitting-data optimism.
+
+The direct TORGO-versus-UASpeech figures instead use the same prespecified outer-fold-0 TORGO checkpoint on both corpora for each seed. The exact pairs and checkpoint hashes are in `outputs/paired_identical_checkpoint_metrics.csv`. These paired-fold figures are separate from the primary all-TORGO deployment-model evaluation; do not combine their estimates as if they were one model fit. An exploratory seed-only comparison with nonidentical fits is retained under `outputs/historical_mismatched_seed_comparison` for audit history and is excluded from publication figures.
+
+The historical V7 figure index is `outputs/publication_figure_index.csv`. Its 17 rows include 16 topics plus a diagnostic log-scale probability view labeled Figure 7b. Every figure is in `outputs/publication_figures` as a 300-DPI PNG and vector PDF. These are pre-correction figures and are excluded from the corrected figure gate. The earlier printed summary is in `outputs/final_master_report.txt`.
+
+## Corrected research extension (in the same V7 notebook)
+
+The final cells of `dysarthria_v7_methodology_fixed.ipynb` contain the current corrected research work. Earlier V6 and V7 outputs remain historical evidence. `v7.corrected_analysis` writes additive `outputs/v7_*` files and never replaces existing checkpoints or results.
+
+`outputs/v7_pooled_oof_torgo_predictions.csv` contains the original V7 physical-speaker-safe outer predictions, checked against every split manifest and checkpoint. `outputs/v7_pooled_oof_torgo_speakers.csv`, `outputs/v7_pooled_oof_speaker_metrics.csv`, `outputs/v7_pooled_oof_mean_sd.csv`, and `outputs/v7_pooled_oof_speaker_cluster_ci.csv` derive from those predictions. Each of 15 TORGO speakers appears in exactly one outer-test fold per seed.
+
+`outputs/v7_corrected_threshold_policy_validation_summary.csv` compares the four prespecified policies using grouped TORGO validation. `outputs/v7_corrected_threshold_policy_outer_metrics.csv` and its summary report their held-out sensitivity analysis. The sensitivity-constrained policy remains primary throughout; these test-set comparisons never choose an external threshold.
+`outputs/v7_corrected_fold_subgroup_metrics.csv` keeps one-class fold ROC-AUC as missing, and `outputs/v7_corrected_valid_fold_subgroup_summary.csv` averages only folds containing both diagnoses. The four gender-by-diagnosis physical-speaker counts are in the pooled subgroup file.
+
+The original V7 checkpoint bundles did not save per-epoch inner-fold histories. The completed replay recorded all 75 grouped inner histories in new files. `outputs/v7_convergence_summary.csv` and `outputs/v7_training_budget_decision.json` show that the 20-epoch maximum was not reached, though many validation curves remain unstable. The controlled session-versus-physical split diagnostic is complete across five seeds; `outputs/v7_split_protocol_per_seed_metrics.csv`, `outputs/v7_split_protocol_comparison.csv`, and `outputs/v7_split_protocol_paper_table.csv` retain its results and signed protocol difference. The session arm is a diagnostic, not a primary estimate. `outputs/v7_final_research_audit.json` is evidence gated and reports `NO` for any requested experiment or final figure set that has not actually finished.
+
+The completed SVM/RF/stacking rerun is saved in `outputs/v7_corrected_classical_predictions.csv` and `outputs/v7_corrected_classical_metrics.csv`. All 75 classical training-only grouped inner OOF files have been backfilled and indexed in `outputs/v7_corrected_classical_inner_oof_index.csv`; each is checked against its untouched outer-test fold. `outputs/v7_interim_physical_speaker_baseline_results.csv` adds the existing V7 Stream-1 pooled estimate for a clearly marked four-model interim comparison. It is not the requested final seven-model table. `outputs/v7_corrected_classical_calibration_comparison.csv` preserves both raw and temperature-scaled outer-test results. The `outputs/v7_corrected_publication_figures` directory contains only figures traceable to the corrected files listed in its index; the audit withholds a final-figure PASS until all requested figure topics exist.
+
+The notebook's corrected architecture cell calls `v7.architecture_ablation` on the same V7 physical-speaker folds. Its four candidates use one matched cached-feature augmentation and the same supervised epoch/sample cap. This is a fresh, TORGO-only matched ablation; it does not relabel the older waveform-augmented Stream-1 fits. The full dual-stream candidate additionally receives training-speaker-only contrastive pretraining, so its total optimization steps are higher by design and this difference is disclosed in the audit. Dual-stream pretraining checkpoints and histories are resumable and stay within `v7/outputs`. The architecture comparison remains incomplete until all four candidates and five seeds have actual prediction files.
+
+The V7 Stream-1 deployment model is prespecified for external evaluation; the architecture ablation describes alternatives without selecting an external model from UASpeech outcomes. `outputs/v7_final_model_lock.json` records all five TORGO-only checkpoint hashes, temperatures, and thresholds. `v7.final_official` performs fresh inference with those frozen checkpoints and existing official UASpeech metadata/channel protocol, writing new `v7_final_official_*` prediction, metric, CI, matched-channel, and zero-shot audit files while preserving every historical external file.
+
+The official corpus was already evaluated in historical V7. The new final files document a reproducibility rerun of the same frozen deployment models, not a newly acquired prospective external cohort. No UASpeech labels are used for training, fine-tuning, calibration, threshold selection, architecture choice, or budget changes.
+`outputs/v7_final_official_historical_reproduction.csv` compares every one of the 35 channel-by-seed fresh prediction sets with the preserved historical files and records the maximum absolute difference.
+
+`outputs/v7_result_traceability_audit.json` is regenerated from saved prediction, metric, table, and figure files. A `PASS` means the numerical metric rows were recomputed from their prediction files and each figure has the source files named in its index; `INCOMPLETE` means the corresponding experiment has not yet finished.
+
+After the architecture run is complete, `python -m v7.materialize_corrected_notebook_outputs` executes only the appended corrected cells and writes their outputs back into this same notebook. It checks that the first 123 historical cells are unchanged as notebook data before writing. The saved corrected CSVs and checkpoint files are the sources for the displayed tables and figures.
+==== v8/README.md
+# Dysarthria V8 research notebook
+
+Additional figures for the current manuscript are documented in [v8_research_completion/README.md](v8_research_completion/README.md). The notebook's final cell generates and displays them during **Run All** from frozen saved results.
+
+Open [dysarthria_v8.ipynb](dysarthria_v8.ipynb) in the project's `.venv` kernel and select **Run All**. The notebook contains the TORGO experiment and a locked, zero-shot UASpeech external validation section. Both raw corpora and the Python dependencies are required for the full run. Install [requirements-mac.txt](../requirements-mac.txt) in a compatible Python environment.
+
+The notebook works when Jupyter starts in the project root or `v8/`. A copied standalone notebook writes a local `outputs/` folder. Set dataset paths before starting the kernel when the defaults do not apply.
+
+| Environment variable | Default | Purpose |
+| --- | --- | --- |
+| `TORGO_DATASET_PATH` | Local KaggleHub TORGO copy | Raw TORGO directory with `F_Con`, `F_Dys`, `M_Con`, and `M_Dys` |
+| `UASPEECH_DATASET_PATH` | Project `UASpeech/` directory | Raw directory with `UASpeech_normalized_C` and `UASpeech_normalized_FM` |
+| `DYSARTHRIA_V8_ENCODER` | `WAVLM_BASE` | `WAVLM_BASE` or `HUBERT_BASE` |
+| `DYSARTHRIA_V8_FUSION` | `0` | Set `1` to run both the speech-only and acoustic-fusion arms |
+| `DYSARTHRIA_V8_UASPEECH_CHANNELS` | `M3` | Include the prespecified primary M3 channel; optionally add `M2,M4,M5,M6,M7,M8` |
+
+## TORGO experiment
+
+V8 verifies raw TORGO WAVs, freezes pretrained speech-encoder weights, caches final-layer time statistics per utterance, trains a speaker-aware attention head, and evaluates with nested physical-speaker-held-out folds. Its optional fusion arm adds engineered acoustic features scaled using training speakers only. All features and models use V8's own `outputs/cache/dysarthria_detection_v8` namespace; no V4–V7 derived feature cache is read.
+
+The saved default TORGO run is complete. It used WavLM Base, the speech-only arm, 17,630 usable utterances, 15 physical speakers and five seeds. The current summary and per-seed speaker metrics are under `outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/`. The five seeds repeat partitions of the same 15 speakers, so they are not independent cohorts. The inner-fold threshold targets 0.90 validation sensitivity but does not guarantee that sensitivity on held-out speakers.
+
+## UASpeech external validation
+
+The final notebook section first trains one deployment head per configured seed and arm using **TORGO only**. Five grouped TORGO validation folds determine each head's epoch count and sensitivity-constrained threshold; all TORGO speakers train its final fit. The section saves checkpoint and scaler hashes in `deployment/v8_torgo_model_lock.json` before reading any UASpeech data. Subsequent runs verify and reuse that lock rather than selecting a new model from UASpeech outcomes.
+
+UASpeech inventory and features come directly from the normalized control and dysarthric WAV releases. The prespecified primary evaluation is microphone **M3**, which contains 21,126 decodable recordings from 28 physical speakers in this release. Optional M2–M8 channel results are secondary. The external section uses UASpeech labels for source-label checks and final metrics, while applying every locked TORGO model and threshold without UASpeech training, fine-tuning, calibration, threshold selection, or model selection. It reports speaker-level predictions, per-seed metrics, physical-speaker bootstrap intervals, plots, and a zero-shot audit under the same run's `external_uaspeech/` directory. Feature extraction is resumable and may take substantial time.
+
+The saved run contains completed **TORGO** and official **UASpeech M3** artifacts. The TORGO `v8_summary.json` describes the internal run; `external_uaspeech/v8_uaspeech_summary.json` describes the locked external evaluation.
+
+## V8 publication completion
+
+The notebook's final section calls `v8.publication.workflow` to resume the publication experiments and print the generated audit. The original successful run is separately preserved in `v8_publication_completion/frozen_reference/`. Its `snapshot_manifest.json` lists SHA256 hashes for the notebook, WavLM weights, all saved run files and five locked TORGO deployment checkpoints. The original run directory is not used for new results. Verify the snapshot with:
+
+```bash
+.venv/bin/python -m v8.publication.freeze verify --compare-originals
+```
+
+From the project root, the full resumable workflow is:
+
+```bash
+.venv/bin/python -m v8.publication.workflow primary ablations budgets baselines matched_content silence channels report
+```
+
+`v8_publication_completion/results/` holds speaker predictions, per-seed metrics and provenance for each analysis. `registry.json` points to those files. The four-arm ablation uses the same WavLM four-layer cache, original physical-speaker folds, training settings and threshold rule. Its B2 arm references the saved V8 predictions and is never retrained. The reference model uses attention pooling concatenated with mean speaker context; the controlled mean arms concatenate mean context with itself to retain classifier width. `v8_publication_completion/ablations/` also contains saved split membership, paired speaker-bootstrap differences and factorial effects.
+
+Budget sensitivity uses 100 reproducible without-replacement draws for each finite budget and a common cohort of speakers with at least 50 recordings. Every inference keeps the original fold or deployment threshold. Duration and simple recording-artifact logistic controls are fit on TORGO physical-speaker folds and transferred to UASpeech without external fitting or tuning. Matched-content M3 uses verified official word transcripts and documents any excluded speakers. Background-only and M2–M8 feature extraction is resumable and can take substantial time; new cache shards include raw-audio content, WavLM weight and preprocessing signatures, and mismatches stop the workflow.
+
+To prepare one secondary-channel cache independently, run `.venv/bin/python -m v8.publication.prefetch M2` from the project root (and likewise for M4–M8). Each channel uses a separate cache directory. The `channels` workflow stage later verifies and reuses these representations, then scores every available recording with the locked models.
+
+`v8_publication_completion/publication/` contains six tables, nine figures as 300-DPI PNG and vector PDF, source CSVs, a traceability manifest and a final audit. Its limitations are generated from the saved results. In particular, strong duration or recording-artifact controls are reported as potential confounds; external M3 remains a locked zero-shot cross-corpus evaluation and was not historically unseen to this project.
+The calibration figure uses count-scaled bin markers without joining sparse bins; its source CSV records the speaker count behind every point.
+
+The last notebook cell also creates four additional diagnostic paper figures under `v8_research_completion/figures/` and displays them in the notebook. They use the frozen saved results and are quick to regenerate. A full **Run All** still executes the upstream TORGO, UASpeech, and publication stages, so its runtime depends on the local audio corpora and cache state.
+==== v9/README.md
+# Dysarthria V9 research notebook
+
+Open [dysarthria_v9.ipynb](dysarthria_v9.ipynb). It contains the complete V9 implementation, analysis cells, 15 embedded figures, 22 embedded result tables, and the saved research audit. It does not import local V9 Python modules. Colleagues can read the results and charts without running the analysis.
+
+To recompute results, open it from the project root or `v9/` with the project's `.venv` Python kernel. Raw TORGO and UASpeech audio, the frozen V8 reference and pretrained weights, and the installed scientific Python dependencies are still required. The checked-in publication snapshot is now in [`v9_publication/`](v9_publication/). The notebook still writes new publication artifacts to the former project-root `v9_publication/` path, as coded; update that notebook path before rerunning if the new outputs should go into the relocated folder. Its cache remains under `outputs/cache/dysarthria_detection_v9/`. These artifacts are not needed to view the embedded snapshots. Run code cells from top to bottom. Compatible caches let the workflow resume.
+
+The user confirmed the label-independent 1.0-second fallback after the TORGO VAD audit showed the example 90% coverage rule was unattainable. The TORGO-only deployment lock selected K=20. Under that fixed protocol, the official UASpeech M3 cohort and all M2–M8 channels are non-estimable because too many physical speakers lack 20 eligible recordings. The notebook and audit state those limits; the embedded gallery contains only available results.
+==== v10/README.md
+# Dysarthria V10
+
+Open [`dysarthria_10.ipynb`](dysarthria_10.ipynb). The notebook contains the complete V10 code, saved execution results, paper tables, and embedded figure previews. No V10 Python source files are needed.
+
+V10 is the frozen publication reference. The [V10.4 follow-up](v10.4/README.md)
+is a separate secondary analysis with its own preflight and resumable runner.
+Neither notebook's saved outputs imply that a fresh public clone can retrain:
+licensed audio, local feature caches, and pretrained/model checkpoints are
+excluded from Git. The public synthetic checks run without those inputs.
+
+The notebook can be shared as one file for review. Recomputing the studies requires the project data, frozen V8 reference, model weights, and the project's Python environment. Detailed checkpoints, vector PDFs, and source CSVs remain under `outputs/` and `publication/`.
+==== v10/v10.3_files/README.md
+# V10.3 export copy
+
+This folder contains copies of the V10.3 rate-intervention files produced by `v10/dysarthria_10.3.ipynb`. The originals remain in `v10/outputs/v10_3_rate` and `v10/publication`.
+
+- `outputs/v10_3_rate/`: frozen analysis plan, 750-recording subset manifest, seven-condition manifest, 525 speaker scores, result summary, and six saved feature archives.
+- `publication/figure_sources/`: Figure 22 source CSV (15 data rows).
+- `publication/figures/`: Figure 22 PNG (3034 × 1234) and vector PDF.
+
+Audit: the analysis-plan SHA-256 matches the summary; all seven conditions and five seeds are present; speaker scores have unique condition/seed/speaker keys; recorded AUCs match values recalculated from the scores; feature archives contain 750 finite records in the subset order and their crop counts match the summary. Every copy matches the original SHA-256 in `SHA256SUMS.txt`.
+
+The notebook's optional UASpeech M3 extension has `RUN_UASPEECH = False`, so `uaspeech_m3_scores_by_condition.csv` was not produced or included. The primary TORGO V10.3 experiment is complete.
+==== v10/v10.4/README.md
+# Dysarthria V10.4
+
+V10.4 completes five secondary analyses of the frozen V10 speech-only detector:
+mean-preserving duration-spread intervention, a classifier trained on objective
+background-edge segments, a Youden J threshold sensitivity check, per-fold
+ROC-AUC, and incremental ROC-AUC beyond the duration model. The results and
+their limits are in [RESULTS.md](RESULTS.md). The executable notebook is
+[dysarthria_v10.4.ipynb](dysarthria_v10.4.ipynb).
+
+## Run
+
+From the project root, using this project's environment:
+
+```sh
+.venv/bin/python v10/v10.4/preflight.py
+.venv/bin/python v10/v10.4/run_v10_4.py all
+```
+
+The preflight checks pinned Python packages, the analysis plan, 159 manifest
+entries and hashes, 25 saved speaker-disjoint folds, the 750 selected TORGO
+source IDs and audio files, output permissions, and saved summary schemas. It
+returns a nonzero exit code for missing licensed inputs or a mismatch. Use
+`--no-hash` only for a quick presence check; the full runner always checks
+hashes. No UA-Speech audio is needed for these secondary V10.4 stages.
+
+Individual resumable stages are `audit`, `reanalyses`, `background`, `spread`,
+and `report`. The full run needs the frozen V8 feature caches and notebook,
+the saved V10 reference folds, the local TORGO WAV files, and the WavLM Base
+weight file. The first spread run performs new feature extraction. Subsequent
+runs reuse per-speaker feature shards and completed background checkpoints.
+
+The runner verifies SHA-256 hashes in `source_manifest.json` before and after
+each run. All writes are under `v10/v10.4/`; V8, V9, V10, and V10.3 are read-only
+inputs. `analysis_plan.json` specifies the comparisons and decision rules.
+
+The runner resolves paths from its location and verifies the 159 manifest
+entries before running. A fresh GitHub clone does not contain the excluded
+frozen inputs; restore them at the paths in `source_manifest.json` before a
+full rerun. The committed tables, figures, and results can be read without
+those inputs.
+
+A GitHub Actions workflow for synthetic speaker-split and statistic tests is
+published and passed on [run 43566370131](https://github.com/Jahid-Hassan-Noor/dysarthria/actions/runs/43566370131). It does not download licensed
+data or model weights when published. The local research machine passed the
+full `all` command; this does not make a fresh public clone self-contained.
+
+## Files
+
+- `reanalyses.py`: threshold, fold AUC, and duration incremental analysis.
+- `background.py`: nested training on 750 cached background-edge features and
+  matched-recording speech scoring.
+- `spread.py`: label-blind audio selection, new WavLM extraction, locked-model
+  scoring, and artifact controls.
+- `outputs/`: source predictions, metrics, model checkpoints, feature shards,
+  and PNG/PDF figures.
+- `provenance.json`: hashes of analysis code, the plan, source manifest, and
+  result summaries.
+
+The background-edge segments may contain speech. The spread result is
+mechanistically inconclusive because the same-length audio-processing control
+had a larger effect than the spread manipulation. These are findings to report,
+not failures to be hidden or overwritten.
+==== v10/v10.4/RESULTS.md
+# Dysarthria V10.4: five follow-up analyses
+
+V10.4 is a secondary, post hoc analysis of the frozen speech-only V10 detector. V8–V10.3 code and results were used only as read-only inputs. The original 15 TORGO physical speakers recur across five seeds; seeds are not independent cohorts.
+
+## Results at a glance
+
+| Question | V10.4 result | Interpretation |
+| --- | --- | --- |
+| Youden J threshold | Mean balanced accuracy 0.818 versus 0.854 original; paired Δ -0.036, 95% bootstrap [-0.096, 0.016] | No improvement under this threshold rule. AUC remains 0.850. |
+| Per-fold AUC | 24/25 folds at 1.0; 1/25 at 0.5; mean seed-pooled AUC 0.850 | Each fold has two positive-negative pairs; fold results are descriptive. |
+| Increment over duration | AUC 0.896 duration stack, 0.921 duration + V10; Δc 0.025, 95% bootstrap [-0.104, 0.196] | Incremental value is not established; original duration-only AUC 0.964. |
+| Background-edge classifier | AUC 0.804 [0.564, 1.000] versus 0.721 [0.500, 0.900] for locked speech heads on the same source recordings; paired Δ 0.082, 95% bootstrap [-0.125, 0.311] | Background edges carry a discriminative signal, but its source is not identified. |
+| Mean-preserving spread intervention | Mean logit(high SD − low SD) -0.192, 95% bootstrap [-0.296, -0.099]; verdict: **inconclusive_artifact_control** | Processing controls constrain interpretation. |
+
+![Overview](outputs/figures/fig01_v10_4_saved_and_background.png)
+
+![Spread intervention](outputs/figures/fig02_v10_4_spread_intervention.png)
+
+## Analysis details
+
+### Threshold and per-fold ranking
+
+Youden J was fitted separately to each original outer fold's 12 saved inner-OOF speaker predictions, then applied to its three untouched outer speakers. The frozen scores, epochs, and model weights were unchanged. The paired confidence interval resampled physical speakers within diagnosis and reused each draw across seeds. The 24 perfect within-fold rankings coexist with a lower pooled AUC because pooled AUC also compares scores produced by different fold models.
+
+### Incremental information beyond duration
+
+The duration-only and duration-plus-V10 stacks used the same fixed logistic recipe, the same original inner-OOF training speakers, and the same untouched outer test speakers. Both sets of inner predictions were already saved, and the duration scores came from the original four-statistic duration model. The direct original duration-only comparator was retained as context (AUC 0.964), and V10 alone had AUC 0.850. The small stacked Δc and its wide interval do not support a claim of disease-specific discrimination beyond duration.
+
+### Classifier trained on background edges
+
+A fresh WavLM-last-four speaker-attention head was fitted to the saved 750 low-energy TORGO edge embeddings under all 25 original outer folds and their speaker-held-out inner folds. Its epoch and threshold selection followed the frozen recipe. For the comparator, locked V10 speech heads scored the same 50 source recordings per speaker. These objective low-energy edges are not proven speech-free; diagnosis-correlated voice, microphone, room, or selection effects could contribute. The paired interval includes zero.
+
+### Duration-spread intervention
+
+Fifty recordings per speaker were chosen by a label-blind hash after fixed duration gates. Their preprocessed durations were transformed around each speaker's own mean: target = mean + α × (original − mean), with α=0.88 or 1.12. This preserves each speaker's mean and changes their within-speaker duration SD by the stated factors before sample rounding. The locked outer-fold heads scored newly extracted WavLM features for identity, low-spread, high-spread, and same-length round-trip controls. No altered audio trained a model.
+
+Mean five-seed ROC-AUC: original 0.864, identity 0.864, low SD 0.800, high SD 0.825, round-trip 0.761. Median absolute high-versus-low logit shift was 0.065; median absolute round-trip-versus-identity shift was 0.690. The predeclared artifact gate failed. Maximum achieved-versus-target duration difference was 0.00003 seconds. No recordings were cropped in the primary manipulated conditions: 0 low-spread and 0 high-spread.
+
+## Reproducibility and limits
+
+Unmodified audio reproduced frozen WavLM embeddings (relative maximum difference 0.00e+00); locked rescoring reproduced all 75 published V10 probabilities (maximum difference 1.11e-16). The source manifest records SHA-256 hashes for the analysis plan and 158 frozen inputs. Every new checkpoint and result is under `v10/v10.4/`. The five seeds repeat the same 15 speakers, so uncertainty is based on physical speakers. All V10.4 analyses are secondary; neither a high background-edge AUC nor an audio-perturbation response by itself identifies a clinical mechanism.
+
+Run `.venv/bin/python v10/v10.4/run_v10_4.py all` from the project root to verify the frozen inputs and resume every stage. `analysis_plan.json` fixes the analyses; `source_manifest.json` records their inputs. The `outputs/` subfolders contain per-speaker predictions, per-seed metrics, confidence intervals, and figures.
+==== v10/v10.5/README.md
+# Dysarthria V10.5 exploratory confound follow-ups
+
+V10.5 adds prompt-matched duration analysis and speech-preserving background interventions to the frozen V10 speech-only detector. These are exploratory follow-ups, not original pre-specified analyses. V10.4 and earlier inputs remain read-only. The WavLM encoder, outer-fold heads, deployment heads, and thresholds are unchanged.
+
+## Run
+
+From the repository root:
+
+```sh
+.venv/bin/python -m unittest discover -s tests -p 'test_v10_5_followups.py' -v
+.venv/bin/python v10/v10.5/build_torgo_prompt_map.py
+.venv/bin/python v10/v10.5/run_v10_5.py all
+```
+
+Stages are `prompt_match`, `background_torgo`, and `background_uaspeech`. Individual modules can also be run directly. Outputs are under `v10/v10.5/outputs/`, with CSV source data and PNG/PDF figures. `analysis_plan.json` fixes the intervention and statistical recipe.
+
+The builder downloads a pinned, text-only [public TORGO index](https://huggingface.co/datasets/jindaznb/np-torgo) and checks its SHA-256 before aligning all 16,394 index rows to frozen WAV identities by original speaker, session, microphone, and utterance filename. It checks duplicate identities, speaker agreement, and paired-microphone transcript agreement. The local audio-only release has no prompt files; 1,236 of its 17,630 recordings are not annotated in this index. The downloaded `torgo_prompts.csv` is local and ignored by Git. A separately verified map can still be passed with `--prompt-map PATH` (columns: `source_id` or `relative_path`, and `prompt_id` or `transcript`). An utterance sequence number across speakers is not a prompt identity.
+
+The matched analysis uses the **array microphone for all speakers**, selected without labels because it has the largest exact shared-prompt set: 87 prompts (74 words, 13 multiword sentences), one recording per prompt and speaker. It compares raw and frozen-preprocessed duration distributions, retrains the original four-statistic logistic baseline in the saved speaker-disjoint nested folds on all prompts and separately by prompt type, and scores cached matched WavLM features with the corresponding locked outer-fold heads. Incremental stacking is withheld because matched-subset inner-fold WavLM predictions do not exist. This is an exploratory analysis of a small matched subset using a third-party prompt index, not a validation of the index against the original TORGO prompt files.
+
+For the intervention, three recordings per speaker are chosen from the existing V8 low-energy-edge selections, subject to a post-trim quiet-frame gate. Original, sham, neutralized, cross-source swapped, half-intensity, and double-intensity waveforms are encoded. Only low-energy samples in the actual WavLM-bound waveform change, with 5 ms fades to limit boundary clicks. The sham performs the same mask-based copy while restoring the original samples exactly. Each condition is scored by the saved TORGO held-out heads or the TORGO-trained UASpeech M3 deployment heads, with their locked thresholds. UASpeech labels are used only for final evaluation and stratified uncertainty.
+
+`snr_proxy_db` is the foreground-frame RMS divided by quiet-frame RMS, not a source-separated SNR. Low-energy edges and frames may contain speech; the waveform integrity test proves preservation only outside the edited frames. Three utterances per speaker limit power. Five seeds repeat the same speakers, so intervals resample physical speakers rather than treating seeds as independent observations.
+==== v10/v10.5/RESULTS.md
+# Dysarthria V10.5: exploratory follow-up findings
+
+These analyses follow the frozen V10.4 study and were not original pre-specified analyses. The speech-only WavLM weights, saved held-out TORGO heads, TORGO-trained UASpeech M3 deployment heads, and decision thresholds were unchanged. Five seeds reuse the same physical speakers; bootstrap intervals resample people within diagnosis, not seeds.
+
+## A. TORGO prompt-matched duration
+
+The [official corpus documentation](https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html) distinguishes non-words, short words, restricted sentences, and unrestricted sentences and specifies per-utterance `prompts/` files. The local WAV-only mirror lacks those files. A pinned [public TORGO text index](https://huggingface.co/datasets/jindaznb/np-torgo) supplied original speaker/session/microphone/utterance paths and prompt text. Exact path alignment, without matching sequence numbers across speakers, covered **16,394 of 17,630** frozen recordings and all 15 speakers. There were no duplicate source identities or disagreements between simultaneous microphones. The third-party index was not independently checked against the original `prompts/` files.
+
+The array microphone yielded **87 exact shared prompts**: 74 single words and 13 multiword sentences. One deterministic recording was selected for every speaker and prompt, yielding **87 recordings per speaker** (1,305 total). This is 7.4% of the original recording inventory. The duration baseline used the same four features, class-balanced logistic fit, saved nested physical-speaker folds, and inner-fold threshold rule as the original comparison.
+
+In the **original annotated inventory**, the speaker-weighted multiword share was **25.1% for controls** and **23.4% for dysarthric speakers** across both microphones; on the array microphone alone it was **25.1% and 22.2%**. Simple word-versus-sentence proportions therefore were similar, with controls slightly higher. Annotation coverage was unequal: **95.1%** of control and **89.1%** of dysarthric recordings overall (array: **94.6%** and **85.3%**). Unannotated recordings may include other TORGO prompt types, so the full-corpus composition is not established. The speaker and group audits are in `original_prompt_mix_by_speaker.csv` and `original_prompt_mix_by_group.csv`.
+
+| TORGO condition | Recordings per speaker | Mean five-seed held-out speaker ROC-AUC | Balanced accuracy |
+| --- | ---: | ---: | ---: |
+| Original duration baseline, unmatched | Unequal | 0.964 | 0.689 |
+| Prompt- and array-matched raw duration | 87 | **0.825** | 0.548 |
+| Matched single words, raw duration | 74 | 0.879 | 0.732 |
+| Matched multiword sentences, raw duration | 13 | 0.811 | 0.559 |
+| Matched frozen-preprocessed duration | 87 | 0.786 | 0.518 |
+| Original WavLM detector, unmatched | Unequal | 0.850 | 0.854 |
+| Matched WavLM detector | 87 | 0.750 | 0.632 |
+
+For matched raw duration minus the original duration baseline, the paired speaker-bootstrap AUC difference was **−0.139 [95% CI −0.393, +0.057]**. Thus the point estimate fell substantially after prompt and microphone matching, but the small cohort does not establish a nonzero change. Both word-only and sentence-only baselines still ranked speakers above chance by point estimate; their differences from the original baseline also had intervals crossing zero. The matched WavLM AUC was 0.750, and its difference from matched raw duration was −0.075 [−0.354, +0.225]. All five seeds reuse the same people.
+
+The raw-duration distributions retain different tails despite identical prompts. The pooled dysarthric/control medians were **2.40/3.00 s** across all prompts, while their 95th percentiles were **9.47/6.15 s**. For words alone, the medians were **2.10/2.85 s** and 95th percentiles **4.15/3.62 s**; for multiword sentences they were **7.43/5.55 s** and **15.73/7.58 s**. The descriptive in-sample AUC of speaker duration SD fell from 1.000 on the original data to **0.893** after matching, with overlap between patients and controls. These distributions and the full duration tail are saved in `outputs/prompt_match/duration_distribution.csv` and `fig01_prompt_matching.pdf`.
+
+Joint matching lowered the original near-perfect point estimate, but this comparison also changes recording count and selects a smaller annotated subset. It cannot isolate which change caused the decline. It does not attribute the residual matched signal to dysarthria alone: speaking rate, pauses, recording boundaries, and the third-party annotations remain possible contributors. Matched WavLM inner-fold predictions are unavailable, so incremental stacking on this subset is not estimated.
+
+## B. Speech-preserving background interventions
+
+Three predeclared, hash-ranked recordings per speaker were taken from the V8 objectively selected quiet-edge set, subject to at least 100 ms of quiet frames remaining after the frozen trim. A different-speaker, same-microphone donor was selected without diagnosis labels. Interventions were applied to the exact post-trim waveform encoded by WavLM, with 5 ms fades at quiet-frame boundaries. Original and sham were identical by construction. The complements of edited frames were bit-identical, durations were unchanged, and no clipping or non-finite samples were observed.
+
+| Corpus and condition | ROC-AUC | Balanced accuracy | Sensitivity | Specificity | Brier | ECE10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TORGO original/sham | 0.586 | 0.489 | 0.750 | 0.229 | 0.361 | 0.396 |
+| TORGO neutralized | 0.596 | 0.493 | 0.900 | 0.086 | 0.331 | 0.351 |
+| TORGO swapped | 0.521 | 0.434 | 0.725 | 0.143 | 0.395 | 0.433 |
+| TORGO half intensity | 0.579 | 0.498 | 0.825 | 0.171 | 0.374 | 0.394 |
+| TORGO double intensity | 0.614 | 0.518 | 0.750 | 0.286 | 0.341 | 0.373 |
+| UA-Speech M3 original/sham | 0.915 | 0.826 | 0.760 | 0.892 | 0.147 | 0.165 |
+| UA-Speech M3 neutralized | 0.951 | 0.747 | 0.987 | 0.508 | 0.151 | 0.206 |
+| UA-Speech M3 swapped | 0.943 | 0.875 | 0.827 | 0.923 | 0.106 | 0.128 |
+| UA-Speech M3 half intensity | 0.870 | 0.763 | 0.787 | 0.738 | 0.180 | 0.193 |
+| UA-Speech M3 double intensity | 0.923 | 0.862 | 0.800 | 0.923 | 0.122 | 0.140 |
+
+Values are means of five seed-pooled speaker metrics on this **three-recording subset**, not replacements for the original full-cohort performance estimates. TORGO's subset baseline AUC of 0.586 is much lower than the published full-cohort 0.850, so its intervention effects have limited generality.
+
+Paired, diagnosis-stratified physical-speaker bootstrap comparisons against sham (2,000 draws):
+
+| Corpus, intervention | Mean logit change [95% CI] | ROC-AUC change [95% CI] | Locked decisions changed |
+| --- | ---: | ---: | ---: |
+| TORGO neutralized | +0.226 [-0.381, +1.003] | +0.011 [-0.111, +0.104] | 15/75 repeated speaker-seed evaluations |
+| TORGO swapped | -0.118 [-0.843, +0.881] | -0.064 [-0.271, +0.089] | 12/75 |
+| TORGO half intensity | +0.370 [+0.056, +0.732] | -0.007 [-0.086, +0.064] | 5/75 |
+| TORGO double intensity | -0.313 [-0.588, -0.066] | +0.029 [-0.025, +0.086] | 2/75 |
+| UA-Speech neutralized | +2.384 [+1.673, +3.114] | +0.036 [-0.023, +0.121] | 42/140 repeated speaker-seed evaluations |
+| UA-Speech swapped | +0.130 [-0.325, +0.643] | +0.028 [-0.016, +0.093] | 9/140 |
+| UA-Speech half intensity | +1.132 [+0.763, +1.584] | -0.045 [-0.114, -0.003] | 14/140 |
+| UA-Speech double intensity | +0.003 [-0.346, +0.445] | +0.008 [-0.028, +0.051] | 9/140 |
+
+UA-Speech neutralization increased sensitivity but reduced specificity from 0.892 to 0.508; the paired specificity difference was -0.385 [95% CI -0.600, -0.185]. The detector clearly responds to low-energy waveform changes while speech is present, beyond the exact sham copy. The cross-source swap's mean logit and AUC intervals include zero in both corpora. These data therefore support **sensitivity to manipulated quiet-frame content and intensity**, especially on UA-Speech, but do not isolate a recording-background mechanism: low-energy frames and donor edges may contain weak speech, and some altered acoustic cues may arise from replacement despite the fades.
+
+Quiet frames covered 41.7% of TORGO and 43.4% of UA-Speech samples on average, but only 0.32% and 1.33% of waveform energy respectively. Maximum edited-frame energy fractions were 2.22% and 7.18%. This quantifies a small energy footprint, not proof that every edited sample was speech-free. SNR values in `waveform_diagnostics.csv` are speech-frame/quiet-frame RMS proxies, not reference-separated SNR. Three recordings per speaker substantially reduce power and, for TORGO, change the evaluated content distribution.
+
+## Manuscript implications
+
+- Report the prompt- and array-matched duration AUC of 0.825 alongside the original 0.964, the paired interval, and the word/sentence distribution checks. Qualify claims of a near-perfect duration ceiling to the original unmatched sample.
+- Add the intervention as an exploratory follow-up: UA-Speech locked predictions move when low-energy frames are modified after trimming, including large neutralization-related decision changes. Describe the strong sensitivity/specificity tradeoff, not only AUC.
+- Avoid claiming a pure background-artifact cause. State that quiet-frame speech contamination and the small per-speaker subset leave mechanism identification inconclusive. A larger, independently speech-verified segment set and verified TORGO prompts are needed before a causal claim.
+
+No manuscript or supplementary file was changed. Full per-seed metrics, paired confidence intervals, speaker scores, waveform checks, source data tables, PNG/PDF figures, and source hashes are under `v10/v10.5/outputs/` and `provenance.json`.
+==== CMPB_Overleaf_Ready/reproducibility/README.md
+# Locked cross-corpus audit files
+
+This folder accompanies the manuscript. It contains the five TORGO-fitted deployment heads and scalers, their recorded SHA-256 hashes and thresholds, inner-fold and outer-fold TORGO speaker IDs and predictions, and UA-Speech M3 per-speaker predictions. Each seed has 15 outer TORGO speakers and 28 UA-Speech speakers. The inner-fold file has 12 training speakers for each of 25 outer folds.
+
+The deployment/v8_torgo_model_lock.json file lists the model and scaler hashes, TORGO-derived thresholds, pretrained encoder hash, and the primary M3 channel. Model and scaler files are stored at the paths named in the lock, relative to this folder. SHA256SUMS checks the files in this folder. The pretrained WavLM binary and raw corpus audio are not redistributed.
+
+The reference_run_manifest.json file records the primary run configuration with portable paths. The plans in analysis_plans/ have different timing: the V10.3 rate plan preceded that intervention; V10.4 and V10.5 describe exploratory follow-ups specified after main results were seen. audit_manifest.json maps each copied file to the project source. The lock concerns this fixed-model run. Earlier project exposure to UA-Speech limits claims of independent external validation, and this archive does not prove the historical timing of that exposure.
+
+The split IDs, predictions, hashes, and plans permit recalculation and inspection of the reported results without access to the raw speech recordings. Re-running acoustic feature extraction requires authorized access to TORGO and UA-Speech.
+
+## Exploratory TORGO prompt matching
+
+`prompt_match/selection_ids.csv` lists the 1,305 selected recordings (87 for each of 15 physical speakers), with local recording IDs, relative paths, array-microphone identifiers, SHA-256 digests of normalized prompt text, and raw and processed durations. It contains no transcript text. `speaker_scores.csv` contains the original and restricted per-speaker predictions by seed and analysis arm. The package also includes per-seed metrics, the 2,000-draw paired physical-speaker bootstrap table, duration features and distributions, annotation coverage, and the original inventory's annotated prompt mix. These are exploratory outputs on the same 15 speakers.
+
+The transcript mapping came from the pinned third-party [np-torgo CSV](https://huggingface.co/datasets/jindaznb/np-torgo/resolve/c8727bcc236e546df3bc8551a67f71e1c1596408/torgo%20%281%29.csv), SHA-256 `b07df83c13ce4a3f114dbf1d469419b234716974df1f83d6e1f2c44a0ac5cc47`. The generated local `torgo_prompts.csv` mapping has SHA-256 `43e2fc9a4ff0aa5cce6fee8a62df821048f9380557c20cebf8fb1fcb70a81a71`. Path alignment found 16,394 of 17,630 recordings, with no duplicate four-field identities or disagreement between simultaneously recorded microphones. The original TORGO `prompts/` files were unavailable in the local audio mirror and workspace, so transcript accuracy was not independently checked against them. The [official corpus page and terms](https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html) govern access; this archive omits audio, the third-party CSV, and transcript text.
+
+To regenerate with authorized local data from the repository root:
+
+1. Run `python3 v10/v10.5/build_torgo_prompt_map.py` to download and hash-check the pinned CSV and align it to `v8/v8_publication_completion/frozen_reference/run/features/usable_metadata.csv`.
+2. Run `python3 v10/v10.5/prompt_match.py` to select the 87 shared prompts, score the saved nested speaker folds, and recalculate the paired bootstrap with 2,000 diagnosis-stratified physical-speaker draws (seed `20261021`). This requires the local TORGO audio mirror, frozen embeddings, and locked outer checkpoints.
+3. Run `python3 CMPB_Overleaf_Ready/reproducibility/rebuild_prompt_audit.py` to copy only shareable derived outputs, update the manifest and checksums.
+4. Run `python3 CMPB_Overleaf_Ready/reproducibility/verify_audit.py` to check archive integrity and headline AUCs. If the original TORGO archives with `prompts/` are obtained, compare each selected speaker/session/utterance transcript with those files before claiming independent prompt validation.
+
+The original duration AUC of 0.964 uses the unmatched inventory. The exploratory 0.825 estimate jointly restricts prompt, microphone, and recording count; its change cannot be assigned to prompt mix alone.
+
+Run `python3 verify_audit.py` from any directory to verify all file checksums, the five model hashes and thresholds, fold separation, the two primary mean AUCs, and the prompt-match selection and score tables.

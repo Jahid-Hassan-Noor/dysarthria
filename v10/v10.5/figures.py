@@ -19,26 +19,30 @@ def _save(fig, stem: Path) -> None:
 
 def prompt_figure(per_seed: pd.DataFrame, subset: pd.DataFrame, stem: Path) -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42})
-    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.25), constrained_layout=True)
-    arms = ["duration_original", "duration_raw", "duration_preprocessed",
-            "wavlm_original", "wavlm_matched"]
-    colors = ["#788896", "#126782", "#4a9b9b", "#b06a42", "#d19b65"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.45), constrained_layout=True)
+    arms = ["duration_original", "duration_raw", "duration_raw_word",
+            "duration_raw_multiword", "duration_preprocessed", "wavlm_original", "wavlm_matched"]
+    colors = ["#788896", "#126782", "#358a9b", "#77a9ae", "#4a9b9b",
+              "#b06a42", "#d19b65"]
     for i, arm in enumerate(arms):
         values = per_seed.loc[per_seed.arm == arm, "roc_auc"].to_numpy()
         axes[0].scatter(np.full(len(values), i), values, color=colors[i], alpha=.4, s=14)
         axes[0].plot([i - .25, i + .25], [values.mean()] * 2, color=colors[i], lw=2)
-    axes[0].set_xticks(range(len(arms)), ["Original\nduration", "Matched\nraw", "Matched\nprocessed",
-                                           "Original\nWavLM", "Matched\nWavLM"])
+    axes[0].set_xticks(range(len(arms)), ["Original\nduration", "Matched\nraw",
+                                           "Words\nonly", "Multiword\nonly", "Matched\nprocessed",
+                                           "Original\nWavLM", "Matched\nWavLM"],
+                      rotation=30, ha="right")
     axes[0].set_ylim(0, 1.05)
     axes[0].set_ylabel("Speaker-level ROC-AUC")
     axes[0].set_title("A  Prompt-matched discrimination", loc="left", weight="bold")
     for label, group in subset.groupby("label"):
-        axes[1].hist(group.raw_seconds, bins=np.linspace(0, min(12, subset.raw_seconds.max()), 21),
-                     alpha=.45, density=True, label="Dysarthric" if label else "Control",
-                     color="#b06a42" if label else "#126782")
+        values = np.sort(group.raw_seconds.to_numpy(dtype=float))
+        axes[1].step(values, np.arange(1, len(values) + 1) / len(values), where="post",
+                     label="Dysarthric" if label else "Control",
+                     color="#b06a42" if label else "#126782", linewidth=1.5)
     axes[1].set_xlabel("Raw recording duration (s)")
-    axes[1].set_ylabel("Density")
-    axes[1].set_title("B  Shared-prompt durations", loc="left", weight="bold")
+    axes[1].set_ylabel("Cumulative fraction")
+    axes[1].set_title("B  Shared-prompt durations (full tail)", loc="left", weight="bold")
     axes[1].legend(frameon=False)
     _save(fig, stem)
 

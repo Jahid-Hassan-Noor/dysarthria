@@ -1,0 +1,10 @@
+{
+  "device": "cpu",
+  "max_absolute_probability_difference": 5.545460687872428e-08,
+  "n_rows": 75,
+  "passed": true,
+  "reference_sha256": "eb829bf2910097c910c7f3e302a5798d44708ec741813513cf4a22a9db063cbe",
+  "scope": "cached-feature frozen-head inference only; not fresh feature extraction/training",
+  "seconds": 2.111560584002291,
+  "tolerance": 1e-05
+}

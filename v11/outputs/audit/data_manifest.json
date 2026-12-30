@@ -1,0 +1,18 @@
+{
+  "audio_missing": 0,
+  "inputs": {
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/external_uaspeech/M3/features/acoustic_features.npy": "e9b3b4cf99c5c273079e4a9c2516954a8f8502ef459e4a924fe2e73097ddfaa9",
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/external_uaspeech/M3/features/manifest.json": "8bc776ef15f103beddc6d8764441e6a212c591014aa3a1ddbadef5933c510118",
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/external_uaspeech/M3/features/usable_metadata.csv": "8ddedd1d8994903f8f5b4d9d923cf66e6b1fec51b88de11986f5620f2b98e115",
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/features/acoustic_features.npy": "0c65ed7d14e9426dc8c554bf4df251fc20caea912ab69ec6ce61fc8950afd412",
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/features/manifest.json": "7d2cd2a71a1864faa562441fb7f13e42181ab1b6dd4181acb0e7568960d3867d",
+    "v8/outputs/cache/dysarthria_detection_v8/run_2058b417224f6290/features/usable_metadata.csv": "83165fd8abf8fc2018f219d84486f2e2ae8856f69f2c17504a032b8645b72d3e"
+  },
+  "manifest_sha256": "0b938d40fa06dcf3ae63650f22a63cfaa1966069e8d46e1108c9e6bd5c5271a8",
+  "privacy": "Restricted local manifest; do not redistribute.",
+  "recordings": 38756,
+  "speakers": {
+    "TORGO": 15,
+    "UA-Speech": 28
+  }
+}

@@ -1,0 +1,161 @@
+model,setting,seed,intelligibility_group,n_speakers,sensitivity,false_negatives
+M01_mean_common,E02,42,High,5,0.6,2
+M01_mean_common,E02,42,Low,3,0.6666666666666666,1
+M01_mean_common,E02,42,Mid,3,0.6666666666666666,1
+M01_mean_common,E02,42,Very Low,4,0.5,2
+M01_mean_common,E02,43,High,5,0.6,2
+M01_mean_common,E02,43,Low,3,1.0,0
+M01_mean_common,E02,43,Mid,3,0.6666666666666666,1
+M01_mean_common,E02,43,Very Low,4,0.75,1
+M01_mean_common,E02,44,High,5,0.8,1
+M01_mean_common,E02,44,Low,3,1.0,0
+M01_mean_common,E02,44,Mid,3,1.0,0
+M01_mean_common,E02,44,Very Low,4,0.75,1
+M01_mean_common,E02,45,High,5,0.6,2
+M01_mean_common,E02,45,Low,3,1.0,0
+M01_mean_common,E02,45,Mid,3,0.6666666666666666,1
+M01_mean_common,E02,45,Very Low,4,0.75,1
+M01_mean_common,E02,46,High,5,0.6,2
+M01_mean_common,E02,46,Low,3,0.6666666666666666,1
+M01_mean_common,E02,46,Mid,3,0.6666666666666666,1
+M01_mean_common,E02,46,Very Low,4,0.75,1
+M12,E02,42,High,5,1.0,0
+M12,E02,42,Low,3,1.0,0
+M12,E02,42,Mid,3,1.0,0
+M12,E02,42,Very Low,4,1.0,0
+M12,E02,43,High,5,1.0,0
+M12,E02,43,Low,3,1.0,0
+M12,E02,43,Mid,3,1.0,0
+M12,E02,43,Very Low,4,1.0,0
+M12,E02,44,High,5,1.0,0
+M12,E02,44,Low,3,1.0,0
+M12,E02,44,Mid,3,1.0,0
+M12,E02,44,Very Low,4,1.0,0
+M12,E02,45,High,5,1.0,0
+M12,E02,45,Low,3,1.0,0
+M12,E02,45,Mid,3,1.0,0
+M12,E02,45,Very Low,4,1.0,0
+M12,E02,46,High,5,1.0,0
+M12,E02,46,Low,3,1.0,0
+M12,E02,46,Mid,3,1.0,0
+M12,E02,46,Very Low,4,1.0,0
+M13,E02,42,High,5,0.2,4
+M13,E02,42,Low,3,0.3333333333333333,2
+M13,E02,42,Mid,3,0.0,3
+M13,E02,42,Very Low,4,0.75,1
+M13,E02,43,High,5,0.2,4
+M13,E02,43,Low,3,0.3333333333333333,2
+M13,E02,43,Mid,3,0.0,3
+M13,E02,43,Very Low,4,0.75,1
+M13,E02,44,High,5,0.2,4
+M13,E02,44,Low,3,0.6666666666666666,1
+M13,E02,44,Mid,3,0.6666666666666666,1
+M13,E02,44,Very Low,4,0.75,1
+M13,E02,45,High,5,0.2,4
+M13,E02,45,Low,3,0.3333333333333333,2
+M13,E02,45,Mid,3,0.0,3
+M13,E02,45,Very Low,4,0.75,1
+M13,E02,46,High,5,1.0,0
+M13,E02,46,Low,3,1.0,0
+M13,E02,46,Mid,3,1.0,0
+M13,E02,46,Very Low,4,1.0,0
+M14,E02,42,High,5,1.0,0
+M14,E02,42,Low,3,1.0,0
+M14,E02,42,Mid,3,1.0,0
+M14,E02,42,Very Low,4,1.0,0
+M14,E02,43,High,5,1.0,0
+M14,E02,43,Low,3,1.0,0
+M14,E02,43,Mid,3,1.0,0
+M14,E02,43,Very Low,4,1.0,0
+M14,E02,44,High,5,1.0,0
+M14,E02,44,Low,3,1.0,0
+M14,E02,44,Mid,3,1.0,0
+M14,E02,44,Very Low,4,1.0,0
+M14,E02,45,High,5,1.0,0
+M14,E02,45,Low,3,1.0,0
+M14,E02,45,Mid,3,1.0,0
+M14,E02,45,Very Low,4,1.0,0
+M14,E02,46,High,5,1.0,0
+M14,E02,46,Low,3,1.0,0
+M14,E02,46,Mid,3,1.0,0
+M14,E02,46,Very Low,4,1.0,0
+M01_mean_common,E03,42,High,5,0.6,2
+M01_mean_common,E03,42,Low,3,1.0,0
+M01_mean_common,E03,42,Mid,3,1.0,0
+M01_mean_common,E03,42,Very Low,4,0.75,1
+M01_mean_common,E03,43,High,5,0.8,1
+M01_mean_common,E03,43,Low,3,1.0,0
+M01_mean_common,E03,43,Mid,3,1.0,0
+M01_mean_common,E03,43,Very Low,4,0.75,1
+M01_mean_common,E03,44,High,5,0.8,1
+M01_mean_common,E03,44,Low,3,1.0,0
+M01_mean_common,E03,44,Mid,3,1.0,0
+M01_mean_common,E03,44,Very Low,4,0.75,1
+M01_mean_common,E03,45,High,5,0.8,1
+M01_mean_common,E03,45,Low,3,1.0,0
+M01_mean_common,E03,45,Mid,3,1.0,0
+M01_mean_common,E03,45,Very Low,4,0.75,1
+M01_mean_common,E03,46,High,5,0.8,1
+M01_mean_common,E03,46,Low,3,1.0,0
+M01_mean_common,E03,46,Mid,3,1.0,0
+M01_mean_common,E03,46,Very Low,4,0.75,1
+M12,E03,42,High,5,0.8,1
+M12,E03,42,Low,3,0.6666666666666666,1
+M12,E03,42,Mid,3,1.0,0
+M12,E03,42,Very Low,4,1.0,0
+M12,E03,43,High,5,0.6,2
+M12,E03,43,Low,3,0.6666666666666666,1
+M12,E03,43,Mid,3,1.0,0
+M12,E03,43,Very Low,4,1.0,0
+M12,E03,44,High,5,0.8,1
+M12,E03,44,Low,3,0.6666666666666666,1
+M12,E03,44,Mid,3,1.0,0
+M12,E03,44,Very Low,4,1.0,0
+M12,E03,45,High,5,0.8,1
+M12,E03,45,Low,3,0.6666666666666666,1
+M12,E03,45,Mid,3,1.0,0
+M12,E03,45,Very Low,4,0.75,1
+M12,E03,46,High,5,0.8,1
+M12,E03,46,Low,3,0.6666666666666666,1
+M12,E03,46,Mid,3,1.0,0
+M12,E03,46,Very Low,4,1.0,0
+M13,E03,42,High,5,1.0,0
+M13,E03,42,Low,3,0.6666666666666666,1
+M13,E03,42,Mid,3,1.0,0
+M13,E03,42,Very Low,4,0.75,1
+M13,E03,43,High,5,1.0,0
+M13,E03,43,Low,3,0.6666666666666666,1
+M13,E03,43,Mid,3,1.0,0
+M13,E03,43,Very Low,4,0.75,1
+M13,E03,44,High,5,1.0,0
+M13,E03,44,Low,3,0.6666666666666666,1
+M13,E03,44,Mid,3,1.0,0
+M13,E03,44,Very Low,4,1.0,0
+M13,E03,45,High,5,0.8,1
+M13,E03,45,Low,3,0.6666666666666666,1
+M13,E03,45,Mid,3,1.0,0
+M13,E03,45,Very Low,4,1.0,0
+M13,E03,46,High,5,1.0,0
+M13,E03,46,Low,3,0.6666666666666666,1
+M13,E03,46,Mid,3,1.0,0
+M13,E03,46,Very Low,4,0.75,1
+M14,E03,42,High,5,0.8,1
+M14,E03,42,Low,3,0.6666666666666666,1
+M14,E03,42,Mid,3,1.0,0
+M14,E03,42,Very Low,4,1.0,0
+M14,E03,43,High,5,0.8,1
+M14,E03,43,Low,3,0.6666666666666666,1
+M14,E03,43,Mid,3,1.0,0
+M14,E03,43,Very Low,4,1.0,0
+M14,E03,44,High,5,0.6,2
+M14,E03,44,Low,3,0.6666666666666666,1
+M14,E03,44,Mid,3,1.0,0
+M14,E03,44,Very Low,4,0.75,1
+M14,E03,45,High,5,0.8,1
+M14,E03,45,Low,3,0.6666666666666666,1
+M14,E03,45,Mid,3,1.0,0
+M14,E03,45,Very Low,4,0.75,1
+M14,E03,46,High,5,0.8,1
+M14,E03,46,Low,3,1.0,0
+M14,E03,46,Mid,3,1.0,0
+M14,E03,46,Very Low,4,0.75,1

@@ -1,0 +1,6 @@
+{
+  "code_sha256": "5a2f70e372b074d5bff79f5b8b8b5717bfc2a3106275eccd3a1ea0ca5cd7687a",
+  "manifest_sha256": "16178b70df6ce41c6ce53612ada19c0aeeaf12a064b016a389e3d2421daebbed",
+  "scope": "exploratory; cached WavLM last four layers and baseline features; no target label selection",
+  "splits_sha256": "c04e10d4e15a4c7c1307e11029ee33c5cedb003890dbb9b1f3c7db8ef1586380"
+}

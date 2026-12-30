@@ -1,0 +1,21 @@
+dataset,condition,n_speakers,recordings,min_records,max_records,n_available_speakers,prompt_provenance
+TORGO,E31_prompt_exact,15,1320,88,88,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E32_mic_array,15,9414,128,1261,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E34_joint_array,15,1305,87,87,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E32_mic_head,15,8216,132,1108,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E34_joint_head,15,135,9,9,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E33_equal_count,15,750,50,50,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E35_duration_histogram,15,1290,86,86,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E20_overlap,15,12197,99,1963,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E37_multiword,15,4175,40,577,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E37_word,15,12219,188,1599,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E39_female,6,7065,266,2261,15,third-party TORGO; UA filename codes; diagnostic only
+TORGO,E39_male,9,10565,651,2216,15,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E31_prompt_exact,28,7140,255,255,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E32_mic_external,28,21126,510,765,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E34_joint_external,28,7140,255,255,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E33_equal_count,28,1400,50,50,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E35_duration_histogram,28,280,10,10,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E20_overlap,28,6432,10,590,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E39_female,8,6081,741,765,28,third-party TORGO; UA filename codes; diagnostic only
+UA-Speech,E39_male,20,15045,510,765,28,third-party TORGO; UA filename codes; diagnostic only

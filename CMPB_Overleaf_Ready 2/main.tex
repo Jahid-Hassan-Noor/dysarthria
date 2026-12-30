@@ -1,0 +1,1617 @@
+\documentclass[a4paper,fleqn,review]{cas-sc}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[T1]{fontenc}
+% cas-sc loads STIX math fonts and defines symbols using STIX encodings.
+% Loading lmodern here replaces those math fonts without restoring the symbol
+% definitions, so minus signs and other operators can print as wrong glyphs.
+\usepackage{microtype}
+\usepackage{adjustbox}
+% TikZ packages removed: no TikZ drawing commands are used in this main.tex
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{hidelinks}
+\RenewDocumentCommand{\printorcid}{}{}
+
+
+
+\begin{document}
+
+\let\WriteBookmarks\relax
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+
+\shorttitle{Shortcut cue audit in dysarthria detection}
+\shortauthors{S.M.A.I. Saky et al.}
+
+\title[mode=title]{Shortcut cues in self-supervised dysarthria detection: a speaker-level confound audit across TORGO and UA-Speech}
+
+\author[1]{S M Asiful Islam Saky}
+
+\author[2]{Jahid Hassan Noor}
+
+\author[1]{Hum Yan Chai}
+\cormark[1]
+\ead{humyc@utar.edu.my}
+
+\affiliation[1]{organization={Lee Kong Chian Faculty of Engineering and Science, Universiti Tunku Abdul Rahman},
+            addressline={Cheras},
+            city={Kajang},
+            state={Selangor},
+            country={Malaysia}}
+
+\affiliation[2]{organization={School of Computing and Informatics, Albukhary International University},
+            city={Alor Setar},
+            state={Kedah},
+            country={Malaysia}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}[A\,B\,S\,T\,R\,A\,C\,T]
+\textbf{Background and objective:} Duration and recording conditions may
+predict dysarthria. We distinguish cue-only numerical
+matching from trained-detector response and reliance during ordinary speech.
+
+\textbf{Methods:} A frozen WavLM Base encoder and speaker-attention head were
+assessed on 15 TORGO speakers by nested speaker-grouped cross-validation over
+five seeds, then used in a locked cross-corpus evaluation on 28 UA-Speech speakers. Cue-only
+classifiers, paired speaker-bootstrap comparisons, silence-only scoring and
+time-stretching with processing controls probed different shortcut claims.
+
+\textbf{Results:} Detector area under the receiver operating characteristic
+curve (ROC-AUC) was 0.850 for pooled held-out TORGO predictions from different
+fold models, not one deployed model, and 0.966 in the UA-Speech fixed-model
+transfer test. Duration-only
+ROC-AUC was 0.964 on the original unmatched TORGO inventory and 1.000 on
+UA-Speech. The TORGO paired
+detector-minus-duration difference was $-0.114$ (95\% interval $-0.304$ to
+0.054), permitting a detector advantage despite the numerical ordering.
+In an exploratory joint restriction to 87 shared prompts, the array
+microphone and equal recording counts, TORGO duration ROC-AUC was 0.825
+(paired change $-0.139$; interval $-0.393$ to 0.057).
+Silence-only detector ROC-AUC was 0.461 on TORGO and 0.927 on UA-Speech; a
+separately trained TORGO low-energy head reached 0.804. Vocoder processing
+alone moved detector scores more than slowing did. UA-Speech specificity was
+13/13 controls (exact 95\% lower bound 0.753).
+
+\textbf{Conclusions:} Duration numerically matches or exceeds detector
+ranking, but the paired interval does not establish equivalence. Silence-only
+discrimination does not establish background reliance during ordinary speech;
+processing effects leave reliance on natural speaking rate unresolved.
+\end{abstract}
+
+\begin{highlights}
+\item Framework separates cue-only numerical matching from trained-detector response
+\item TORGO duration AUC: 0.964 unmatched, 0.825 with matched prompts, channel and counts
+\item TORGO silence AUC was 0.461 for the speech model and 0.804 for a new head
+\item Audio processing alone flips locked decisions for most control speakers (exploratory)
+\item UA-Speech misses concentrate in higher-intelligibility speakers
+\end{highlights}
+
+\begin{keywords}
+Dysarthria \sep Shortcut learning \sep Confounding \sep Locked cross-corpus evaluation \sep Self-supervised learning
+\end{keywords}
+
+\maketitle
+
+\linenumbers
+\emergencystretch=1.5em
+
+\section{Introduction}\label{sec:intro}
+
+Dysarthria is a motor speech disorder caused by impaired neuromuscular
+control of speech in conditions such as cerebral palsy, amyotrophic lateral
+sclerosis, Parkinson's disease and stroke
+\cite{darley1969differential}. Speech can be recorded cheaply and remotely,
+so automatic detection has been proposed for screening, monitoring and triage
+\cite{berisha2024responsible}. Most detectors are developed on two public
+corpora, TORGO \cite{rudzicz2012torgo} and UA-Speech \cite{kim2008uaspeech},
+on which self-supervised speech models such as wav2vec~2.0, HuBERT and WavLM
+\cite{baevski2020wav2vec,hsu2021hubert,chen2022wavlm} now outperform
+hand-crafted features \cite{javanmardi2024pretrained}. For clinical use, this
+accuracy must reflect dysarthric speech in people the model has not seen,
+recorded under conditions it was not developed on.
+
+Three properties of these corpora make that inference fragile. First, each
+contains only 15--28 speakers, and splits that place a test speaker's
+utterances in training let speaker identity leak across partitions
+\cite{kapoor2023leakage}. One UA-Speech severity classifier reached 93.97\%
+accuracy when speakers were shared between training and test and 49.22\% when
+they were not \cite{joshy2022severity}, and across clinical speech studies
+reported accuracy falls as sample size grows \cite{berisha2022reported}.
+Second, models and thresholds are tuned on a few speakers, and internal
+estimates are rarely confirmed on independently collected data
+\cite{cabitza2021external}. Third, patients and controls
+were not recorded under identical conditions, so speech features also encode
+corpus and channel identity \cite{botelho2022challenges}. Utterance duration
+is a special case: slow speech is a cardinal sign of dysarthria
+\cite{darley1969differential,tjaden2004rate}, which makes duration a
+legitimate but non-specific cue. In medical imaging, models that learned the
+acquisition site rather than the disease performed well internally and poorly
+externally \cite{zech2018variable,degrave2021shortcuts,geirhos2020shortcut}.
+
+The usual test for such shortcuts in clinical speech is to train a new
+classifier on the suspected cue, typically non-speech audio. Under
+speaker-independent evaluation, such classifiers matched or exceeded
+speech-based performance on TORGO and UA-Speech \cite{schu2023torgo}, a
+result since reproduced \cite{wihlborg2026evaluating}, and silent segments
+alone gave near-perfect Alzheimer's disease detection
+\cite{liu2024cleverhans}. The closest studies (Table~\ref{tab:related}) share
+a limitation. They show that a cue is present in a corpus and that a
+classifier trained on it can exploit it, but not whether a detector trained
+on speech relies on the cue or captures anything beyond it. Their non-speech
+evidence also comes from within-corpus evaluation, and none examines
+duration, the cue most closely tied to the disorder.
+
+\begin{table}[pos=htbp]
+\caption{Closest prior work and the levels at which each examines a suspected
+shortcut (levels defined in Section~\ref{sec:intro}; headroom: whether the
+corpus leaves room for an increment over the cue). CV: cross-validation;
+--: not applicable.}
+\label{tab:related}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Study & Data & Evaluation & Cross-corpus test & Cue & Levels examined \\
+\midrule
+Schu et al.\ \cite{schu2023torgo} & TORGO, UA-Speech & Leave-one-speaker-out & No & Non-speech & Available; predictive with separately trained models \\
+Wihlborg et al.\ \cite{wihlborg2026evaluating} & Six datasets incl.\ TORGO, UA-Speech & Speaker-grouped 5-fold CV, 20 runs & Yes (two Parkinson's corpora) & Non-speech (replication) & Available \\
+Brown et al.\ \cite{brown2023shortcut} & Chest X-ray and dermatology images & Held-out test sets & -- & Age (sensitive attribute) & Used (representation intervention) \\
+This study & TORGO; UA-Speech locked & Nested speaker-grouped CV, 5 seeds & Fixed-model transfer test & Duration, non-speech, tempo, channel, content & Available; numerical matching; trained-model response; headroom \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We therefore separate three levels at which a cue can operate, much as work
+on probing separates what can be decoded from a representation from what a
+model actually relies on \cite{belinkov2022probing,elazar2021amnesic}. A cue is
+\emph{available} if it separates the groups on its own. A cue-only model may
+\emph{numerically match} the detector under the same protocol; demonstrated
+equivalence would additionally require a pre-specified margin and a paired
+interval contained within it. We reserve \emph{use during ordinary speech}
+for a detector response to an intervention that isolates the cue while
+speech is classified \cite{elazar2021amnesic,brown2023shortcut}. Scoring
+silence-only or vocoder-processed audio establishes a response under those
+test conditions, not ordinary-speech reliance. Availability does not
+imply use. When a cue numerically matches the detector, a reported accuracy is evidence of a
+speech marker only if the detector adds information beyond the cue
+\cite{pencina2008evaluating}, and such an increment can be shown only if the
+cue leaves room for it. Prior work has shown that cues are available and,
+for non-speech audio, predictive with a separately trained classifier. To our
+knowledge, no dysarthria study has audited the trained detector's response under a
+speaker-level protocol that also locks the detector before cross-corpus
+evaluation, or measured how much room the standard corpora leave for a
+detector to improve on the cue.
+
+We developed such a framework and applied it to a frozen self-supervised
+detector to answer four questions:
+\begin{description}
+\item[RQ1] How well does the detector discriminate dysarthric from control
+speakers never seen in development, and how precise is that estimate?
+\item[RQ2] Does that discrimination survive transfer, without adaptation, to a
+second corpus?
+\item[RQ3] How much of the discrimination can be reproduced by duration,
+recording conditions and silence, and does the detector itself respond to
+these cues? Duration may reflect disease, recording protocol or both.
+\item[RQ4] Which patients does the detector miss?
+\end{description}
+The study makes four contributions:
+\begin{enumerate}
+\item Estimands that separate the three levels for a given detector
+(Section~\ref{sec:estimands}): a numerical gap $\Gamma_c$ against a control
+fitted under the detector's own protocol; an incremental value $\Delta_c$
+whose ceiling, $1-\mathrm{AUC}(q)$, shows whether a corpus can reveal any gain
+over a cue; and a projected ratio $F$, which
+projects the locked detector's measured response to tempo onto the observed
+group duration difference under a linearity assumption.
+\item A confound battery that probes trained-model response by intervening on the trained
+speech model rather than by training a separate classifier. The locked
+models score silence-only audio, a duration-matched subset and time-stretched
+speech, with a processing-only control (Section~\ref{sec:battery}).
+\item A speaker-level protocol for small corpora (nested speaker-grouped
+cross-validation, thresholds set in inner folds only, speaker-cluster
+bootstrap intervals and a hash-locked cross-corpus step) in which the
+cross-corpus estimates and all controls share models, partitions and thresholds
+(Sections~\ref{sec:protocol} and \ref{sec:external}).
+\item Evidence from a frozen WavLM detector that the levels dissociate, that
+duration leaves little observed ranking headroom on the original recordings, and that
+UA-Speech misses concentrate in higher-intelligibility speakers (Section~\ref{sec:discussion}), with reporting items for confound-aware
+evaluation (Section~\ref{sec:implications}).
+\end{enumerate}
+We study the detector as a representative case, not as a proposed clinical
+system, and ask what its accuracy can be taken to mean.
+
+\section{Methods}\label{sec:methods}
+
+The study has three components (Fig.~\ref{fig:design}). A speaker-level
+detector was developed and evaluated on TORGO under nested cross-validation
+(Sections~\ref{sec:features}--\ref{sec:protocol}). Its models and thresholds
+were then locked and applied without adaptation to UA-Speech
+(Section~\ref{sec:external}). Finally, a confound battery run under the same
+partitions, seeds and threshold rule examined whether candidate shortcut cues
+are available, numerically match detector ranking or elicit a trained-model
+response, and which patients the detector misses
+(Sections~\ref{sec:battery} and \ref{sec:severity}).
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_1_v4_optimized.pdf}
+\caption{Study design. (A) A speaker-bag attention head on frozen WavLM
+features is evaluated on TORGO by nested speaker-level cross-validation;
+every speaker is held out once per seed and thresholds are chosen on inner
+folds only (internal estimate $\theta_{\mathrm{int}}$). (B) Heads and
+thresholds refitted on all TORGO speakers are fingerprinted (SHA-256) before
+UA-Speech is scored after locking for this run and without adaptation
+(fixed-model transfer estimate $\theta_{\mathrm{ext}}$). The authors had
+earlier exposure to UA-Speech, so the lock does not establish independent
+external validation. (C) Each suspected cue is examined under the same
+partitions, seeds and threshold rule for availability, numerical matching (gap
+$\Gamma_c$; ceiling on $\Delta_c$) and restricted-input or processing response
+(silence response $\mathrm{AUC}_{\mathrm{sil}}$; hypothetical rate-response
+ratio $F$), together with robustness
+checks and severity-stratified errors. Estimands are defined in
+Section~\ref{sec:estimands}.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Corpora}\label{sec:data}
+
+TORGO \cite{rudzicz2012torgo} was used for development and UA-Speech
+\cite{kim2008uaspeech}, in its normalized control and dysarthric releases,
+only for the locked cross-corpus test (Table~\ref{tab:corpora}). An automated
+inventory parsed every file, confirmed that the 15 TORGO and 28 UA-Speech
+speakers matched the official rosters and that each speaker's folder agreed
+with its diagnosis, and excluded undecodable files and files whose path
+disagreed with the speaker label. TORGO retains head- and array-microphone
+copies of the same prompt, so its recordings are not independent utterances,
+and recording counts differ several-fold between speakers
+(Fig.~\ref{fig:inventory}). UA-Speech channel M3 was designated as the
+primary channel before the locked cross-corpus evaluation.
+
+Both corpora are public and de-identified; no new data were collected. Only
+diagnosis, sex (the female/male label provided with each corpus), speaker,
+session, microphone and, for UA-Speech, word and intelligibility metadata
+were used. The unit of analysis throughout is the \emph{physical speaker}:
+all sessions and microphones of a speaker always fall in the same partition.
+
+\begin{table}[pos=t]
+\caption{Corpora and their role in the study. Speaker counts refer to
+physical speakers. CV: cross-validation; F/M: female/male; ALS: amyotrophic
+lateral sclerosis.}
+\label{tab:corpora}
+\centering
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+ & TORGO & UA-Speech \\
+\midrule
+Role & Development: nested speaker-level CV & Fixed-model transfer test \\
+Dysarthric speakers (F/M) & 8 (3/5): F01, F03, F04, M01--M05 & 15 (4/11): F02--F05, M01, M04, M05, M07--M12, M14, M16 \\
+Control speakers (F/M) & 7 (3/4): FC01--FC03, MC01--MC04 & 13 (4/9) \\
+Etiology & Cerebral palsy or ALS & Cerebral palsy \\
+Severity strata & Mild 2; moderate 2; severe 4 (corpus-provided labels) & Intelligibility: very low 4, low 3, mid 3, high 5 \\
+Speech material & Words and multiword prompts & Isolated words \\
+Microphones & Head-mounted and array & Seven-channel array (M2--M8); M3 primary \\
+Recordings used & 17{,}630 (11{,}454 control, 6{,}176 dysarthric) & 21{,}126 on M3 (mean 755 per speaker) \\
+Files excluded & 5 (3 undecodable, 2 label/path mismatch) & 39 on M3 (undecodable or label/path mismatch) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_torgo_inventory.pdf}
+\caption{TORGO inventory at the speaker level. (a) Recordings per physical
+speaker (11{,}454 control, 6{,}176 dysarthric): control speakers contribute up
+to about 2{,}250 recordings and dysarthric speakers mostly 260--840, with F03
+the exception. (b) Median recording duration versus the within-speaker
+standard deviation of duration (raw recordings). Median duration overlaps
+between the groups (speaker-level ROC-AUC 0.554), whereas the spread of
+durations separates every dysarthric speaker from every control (ROC-AUC
+1.000; shaded band: gap between the groups). The four-feature duration-only
+classifier's ROC-AUC of 0.964 uses the original unmatched inventory; the
+exploratory 0.825 estimate jointly restricts to 87 shared prompts, one
+microphone and equal recording counts. Neither property depends on the
+acoustic content of a single word, so both are candidate shortcuts.}
+\label{fig:inventory}
+\end{figure}
+
+\subsection{Estimands: availability, numerical matching and response}\label{sec:estimands}
+
+Availability needs no special estimand: it is read from a control's own
+discrimination. The numerical gap is captured by $\Gamma_c$, restricted-input
+and processing responses by the silence and rate analyses, and the detector's
+added information by $\Delta_c$. Let $s$ index
+speakers with label $y_s\in\{0,1\}$, let $p_s$ be the detector's speaker
+probability, and let $\mathrm{AUC}(\cdot)$ denote the speaker-level ROC-AUC.
+\begin{itemize}
+\item \emph{Internal discrimination} $\theta_{\mathrm{int}}$: the AUC for new
+speakers from the development population, estimated by nested speaker-held-out
+cross-validation (RQ1).
+\item \emph{Locked cross-corpus discrimination} $\theta_{\mathrm{ext}}$: the AUC on
+a second corpus with model and threshold fixed for this evaluation (RQ2).
+\item \emph{Cue-only gap} of a control $c$ with speaker score $q^{(c)}_s$:
+$\Gamma_c=\mathrm{AUC}(p)-\mathrm{AUC}(q^{(c)})$, estimated under the same
+partitions. $\Gamma_c\le0$ denotes numerical matching or exceedance at the
+point estimate (RQ3). A paired interval that permits $\Gamma_c>0$ also permits
+a detector advantage. No equivalence margin was pre-specified, so numerical
+matching is not demonstrated equivalence.
+\item \emph{Incremental value} over a control, the usual criterion for a new
+marker added to established predictors \cite{pencina2008evaluating}:
+$\Delta_c=\mathrm{AUC}(\phi(p,q^{(c)}))-\mathrm{AUC}(q^{(c)})$, where $\phi$ is a
+combiner fitted only on inner out-of-fold predictions. Numerical matching
+($\Gamma_c\le0$ at the point estimate) does not imply $\Delta_c=0$: a detector can be matched by a
+control and still add information to it.
+\item \emph{Silence response} $\mathrm{AUC}_{\mathrm{sil}}$: the AUC of the
+trained speech model when it is given only non-speech audio. This measures
+discrimination under restricted input; it does not identify the contribution
+of background sound when ordinary speech is present.
+\item \emph{Rate response}: how strongly pitch-preserving time-stretching
+moves the speaker logit, with models and thresholds unchanged, relative to
+the separation between the groups. Let $\bar\ell_s(r)$ be the seed-mean logit
+of speaker $s$ when every recording is stretched to rate $r$, and
+$d_r=\log_2(1/r)$ the resulting change in $\log_2$ duration. With $b_s$ the
+least-squares slope of $\bar\ell_s(r)$ on $d_r$ over the single-pass rates,
+$\bar u_s$ the mean $\log_2$ duration of speaker $s$'s recordings, and
+$\mathcal{D}$ and $\mathcal{C}$ the dysarthric and control speakers,
+\begin{equation}
+\begin{gathered}
+S=\frac{1}{|\mathcal{D}\cup\mathcal{C}|}\sum_{s}b_s,\qquad
+\delta_D=\overline{\bar u}_{\mathcal{D}}-\overline{\bar u}_{\mathcal{C}},\qquad
+G=\overline{\bar\ell(1)}_{\mathcal{D}}-\overline{\bar\ell(1)}_{\mathcal{C}},\\
+F=\frac{S\,\delta_D}{G},
+\end{gathered}
+\label{eq:rate}
+\end{equation}
+where overlines with a set index denote means over that set's speakers. $S$
+is the logit change per doubling of duration, $\delta_D$ the observed group
+difference in $\log_2$ duration and $G$ the group logit gap. $F$ is a
+projected ratio: it extends the local slope linearly across the observed
+group difference and divides by the observed
+logit gap. A value near 0 describes a small projected change relative to
+that gap; a value near 1 describes a projected change of similar size. It is
+not an established attributable share. This interpretation assumes a linear
+response over the extrapolated range and that phase-vocoder processing
+isolates speaking rate; the vocoder also changes other acoustics. Thus $F$
+cannot establish reliance on natural speaking rate in ordinary speech.
+\item \emph{Stratified sensitivity}: the proportion of dysarthric
+speaker--seed pairs detected within each severity stratum (RQ4).
+\end{itemize}
+For any control, $\Delta_c\le1-\mathrm{AUC}(q)$: no detector can improve the
+ranking of a control that already ranks every speaker correctly. The bound is
+elementary but diagnostic, because it shows whether a corpus can reveal an
+increment in discrimination at all; it applies to speaker-level scores
+computed from all available recordings. With 12 training speakers per fold,
+direct estimates of $\Delta_c$ have little power, so we report this ceiling
+for duration together with exploratory increments in ROC-AUC and on the
+probability scale (Brier score and log-loss), which a perfect ranking does not
+bound (Section~\ref{sec:battery}).
+
+\subsection{Preprocessing and frozen WavLM features}\label{sec:features}
+
+Audio was converted to mono at 16~kHz, trimmed of leading and trailing
+silence, peak-normalized and center-cropped to at most 12~s
+(Table~\ref{tab:config}). Trimming thresholds, and an amplitude gate for the
+TORGO array microphone, differ by microphone; this is itself a possible
+channel cue and one reason for the controls below. Each waveform was encoded
+by the pretrained WavLM Base model \cite{chen2022wavlm} in Torchaudio
+\cite{yang2022torchaudio} with all encoder weights frozen. For each of the last
+four transformer layers $l$, frame representations were summarized by their
+mean $\mu_l$ and standard deviation $\sigma_l$ over frames, giving
+$x_{u,l}=[\mu_l;\sigma_l]\in\mathbb{R}^{1536}$ for utterance $u$. The encoder
+was frozen deliberately: with 8--15 training speakers per fit, fine-tuning a
+94-million-parameter encoder invites speaker memorization
+\cite{xiong2025mitigating}, and a frozen encoder confines the locked model to
+a small head whose parameters can be fingerprinted.
+
+\subsection{Speaker-bag attention detector}\label{sec:model}
+
+A speaker is represented by a bag $\mathcal{B}$ of up to 64 utterances. The
+detector learns a softmax-normalized mixture of layers (the learned weights
+remained close to uniform; Section~\ref{sec:res-ablation}) and
+pools utterances with context-conditioned attention
+\cite{ilse2018attention}:
+\begin{align}
+z_u &= \mathrm{Drop}\!\left(\mathrm{GELU}\!\left(\mathrm{LN}\!\left(W\textstyle\sum_{l} \beta_l\, x_{u,l}\right)\right)\right),
+\qquad \beta=\mathrm{softmax}(w), \label{eq:mix}\\
+c &= \frac{1}{|\mathcal{B}|}\sum_{u\in\mathcal{B}} z_u, \qquad
+a_u = \frac{\exp\big(v^\top\tanh(A[z_u;c;z_u\odot c])\big)}
+{\sum_{u'\in\mathcal{B}}\exp\big(v^\top\tanh(A[z_{u'};c;z_{u'}\odot c])\big)}, \label{eq:att}\\
+m &= \Big[\textstyle\sum_{u} a_u z_u;\; c\Big], \qquad
+f(\mathcal{B}) = g(m), \label{eq:pool}
+\end{align}
+where $W\in\mathbb{R}^{128\times1536}$, $A\in\mathbb{R}^{64\times384}$,
+$v\in\mathbb{R}^{64}$, $\odot$ is the element-wise product and $g$ is a
+two-layer perceptron with a 64-unit hidden layer that maps the 256-dimensional
+bag vector $m$ to a logit $f(\mathcal{B})$. The head has
+238{,}214 trainable parameters. Training minimized a class-balanced binary
+cross-entropy,
+\begin{equation}
+\mathcal{L}=\tfrac12\,\overline{\mathrm{BCE}}_{\mathrm{dys}}+\tfrac12\,\overline{\mathrm{BCE}}_{\mathrm{con}},
+\end{equation}
+where $\overline{\mathrm{BCE}}_{\mathrm{dys}}$ and $\overline{\mathrm{BCE}}_{\mathrm{con}}$
+are the binary cross-entropies of $f(\mathcal{B})$ averaged over the bags of
+dysarthric and control training speakers, so that both classes contribute
+equally regardless of their size. Each optimization step used one randomly sampled bag per training speaker,
+with AdamW \cite{loshchilov2019adamw}; Table~\ref{tab:config} lists all settings. At
+inference, every utterance of a speaker is scored exactly once in
+deterministic bags of 64, and the speaker probability is
+$p=1/\big(1+\exp(-\bar f)\big)$, with
+$\bar f=\sum_b |\mathcal{B}_b|\,f(\mathcal{B}_b)/\sum_b|\mathcal{B}_b|$ the
+size-weighted mean bag logit.
+
+\begin{table}[pos=t]
+\caption{Configuration of the reference detector (frozen WavLM Base encoder
+and speaker-bag attention head). SD: standard deviation; LN: layer
+normalization; GELU: Gaussian error linear unit; lr: learning rate.}
+\label{tab:config}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Preprocessing & mono, 16~kHz; trim 35~dB (TORGO head mic) or 25~dB (other); \\
+ & peak normalization; center crop $\le$12~s (162 TORGO files longer); \\
+ & TORGO array mic: samples with $|x|<0.01$ set to 0 \\
+Encoder & WavLM Base, frozen; pretrained weights verified by SHA-256 \\
+Utterance vector & last 4 layers, frame mean and SD ($4\times1{,}536$); \\
+ & WavLM encoded one waveform at a time (no padding) \\
+Head & layer mix; 1{,}536$\rightarrow$128 (LN, GELU, dropout 0.2); \\
+ & attention 384$\rightarrow$64$\rightarrow$1; classifier 256$\rightarrow$64$\rightarrow$1; 238{,}214 parameters \\
+Bags & $\le$64 utterances; training: random; inference: all utterances, deterministic \\
+Optimization & AdamW, lr $3\times10^{-4}$, weight decay $10^{-3}$, gradient clip 1.0 \\
+Schedule & 4 steps per epoch (one bag per training speaker); $\le$40 epochs \\
+Early stopping & inner-validation speaker log-loss, patience 10 \\
+Folds & outer 5, inner 3 (stratified, grouped by speaker); deployment inner 5 \\
+Threshold & maximize specificity s.t.\ inner sensitivity $\ge0.90$ (Eq.~\ref{eq:thr}) \\
+Seeds; bootstrap & 42--46; 1{,}000 speaker resamples, stratified, seed 2026 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Nested speaker-level cross-validation}\label{sec:protocol}
+
+Outer partitions used five-fold stratified grouped cross-validation over the
+15 speakers (three test speakers per fold), repeated with seeds 42--46. Within
+each outer training set (12 speakers), three grouped inner folds trained heads
+with early stopping on inner-validation speaker log-loss (patience 10). The
+inner out-of-fold predictions, which cover every outer-training speaker once,
+were used for two decisions only: the number of final epochs (median of the
+inner best epochs) and the decision threshold
+\begin{equation}
+\tau^\ast=\arg\max_{\tau}\ \mathrm{Spec}(\tau)\quad\text{s.t.}\quad
+\mathrm{Sens}(\tau)\ge 0.90, \label{eq:thr}
+\end{equation}
+a screening-oriented operating point. A final head was retrained on all 12
+outer-training speakers and applied once to the three held-out speakers.
+Test speakers never influence training, early stopping, epoch
+count or threshold \cite{varma2006bias}. Because the inner out-of-fold
+predictions come from heads early-stopped on the same speakers, thresholds
+derived from them may be optimistic (Sections~\ref{sec:res-torgo} and
+\ref{sec:limitations}). Disjointness of the speaker sets at
+every level was verified automatically for every fold.
+
+\subsection{Locked cross-corpus evaluation}\label{sec:external}
+
+For each seed, a deployment head was fitted to all 15 TORGO speakers, with
+epoch count and threshold chosen from five grouped inner folds by the same
+rules. Checkpoints, scalers and thresholds were written to a lock file with
+SHA-256 hashes before UA-Speech data were accessed for this locked run, and every
+hash was re-verified at inference. UA-Speech labels were used only to verify the speaker roster and to compute
+metrics; they did not enter training, threshold choice, calibration or model
+selection in this run. Earlier analyses in this project had already exposed us to
+UA-Speech, limiting independence even though the current heads and thresholds
+were fixed before this transfer test. We therefore call it a locked
+cross-corpus evaluation. The accompanying reproducibility archive contains
+the split IDs, per-speaker predictions, lock and weight hashes, and analysis
+plans, with their timing identified, so the recorded lock and estimates can
+be checked independently. Algorithm~\ref{alg:lock} summarizes the procedure.
+
+\begin{algorithm}[!t]
+\caption{Locked cross-corpus evaluation}\label{alg:lock}
+\footnotesize
+\begin{algorithmic}[1]
+\Require development corpus $\mathcal{T}$ (speakers, labels); second corpus
+$\mathcal{E}$ (path only); configuration $\kappa$; seeds $J$
+\For{each seed $j\in J$}
+  \State split the speakers of $\mathcal{T}$ into $K$ stratified grouped folds
+  \For{each fold $k$}
+    \State fit a head on the other folds with early stopping on fold-$k$ speakers
+    \State record out-of-fold speaker probabilities and the best epoch $e_k$
+  \EndFor
+  \State $\tau_j\gets$ threshold rule (Eq.~\ref{eq:thr}) on the out-of-fold probabilities
+  \State fit head $H_j$ on all speakers of $\mathcal{T}$ for $\mathrm{median}_k(e_k)$ epochs
+\EndFor
+\State write lock $L=\{\mathrm{SHA256}(H_j),\tau_j\}_{j\in J}\cup\{\mathrm{hash}(\kappa),\mathrm{SHA256}(\text{encoder})\}$
+\State access $\mathcal{E}$ for this locked run; inventory its recordings (labels used only to check the speaker roster) and extract frozen features
+\For{each seed $j$}
+  \State verify $\mathrm{SHA256}(H_j)$ against $L$; score every speaker of $\mathcal{E}$; predict $\hat{y}_s=[p_s\ge\tau_j]$
+\EndFor
+\State compute metrics with the labels of $\mathcal{E}$ (labels never enter fitting, thresholding, calibration or selection)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Confound battery: cue-only controls and test-time interventions}\label{sec:battery}
+
+All controls use the same speaker partitions, seeds, threshold rule and
+speaker-level metrics as the reference detector.
+
+\emph{(i) Silence.} The trained reference models, unchanged, scored audio
+containing only non-speech. From each untrimmed recording we took the longest
+leading or trailing edge (0.1--1.0~s) whose 20-ms frames were more than 35~dB
+below the recording's peak, for up to 50 recordings per speaker chosen in
+hash order without reference to labels (750 TORGO and 1{,}259 UA-Speech M3
+segments), and aggregated the scores per speaker as for speech. Segments were
+cut from the raw waveforms before the TORGO array-microphone amplitude gate
+($|x|<0.01$), so they retain the low-level background noise of the
+recordings. A detector that relies only on speech should not separate the
+groups from silence.
+
+\emph{(ii) Duration only.} A logistic regression used four speaker-level
+statistics of raw recording duration, measured before the trimming applied
+to the detector's input: mean, median, population standard deviation and the
+fraction of recordings shorter than 0.5~s. In an exploratory analysis
+specified after the results were seen, the detector's held-out logit was
+added to these statistics in a leave-one-speaker-out stacked logistic
+regression (standardized, class-balanced, $C=1$) and compared with the
+statistics alone, refitted in the same way; per-speaker Brier and log-loss
+differences, averaged over seeds, were bootstrapped within diagnosis
+(10{,}000 resamples).
+
+\emph{Exploratory TORGO prompt match.} Because raw-duration spread could
+reflect a different mix of words and multiword prompts, a public TORGO text
+index\footnote{\url{https://huggingface.co/datasets/jindaznb/np-torgo},
+revision c8727bcc236e546df3bc8551a67f71e1c1596408.} retaining the
+original TORGO speaker, session, microphone and utterance paths was aligned
+to the frozen WAV inventory by all four path fields. The index covered
+16{,}394 of 17{,}630 recordings; duplicate identities and disagreements
+between simultaneously recorded microphones were absent. Exact normalized
+prompt text defined the match. The array microphone, chosen without labels
+because it supplied the largest set shared by all 15 speakers, yielded 87
+prompts (74 words, 13 multiword prompts). The multiword label denotes at
+least two normalized tokens, not a verified sentence class. One recording
+per speaker and prompt was selected in fixed session/path order, giving identical content,
+microphone and recording count per speaker. The four-statistic duration
+regression was refitted in the saved nested physical-speaker folds on all
+prompts and separately on word-only and multiword-only subsets, with
+thresholds from inner out-of-fold speakers. The unchanged held-out speech heads also scored the
+matched frozen features. Paired differences used 2{,}000 bootstrap draws
+stratified by diagnosis and resampling physical speakers jointly across
+seeds. This post-hoc analysis uses a pinned third-party prompt index. The
+original corpus \texttt{prompts/} files were unavailable locally, so the
+index text could not be independently checked against them. The audit
+package records the source hash and selection IDs without redistributing
+prompt text.
+
+\emph{(iii) Recording-level descriptors.} A logistic regression used the
+four duration statistics plus the speaker mean and standard deviation of RMS
+energy, mean peak amplitude and mean silence ratio (duration plus level). To
+separate recording-level cues from duration on TORGO, further classifiers
+were fitted on silence ratio alone, on RMS energy and peak amplitude, on
+eight spectral descriptors (mean and standard deviation of spectral centroid,
+bandwidth, roll-off and flatness) and on all 16 descriptors, which include
+the duration statistics. A stacked model added the detector's probability to
+the 16 descriptors, with its second stage fitted only on inner out-of-fold
+predictions, to estimate $\Delta_c$. Controls (ii) and (iii) were fitted
+within the same outer and inner TORGO folds as the reference and applied to
+UA-Speech after a deterministic all-TORGO fit with a locked threshold, so
+their UA-Speech ROC-AUC and Brier score do not vary across seeds.
+
+\emph{(iv)--(vi) Content, channel and utterance budget.} UA-Speech scoring
+was restricted to the 306 prompts recorded by all 25 speakers whose
+transcript metadata supported matching. The locked models were applied to
+each microphone channel M2--M8, on all recordings and on the 23 speakers
+present on every channel. Speakers were also scored from random subsets of
+1, 5, 10, 20 and 50 recordings over repeated draws.
+
+\emph{(vii) Simple baselines.} Standardized, class-balanced logistic
+regressions ($C=1$) on speaker means of the frozen WavLM final-layer
+utterance vectors (1{,}536 dimensions) and of 13 MFCC means and standard
+deviations, and an RBF-kernel support-vector machine on the MFCC features,
+were trained and thresholded within the same folds as the reference.
+
+\emph{(viii) Speaker overlap.} The MFCC logistic regression was refitted at
+the utterance level with five random utterance folds, in which every speaker
+appears in both training and test, and with five speaker-grouped folds.
+
+\emph{(ix) Duration overlap.} TORGO recordings whose raw duration lay inside
+both diagnoses' 10th--90th percentile ranges (1.465--4.645~s; 13{,}418
+recordings, all 15 speakers) were rescored by the unchanged outer-fold
+models.
+
+\emph{(x) Test-time speaking rate.} Controls (ii)--(ix) measure cue-only
+discrimination, not what the detector uses. To probe the trained detector's
+rate response, 50 recordings per TORGO speaker (750, selected in hash order)
+were time-stretched with a pitch-preserving phase vocoder
+\cite{flanagan1966phase,mcfee2015librosa} to 0.8, 0.9, 1/0.9 and 1.25 times
+their original rate, re-encoded by the frozen encoder and rescored at the
+locked thresholds by the unchanged outer-fold models for which each speaker
+had been held out. These models receive no duration features. A pass at rate
+1.0 was also run, and a round trip ($\times0.8$, then $\times1.25$), which
+restores the original length but applies the vocoder twice, served as the
+processing control. The estimands and decision rule were fixed in a written
+analysis plan whose SHA-256 fingerprint was recorded before any audio was
+processed; because the plan was not deposited in a registry, we call it
+pre-specified rather than pre-registered. The primary estimand was $F$
+(Eq.~\ref{eq:rate}), with slopes fitted over the five single-pass rates
+(0.8--1.25, including 1.0). The detector was to be classified as
+rate-reliant if the lower 95\% bound of $F$ was at least 0.25, both
+diagnosis-specific slopes had 95\% intervals above zero and the round-trip
+effect was below half the rate effect; as not shown to be rate-reliant if the
+upper bound of $F$ was below 0.25; and otherwise as inconclusive. In a
+simulation run before the analysis, a criterion based on ROC-AUC change
+declared no effect in 8 of 20 replicates with a true response of 0.5 logit
+per doubling built in, so the ROC-AUC change when controls were slowed and
+dysarthric speakers sped up (and the reverse) was kept only as a secondary
+estimand. Intervals used a speaker bootstrap within diagnosis (10{,}000
+resamples, one draw shared across seeds); the 8 draws with $G\le0$, for which
+$F$ is undefined, were excluded. Four analyses were added after the results were seen and are exploratory:
+the locked-threshold decisions per condition, the
+logit shift caused by processing, a pass-matched rate contrast ($\times0.8$
+versus $\times1.25$, one vocoder pass each) and a representation analysis that
+did not involve the detector head. For the last, frozen WavLM utterance
+vectors were z-scored with the statistics of the unprocessed input and
+averaged per speaker, and each speaker's displacement under processing was
+projected onto the axis joining the control and dysarthric centroids of the
+unprocessed input, as a fraction of that axis's length. Design checks are
+reported in Supplementary Section~S5.
+
+\emph{(xi) Follow-up analyses.} Five further analyses were fixed in a second
+written plan after the main results were seen and are exploratory. An
+intervention on the within-speaker spread of durations is reported in
+Supplementary Section~S6 (Tables~S8 and S9); the other four are as follows.
+First, a new head of the reference design was trained on the 750 TORGO
+silence segments of control (i), with the same outer and inner folds, seeds,
+epoch selection and threshold rule, and compared with the locked speech
+models scoring the 50 source recordings of each speaker from which the
+segments were cut. Second, the ROC-AUC increment over duration was estimated
+in the original folds: in each outer fold, logistic stacks (standardized,
+class-balanced, $C=1$) were fitted on the inner out-of-fold logits of the 12
+training speakers, one with the duration model's logit and one adding the
+detector's, and applied to the three held-out speakers. Third, Youden's $J$
+replaced the sensitivity rule on the same inner out-of-fold predictions.
+Fourth, ROC-AUC was computed within each three-speaker outer fold. Intervals
+used a speaker bootstrap within diagnosis (2{,}000 resamples, one draw shared
+across seeds).
+
+\subsection{Severity-stratified error analysis}\label{sec:severity}
+
+UA-Speech dysarthric speakers were grouped by the corpus intelligibility
+categories \cite{kim2008uaspeech}: very low (F03, M01, M04, M12), low (F02,
+M07, M16), mid (F04, M05, M11) and high (F05, M08, M09, M10, M14). TORGO
+speakers were grouped by the corpus-provided severity labels as reported in
+\cite{alsayegh2025benchmarking}: mild (F04, M03), moderate (F03, M05) and
+severe (F01, M01, M02, M04). These labels are relative rather than derived
+from a standardized clinical assessment \cite{alsayegh2025benchmarking};
+other sources agree on the severe group but differ for the four less severe
+speakers (e.g.\ M05 as moderate-to-severe \cite{wu2025dars}), so we also
+report the contrast severe versus non-severe, which does not depend on the
+disputed assignments. Speaker codes are corpus-specific: TORGO F03 and
+UA-Speech F03, for example, are different people. For each stratum we report
+correct decisions at the operative threshold (inner-selected per fold on
+TORGO, locked on UA-Speech) and the ROC-AUC against controls. The Spearman
+correlation between seed-mean speaker probability and the ordinal severity or
+intelligibility category (and, on UA-Speech, the intelligibility percentage)
+was tested with two-sided permutation tests (20{,}000 permutations) because
+of ties and the small number of speakers. This analysis was specified after
+the primary analysis and uses the held-out speaker probabilities of all five
+seeds (Supplementary Table~S1).
+
+\subsection{Metrics and statistical analysis}\label{sec:stats}
+
+Metrics were computed once per seed over the pooled held-out speaker
+predictions (15 TORGO or 28 UA-Speech speakers): accuracy, balanced accuracy,
+sensitivity, specificity, $F_1$ for the dysarthric class, ROC-AUC, average
+precision (PR-AUC), Brier score and a ten-bin expected calibration error
+(ECE) \cite{guo2017calibration}. We report the mean and standard deviation
+over seeds, which describe partition and training variability, and 95\%
+percentile intervals from a speaker-cluster bootstrap
+\cite{field2007bootstrap} (1{,}000 resamples, stratified by diagnosis, the
+same speaker draw applied to all seeds, metric averaged across seeds per
+draw), which describe sampling uncertainty over speakers. Seeds are repeated
+partitions of the same people, not independent samples. Paired comparisons
+between models (ablations, baselines and controls) used speaker-bootstrap
+intervals of the paired difference, with the same draw applied to both
+models.
+
+At observed boundaries, percentile bootstrap intervals may be degenerate:
+resampling the same error-free controls cannot introduce a false positive,
+and resampling perfectly ordered scores cannot introduce a ranking inversion.
+For UA-Speech specificity, 13/13 controls were correctly classified in each
+seed. We therefore show the exact two-sided 95\% Clopper--Pearson binomial
+interval for 13/13 independent controls, [0.753, 1.000], in Table~\ref{tab:main}
+instead of the degenerate [1.000, 1.000] bootstrap interval. The five seeds
+reuse these same 13 people and do not increase the effective control count.
+The exact interval assumes independent speakers from a common target
+population; corpus shift could make future specificity lower. A perfect
+observed duration AUC has the analogous bootstrap boundary problem, but a
+binomial interval for 13 controls is not an AUC interval.
+
+Because both corpora are fixed, no sample-size calculation was possible, and
+we quantified the attainable precision instead. Under the exact
+Mann--Whitney null distribution, a speaker-level ROC-AUC must reach 0.768
+with 8 dysarthric and 7 control speakers (TORGO), and 0.687 with 15 and 13
+(UA-Speech), to differ from chance at one-sided $\alpha=0.05$. The
+Hanley--McNeil standard error \cite{hanley1982auc} at the observed AUCs is
+0.103 for TORGO and 0.035 for UA-Speech, giving approximate 95\% half-widths
+of 0.20 and 0.07, consistent with the bootstrap intervals in
+Table~\ref{tab:main}. Estimating a speaker-level AUC of 0.85 to within
+$\pm0.05$ would require about 117 speakers per class, and an AUC of 0.95
+about 40, several times the size of either corpus
+(Fig.~\ref{fig:precision}). Only large effects can be detected at these
+sample sizes, so we emphasize intervals and the reproducibility of direction over
+$p$-values.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_precision.pdf}
+\caption{What a corpus of a given size can establish about a speaker-level
+ROC-AUC. (a) Smallest AUC that differs from chance at one-sided $\alpha=0.05$
+under the exact Mann--Whitney null distribution (balanced classes). (b)
+Approximate 95\% half-width of an AUC estimate (Hanley--McNeil standard error)
+at true AUCs of 0.85 and 0.95. Points mark the two corpora at the geometric
+mean of their class sizes (TORGO $\sqrt{8\times7}$, UA-Speech
+$\sqrt{15\times13}$) and the exact values for their unbalanced sizes; the
+cross marks the lowest TORGO seed, which falls below the critical value.}
+\label{fig:precision}
+\end{figure}
+
+The primary analyses are the internal and locked cross-corpus discrimination,
+the cue-only gaps of the controls with the paired comparison against
+duration, the silence response and the rate estimand $F$, the only quantity
+whose decision rule was fixed in a written plan before its data were
+analyzed. Analyses defined after the results were seen are labeled
+exploratory and reported descriptively: the increments over duration, the
+locked-decision changes, the pass-matched rate contrast, the representation
+shift under processing, the follow-up analyses and the severity-stratified
+analysis. No correction for multiple comparisons was applied; intervals are
+descriptive.
+
+All experiments were implemented in Python, using PyTorch 2.14 for model
+training, Torchaudio 2.11 for audio loading and the pretrained WavLM encoder,
+librosa 1.0 for audio analysis and time-stretching, and scikit-learn for
+baseline classifiers, metrics and statistical analysis. Frozen WavLM features
+were extracted once per recording and reused in every fit, so every model,
+control and ablation operated on identical inputs. All experiments ran on a
+single Apple-silicon workstation.
+
+\section{Results}\label{sec:results}
+
+\subsection{Speaker-held-out performance on TORGO}\label{sec:res-torgo}
+
+For each seed, held-out predictions from five different outer-fold heads were
+pooled across speakers before computing ROC-AUC. This pooled cross-validation
+estimate averaged 0.850 across five seeds (seed SD 0.136; speaker-bootstrap
+95\% interval 0.679--0.979); it is not the AUC of one deployed model. The
+balanced accuracy was 0.854 (0.714--0.971) on held-out speakers
+(Table~\ref{tab:main}). Per-seed ROC-AUC ranged from 0.625 to 0.964 on the
+same 15 people (Table~\ref{tab:seeds}, Fig.~\ref{fig:roc}a). The lowest value
+is below the 0.768 needed to differ from chance with 8 and 7 speakers
+(Fig.~\ref{fig:precision}a), so a single-seed report could have produced
+either a strong or a null result. Within outer folds, 49 of the 50
+dysarthric--control pairs scored by the same fold model were ranked correctly
+(24 of 25 folds at ROC-AUC 1.0; exploratory, two pairs per fold), against 189
+of 230 pairs (0.82) scored by different fold models. The pooled estimate is
+lowered mainly by differences in score scale between fold models. This
+within-fold check is exploratory and rests on only two patient--control pairs
+per fold; it cannot supply a single-model AUC.
+
+Specificity was 6/7 in every seed; control MC04 was assigned
+$P(\text{dysarthria})\geq0.85$ in four of five seeds (Section~\ref{sec:res-severity};
+Supplementary Fig.~S1). Sensitivity averaged 0.850, below the 0.90 targeted
+in the inner folds, and probabilities were poorly calibrated (ECE 0.230;
+Supplementary Fig.~S5). The inner-selected threshold was unstable: within
+seed 42 it was 0.384--0.423 in four outer folds and 0.909 in the fifth,
+because the sensitivity constraint is evaluated on about six dysarthric
+inner-validation speakers, the same speakers used for early stopping
+(Section~\ref{sec:protocol}). Youden's $J$ on the same inner predictions did
+not perform better (exploratory; mean balanced accuracy 0.818 versus 0.854,
+paired difference $-0.036$, $-0.096$ to 0.016).
+
+Training loss approached zero within about 20 epochs while inner-validation
+loss remained noisy (Supplementary Fig.~S3). Inner-fold best epochs varied
+widely (1--40 across all seeds; Supplementary Fig.~S4); in seed 42 they
+ranged from 3 to 38, mostly at 3--6 or 34--38, as expected when early stopping relies on four validation speakers. A
+one-standard-error epoch rule, examined as a sensitivity check and not
+adopted, lowered balanced accuracy from 0.854 to 0.670 (Supplementary
+Section~S2). Speaker overlap alone inflated a simple classifier: with random
+utterance folds the MFCC logistic regression reached an utterance-level
+ROC-AUC of 0.837 (balanced accuracy 0.762), against 0.577 (0.567) with
+speaker-grouped folds.
+
+\begin{table}[pos=t]
+\caption{Speaker-level performance of the reference detector. TORGO ROC-AUC
+pools held-out speaker scores from different outer-fold models within each seed;
+it is not a single deployed-model AUC. Mean $\pm$ SD
+over five seeds; brackets: speaker-cluster bootstrap 95\% interval except
+UA-Speech specificity, which uses a two-sided exact binomial interval for
+13/13 controls. $n$: number of speakers;
+PR-AUC: average precision; ECE: expected calibration error.}
+\label{tab:main}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & \makecell{TORGO, held-out\\speakers ($n=15$)} & \makecell{UA-Speech M3, fixed-model\\transfer ($n=28$)} \\
+\midrule
+ROC-AUC & $0.850\pm0.136$ [0.679, 0.979] & $0.966\pm0.013$ [0.897, 1.000] \\
+PR-AUC & $0.884\pm0.089$ [0.771, 0.988] & $0.976\pm0.008$ [0.935, 1.000] \\
+Balanced accuracy & $0.854\pm0.081$ [0.714, 0.971] & $0.860\pm0.028$ [0.753, 0.953] \\
+Sensitivity & $0.850\pm0.163$ [0.699, 1.000] & $0.720\pm0.056$ [0.507, 0.907] \\
+Specificity & $0.857\pm0.000$ [0.629, 1.000] & $1.000\pm0.000$ [0.753, 1.000] \\
+$F_1$ (dysarthric) & $0.854\pm0.098$ & $0.836\pm0.037$ \\
+Brier score & $0.160\pm0.090$ [0.060, 0.279] & $0.130\pm0.020$ [0.048, 0.224] \\
+ECE (10 bins) & $0.230\pm0.116$ & $0.163\pm0.024$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[pos=t]
+\caption{Per-seed speaker-level results of the reference detector. Seeds are
+repeated partitions of the same speakers (TORGO) or repeated deployment fits
+applied to the same speakers (UA-Speech). Bal.\ acc.: balanced accuracy.}
+\label{tab:seeds}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Seed & ROC-AUC & PR-AUC & Bal.\ acc. & Sensitivity & Specificity & Brier \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{TORGO, held-out speakers ($n=15$)}} \\
+42 & 0.821 & 0.841 & 0.866 & 0.875 & 0.857 & 0.185 \\
+43 & 0.929 & 0.932 & 0.929 & 1.000 & 0.857 & 0.131 \\
+44 & 0.911 & 0.921 & 0.929 & 1.000 & 0.857 & 0.112 \\
+45 & 0.964 & 0.975 & 0.804 & 0.750 & 0.857 & 0.068 \\
+46 & 0.625 & 0.749 & 0.741 & 0.625 & 0.857 & 0.303 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{UA-Speech M3, fixed-model transfer ($n=28$)}} \\
+42 & 0.949 & 0.966 & 0.833 & 0.667 & 1.000 & 0.152 \\
+43 & 0.964 & 0.975 & 0.900 & 0.800 & 1.000 & 0.107 \\
+44 & 0.964 & 0.974 & 0.867 & 0.733 & 1.000 & 0.127 \\
+45 & 0.985 & 0.988 & 0.833 & 0.667 & 1.000 & 0.149 \\
+46 & 0.969 & 0.979 & 0.867 & 0.733 & 1.000 & 0.118 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_roc_pr.pdf}
+\caption{Speaker-level ROC (left) and precision--recall (right) curves, one
+per seed, with the per-seed ROC-AUC and average precision (AP; reported as
+PR-AUC in Table~\ref{tab:seeds}). (a) TORGO held-out speakers. (b) UA-Speech M3 scored by
+the locked TORGO models. The step shapes reflect the small number of
+speakers; dotted lines: chance (ROC) and prevalence (precision--recall).}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Component ablation and simple baselines}\label{sec:res-ablation}
+
+Component changes stayed within seed and speaker-bootstrap uncertainty
+(Table~\ref{tab:ablation}). Last-four-layer mixing with mean pooling reached
+ROC-AUC 0.889 versus 0.850 for the reference, but the paired interval included
+zero; the learned layer weights were nearly uniform. A linear probe on frozen
+WavLM features reached 0.907, and an MFCC logistic regression reached 0.857.
+Neither component benefit nor superiority over these simpler baselines was
+demonstrated. Additional layer and threshold analyses are in Supplementary
+Section~S2.
+
+\begin{table}[pos=t]
+\caption{Component ablation and simple baselines on TORGO (same seeds, splits
+and threshold rule; mean $\pm$ SD over five seeds, $n=15$ speakers). The
+first four rows form a $2\times2$ design (layers $\times$ pooling); the fifth
+removes the frame standard deviation from the reference. LR: logistic
+regression on speaker-mean features; Bal.\ acc.: balanced accuracy; ECE:
+expected calibration error.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+Layers & Frame statistics & Pooling & Bal.\ acc. & ROC-AUC & PR-AUC & Brier & ECE \\
+\midrule
+Last 4 & Mean + SD & Attention (reference) & $0.854\pm0.081$ & $0.850\pm0.136$ & $0.884\pm0.089$ & $0.160\pm0.090$ & $0.230\pm0.116$ \\
+Last 4 & Mean + SD & Mean & $0.827\pm0.101$ & $0.889\pm0.029$ & $0.937\pm0.028$ & $0.140\pm0.088$ & $0.197\pm0.086$ \\
+Last & Mean + SD & Attention & $0.825\pm0.056$ & $0.821\pm0.119$ & $0.855\pm0.081$ & $0.181\pm0.075$ & $0.282\pm0.068$ \\
+Last & Mean + SD & Mean & $0.829\pm0.101$ & $0.850\pm0.109$ & $0.914\pm0.055$ & $0.158\pm0.093$ & $0.217\pm0.074$ \\
+\addlinespace
+Last 4 & Mean only & Attention & $0.827\pm0.074$ & $0.882\pm0.155$ & $0.921\pm0.105$ & $0.143\pm0.095$ & $0.227\pm0.108$ \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Baselines}} & & & & & \\
+WavLM final layer & Mean + SD & LR & $0.713\pm0.075$ & $0.907\pm0.058$ & $0.927\pm0.044$ & $0.170\pm0.073$ & $0.187\pm0.072$ \\
+MFCC (13) & Mean + SD & LR & $0.688\pm0.061$ & $0.857\pm0.046$ & $0.896\pm0.026$ & $0.178\pm0.037$ & $0.207\pm0.052$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Fixed-model transfer test on UA-Speech}\label{sec:res-ua}
+
+On UA-Speech M3 the fixed-model transfer test yielded a mean ROC-AUC of 0.966
+(0.897--1.000), higher than the pooled TORGO cross-validation estimate, with tightly grouped per-seed
+values (0.949--0.985; Tables~\ref{tab:main} and \ref{tab:seeds},
+Fig.~\ref{fig:roc}b). The locked thresholds transferred less well:
+specificity was 1.000 in every seed but sensitivity only 0.720. All 13
+controls received seed-mean probabilities of 0.024--0.063, far below the
+locked thresholds (0.429--0.492), and all 21 missed speaker--seed pairs
+belonged to mid- or high-intelligibility speakers (Section~\ref{sec:res-severity};
+Supplementary Fig.~S2). The thresholds learned on TORGO were, in effect,
+conservative for UA-Speech controls and too high for its
+higher-intelligibility speakers.
+
+\subsection{Duration, recording-level and silence controls}\label{sec:res-battery}
+
+Recording duration matched or numerically exceeded the detector's
+discrimination on both corpora (Fig.~\ref{fig:confounds},
+Table~\ref{tab:battery}). On TORGO the duration-only logistic regression
+reached a mean ROC-AUC of 0.964, against 0.850 for the detector, with a lower
+Brier score (0.109 versus 0.160). The paired speaker-bootstrap difference,
+detector minus duration (10{,}000 resamples), was $-0.114$ ($-0.304$ to
+0.054) for ROC-AUC and $+0.164$ ($-0.018$ to 0.336) for balanced accuracy, so
+neither model was shown to be better; the mean ROC-AUC difference came mainly
+from seed 46 ($-0.375$; other seeds $-0.107$ to 0.000; Supplementary
+Table~S5). The signal lies in the spread of recording lengths, not their
+typical value. The median dysarthric recording was only 0.22~s longer than
+the median control recording (2.69 versus 2.47~s), and speaker mean and
+median duration gave ROC-AUC 0.786 and 0.554, whereas the within-speaker
+standard deviation of duration separated every dysarthric speaker
+(1.99--6.89~s) from every control (1.13--1.51~s) in a descriptive, in-sample
+comparison (Fig.~\ref{fig:inventory}b; Supplementary Table~S4).
+
+\paragraph{Prompt- and microphone-matched TORGO duration (exploratory).}
+Among the annotated original recordings, the speaker-weighted multiword
+share was 25.1\% in controls and 23.4\% in dysarthric speakers (array channel:
+25.1\% and 22.2\%). Annotation coverage was 95.1\% and 89.1\%, respectively,
+so the composition of the complete inventory is uncertain (Supplementary
+Table~S11). The observed category mix does not show a large excess of
+multiword prompts in the dysarthric group.
+The same 87 exact prompts and array-microphone channel were available for
+every speaker (Table~\ref{tab:torgo-prompt-match}); 1{,}305 recordings were
+retained, 7.4\% of the original inventory. The raw-duration classifier's
+held-out AUC fell from 0.964 to 0.825. The paired change was $-0.139$
+(95\% speaker-bootstrap interval $-0.393$ to 0.057), so the point-estimate
+decline is substantial but its sign is uncertain in this 15-speaker cohort.
+Word-only (74 per speaker) and multiword-only (13 per speaker) AUCs were 0.879
+and 0.811. The raw-duration distributions still differed: across all 87
+prompts, the dysarthric/control medians were 2.40/3.00~s, but their 95th
+percentiles were 9.47/6.15~s; for multiword prompts alone these were
+15.73/7.58~s.
+The descriptive AUC of speaker duration SD fell from 1.000 on all original
+recordings to 0.893 after matching. Joint matching therefore weakens the
+near-perfect original point estimate, while the matched data retain a
+duration signal. The comparison also changes the recording count and selects
+a 7.4\% annotated subset, so it cannot isolate prompt mix as the cause of
+the decline or attribute the remaining difference to dysarthria.
+
+\begin{table}[pos=t]
+\caption{Exploratory TORGO duration analysis after exact prompt and array
+microphone matching. Values are five-seed means of held-out physical-speaker
+metrics; each seed evaluates the same 15 people. Original rows use the full,
+unmatched recording inventory. BA: balanced accuracy at the inner-selected
+threshold.}\label{tab:torgo-prompt-match}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition & Recordings/speaker & ROC-AUC & BA \\
+\midrule
+Duration, original & Unequal & 0.964 & 0.689 \\
+Duration, matched raw & 87 & 0.825 & 0.548 \\
+Duration, matched words & 74 & 0.879 & 0.732 \\
+Duration, matched multiword prompts & 13 & 0.811 & 0.559 \\
+Duration, matched preprocessed & 87 & 0.786 & 0.518 \\
+Speech detector, original & Unequal & 0.850 & 0.854 \\
+Speech detector, matched & 87 & 0.750 & 0.632 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the original unmatched recordings, no detector could raise the duration
+ROC-AUC by more than $1-0.964=0.036$. This ceiling is a point estimate: in the
+leave-one-speaker-out refit used for stacking, which reproduces the 0.964,
+the duration ROC-AUC had a 95\% interval of 0.839 to 1.000, so the ceiling
+could be as large as 0.161, still below the approximate TORGO half-width of
+0.20 (Section~\ref{sec:stats}). For the matched duration AUC, the corresponding
+point-estimate ceiling is 0.175. These ceilings bound ranking only. At the
+inner-selected thresholds the detector's balanced accuracy exceeded that of
+duration (0.854 versus 0.689 on TORGO, 0.860 versus 0.667 on UA-Speech), and
+probability-scale measures are not bounded by it. The properly nested,
+exploratory estimate leads the incremental-value comparison: within each
+original outer fold, stacks trained on inner out-of-fold logits gave ROC-AUC
+0.896 with duration alone and 0.921 after adding the detector
+($\Delta_c=+0.025$; 95\% interval $-0.104$ to 0.196). This does not establish
+an increment. The one-feature stack ranked below the duration model itself
+(0.964), partly because fold-specific score scales differ. A secondary
+leave-one-speaker-out refit left ROC-AUC unchanged at 0.964 and lowered Brier
+score from 0.109 to 0.079 (paired difference $-0.030$; $-0.073$ to 0.007;
+Supplementary Table~S6). Its second-stage training logits can come from
+detector heads that saw the test speaker, so this probability-scale result
+is especially tentative.
+
+On UA-Speech the duration classifier ranked the 28 observed
+speakers perfectly (ROC-AUC 1.000). Every ordinary speaker-bootstrap resample
+preserves their ordering and gives 1.000, producing a degenerate [1.000,
+1.000] interval. Future speakers could reverse some patient--control pairs;
+the bootstrap therefore provides no informative uncertainty interval at this
+boundary. Unlike specificity, AUC is a ranking statistic across pairs, so
+the 13/13 binomial interval does not apply to it.
+
+Without duration, recording-level descriptors had ROC-AUC 0.479--0.668
+on TORGO. Adding level descriptors to duration did not improve on duration
+alone, and stacking the detector with all 16 descriptors gave an imprecise
+ROC-AUC increment of 0.021 (Table~\ref{tab:battery}). These secondary
+comparisons provide no demonstrated ranking gain over the strongest simple
+cue. On the shared-duration subset the unchanged detector still reached
+ROC-AUC 0.846, but that restriction does not match speaking rate or the
+spread of recording lengths.
+
+Given only silence, the speech model separated the UA-Speech groups (ROC-AUC
+0.927; approximate 95\% interval 0.83--1.00 from the Hanley--McNeil standard
+error) but ranked TORGO speakers at chance (0.461; 0.16--0.76; accuracy
+0.480). A head of the same design trained on these TORGO segments under the
+same folds and threshold rule did separate the groups (exploratory; ROC-AUC
+0.804, 0.564 to 1.000), numerically above the locked speech models scoring
+each speaker's 50 source recordings (0.721, 0.500 to 0.900; paired difference
+$+0.082$, $-0.125$ to 0.311). The thresholded accuracy of all controls was low
+(0.480--0.779) because their thresholds did not transfer, even for the
+duration controls, whose threshold-free discrimination was high. For the 25
+UA-Speech speakers with matching transcripts, restricting scoring to the 306
+prompts recorded by all of them (155 distinct words) did not reduce
+discrimination (seed-mean ROC-AUC 0.958 on all their recordings, 0.982 on the
+matched prompts). Seven of 125 speaker--seed decisions changed
+(Supplementary Fig.~S6), four of them for the mid-intelligibility speaker
+F04, whose mean probability rose from 0.18 to 0.72.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_confound_controls.pdf}
+\caption{Reference detector versus confound controls, all under the same
+speaker-level protocol. (a) Threshold-free discrimination: the duration-only
+classifier numerically exceeds the speech detector on both corpora
+(the duration-plus-level classifier contains the same duration statistics),
+and the speech model separates UA-Speech groups from silence alone. (b)
+Accuracy at the operative threshold (inner-selected per fold on TORGO, locked
+on UA-Speech); the thresholds of the confound classifiers did not transfer.
+Values are means over five seeds; black bars: speaker-bootstrap 95\%
+intervals of the reference. LR: logistic regression.}
+\label{fig:confounds}
+\end{figure}
+
+\begin{table}[pos=t]
+\caption{Confound battery, grouped by what each analysis tests. Values are
+means over five seeds, with the seed SD for Brier score and accuracy; ROC-AUC
+is computed per seed from speaker-level predictions. The first rows repeat the
+reference detector; the next block scores the locked detector on restricted
+or non-speech input, the next replaces the detector by logistic-regression
+(LR) classifiers given only the suspected cue, and the last adds the detector
+to them. Bal.\ acc.: balanced accuracy. UA-Speech scores of the LR
+controls come from one deterministic all-TORGO fit, so their ROC-AUC and Brier
+score have no seed variation; accuracy can vary because the threshold is
+selected per seed.}
+\label{tab:battery}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Analysis & Corpus & Speakers & ROC-AUC & Brier & Bal.\ acc. & Accuracy \\
+\midrule
+Reference detector (speech) & TORGO & 15 & 0.850 & $0.160\pm0.090$ & 0.854 & $0.853\pm0.087$ \\
+ & UA-Speech M3 & 28 & 0.966 & $0.130\pm0.020$ & 0.860 & $0.850\pm0.030$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Locked detector, restricted or non-speech input}} \\
+Silence only & TORGO & 15 & 0.461 & $0.391\pm0.024$ & 0.452 & $0.480\pm0.056$ \\
+ & UA-Speech M3 & 28 & 0.927 & $0.313\pm0.083$ & 0.538 & $0.571\pm0.062$ \\
+Duration-overlap subset & TORGO & 15 & 0.846 & $0.161\pm0.081$ & 0.843 & $0.840\pm0.060$ \\
+Matched prompts (306) & UA-Speech M3 & 25 & 0.982 & $0.127\pm0.020$ & 0.871 & $0.856\pm0.046$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Cue-only classifiers}} \\
+Duration-only LR & TORGO & 15 & 0.964 & $0.109\pm0.010$ & 0.689 & $0.707\pm0.076$ \\
+ & UA-Speech M3 & 28 & 1.000 & $0.275\pm0.000$ & 0.667 & $0.643\pm0.000$ \\
+Duration + level LR & TORGO & 15 & 0.921 & $0.123\pm0.009$ & 0.575 & $0.600\pm0.000$ \\
+ & UA-Speech M3 & 28 & 1.000 & $0.311\pm0.000$ & 0.793 & $0.779\pm0.089$ \\
+Silence-ratio LR & TORGO & 15 & 0.479 & $0.262\pm0.017$ & 0.488 & $0.520\pm0.030$ \\
+RMS (mean, SD) + peak LR & TORGO & 15 & 0.668 & $0.226\pm0.005$ & 0.500 & $0.533\pm0.000$ \\
+Spectral LR (8) & TORGO & 15 & 0.625 & $0.263\pm0.051$ & 0.454 & $0.480\pm0.030$ \\
+All 16 descriptors (incl.\ duration) LR & TORGO & 15 & 0.836 & $0.182\pm0.037$ & 0.591 & $0.613\pm0.087$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Cue plus detector}} \\
+16 descriptors + detector (stacked) & TORGO & 15 & 0.857 & $0.169\pm0.043$ & 0.636 & $0.653\pm0.056$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Test-time speaking-rate intervention}\label{sec:res-rate}
+
+Table~\ref{tab:ratepre} gives the pre-specified estimates. On the
+50-recording subset the unprocessed input gave ROC-AUC 0.861, sensitivity
+0.800 and specificity 0.886 (0.850, 0.850 and 0.857 with all recordings).
+Scores rose with slowing in both groups (1.152 logit per doubling of
+duration); the unprocessed point lies at the center of the symmetric rate
+range and so has no leverage on this slope. In this subset, however,
+dysarthric recordings were on average only 11\% longer than control
+recordings, whereas the group logits differed by 3.40. The projected ratio
+was $F=0.053$. Its upper bound (0.262) lay just above the 0.25 margin,
+which made the pre-specified classification
+inconclusive. Slowing controls and speeding dysarthric
+speakers lowered ROC-AUC by 0.150, whereas the reverse swap left it
+essentially unchanged.
+
+\begin{table}[pos=t]
+\caption{Pre-specified estimates of the test-time rate intervention (TORGO,
+15 speakers, 50 recordings each; unchanged outer-fold models; 95\%
+speaker-bootstrap intervals within diagnosis, 10{,}000 resamples). Slopes are
+in logit per doubling of duration (Eq.~\ref{eq:rate}).}
+\label{tab:ratepre}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Estimate & 95\% interval \\
+\midrule
+Projected ratio $F$ (primary) & 0.053 & $-0.066$ to 0.262 \\
+Rate response $S$, all speakers & 1.152 & 0.650 to 1.679 \\
+\quad Dysarthric speakers & 0.789 & 0.198 to 1.462 \\
+\quad Control speakers & 1.566 & 0.752 to 2.411 \\
+Group $\log_2$ duration gap $\delta_D$ & 0.156 & $-0.150$ to 0.465 \\
+Group logit gap $G$ & 3.399 & 1.279 to 5.321 \\
+$\Delta$ROC-AUC, controls $\times0.8$ and dysarthric $\times1.25$ & $-0.150$ & $-0.275$ to $-0.025$ \\
+$\Delta$ROC-AUC, reverse swap & $-0.004$ & $-0.089$ to 0.082 \\
+\addlinespace
+Median $|\Delta\text{logit}|$ vs.\ rate 1.0: unprocessed & $2\times10^{-7}$ & -- \\
+\quad round trip ($\times0.8$, then $\times1.25$) & 1.099 & -- \\
+\quad $\times0.8$; $\times1.25$ & 0.767; 0.536 & -- \\
+\midrule
+\multicolumn{3}{@{}l}{Pre-specified classification: inconclusive (95\% interval of $F$ includes 0.25)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The processing control prevents a causal reading of the rate response
+(Fig.~\ref{fig:rate}). A round trip restored duration but changed logits more
+(median absolute change 1.10) than either single stretch (0.77 and 0.54), and
+lowered control specificity from 0.886 to 0.171. Among one-pass processed
+inputs, slower speech scored higher, but different stretch directions may
+introduce different artifacts. The processing shift was already visible in
+frozen WavLM representations (Supplementary Section~S5). Thus the
+pre-specified rate-reliance classification remained inconclusive.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_rate_intervention.pdf}
+\caption{Pre-specified test-time speaking-rate intervention on TORGO (50
+recordings per speaker; unchanged outer-fold models and thresholds; intervals
+and bands: 95\% speaker bootstrap). (a) Seed-mean speaker logit after
+pitch-preserving time-stretching; ``none'': unprocessed input; open diamonds:
+round trip ($\times0.8$, then $\times1.25$), which restores the original
+length. Any processing raises both groups' scores, and among processed inputs
+slower speech scores higher. (b) Five-seed mean ROC-AUC (bars) and
+sensitivity and specificity at the locked thresholds; the dotted line
+separates the unprocessed and round-trip inputs from the single-pass rate
+changes. (c) Shift of each speaker's mean frozen WavLM representation under
+processing along the axis from the control to the dysarthric centroid of the
+unprocessed input (fraction of the axis length; mean and interval); positive
+values: toward the dysarthric group. ROC-AUC values are from the
+pre-specified analysis; sensitivity, specificity, panel (c) and the
+round-trip shifts are exploratory.}
+\label{fig:rate}
+\end{figure}
+
+\subsection{Severity-stratified errors}\label{sec:res-severity}
+
+Errors were concentrated in higher-intelligibility UA-Speech speakers and
+in the TORGO speakers with corpus-provided mild or moderate labels
+(Fig.~\ref{fig:severity}, Table~\ref{tab:severity}). On UA-Speech every
+speaker--seed pair in the very-low and low intelligibility strata (35 of 35)
+was detected, against 6 of 15 in the mid and 13 of 25 in the high stratum;
+F04, M08 and M14 were missed in all five seeds. Controls were separated
+perfectly from the very-low, low and mid strata (ROC-AUC 1.000 in every seed)
+but not from the high stratum, in which M08 and M14 were scored as low as
+controls. Within the dysarthric speakers, the seed-mean probability increased
+with intelligibility impairment (Spearman $\rho=0.80$, permutation $p<0.001$,
+$n=15$) and decreased with the intelligibility percentage ($\rho=-0.77$,
+$p=0.001$).
+
+On TORGO, all 20 speaker--seed pairs of the four severe speakers were
+detected, against 14 of 20 for the four non-severe speakers (7 of 10
+moderate, 7 of 10 mild). Controls were separated from severe speakers (mean
+ROC-AUC 0.943, range 0.929--1.000) much better than from non-severe speakers
+(0.757, range 0.321--0.929), and within the dysarthric speakers the seed-mean
+probability increased with corpus-provided severity ($\rho=0.82$, permutation
+$p=0.025$, $n=8$). The TORGO speaker missed most often, F03 (three of five
+seeds), is also the only dysarthric speaker whose recording count approaches
+that of the controls (Fig.~\ref{fig:inventory}a); with a single such case,
+this is an observation, not evidence of a mechanism.
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_severity.pdf}
+\caption{Held-out speaker probabilities by severity stratum. Dots: mean over
+five seeds (open: controls); vertical lines: range over seeds. Labeled
+speakers are dysarthric speakers with mean probability below 0.5 and
+controls above 0.6. The dotted line marks 0.5 for reference; decision
+thresholds were selected within each fold (Section~\ref{sec:protocol}) and
+were 0.429--0.492 for the locked models. (a) TORGO, speaker-held-out folds.
+(b) UA-Speech M3, locked TORGO models.}
+\label{fig:severity}
+\end{figure}
+
+\begin{table}[pos=t]
+\caption{Correct decisions by stratum at the operative threshold
+(inner-selected per fold on TORGO, locked on UA-Speech), counted over
+speaker--seed pairs (five seeds), and threshold-free separation from controls
+(mean ROC-AUC over seeds, range in brackets). The five seeds reuse the same
+speakers; a [1.000, 1.000] seed range does not quantify uncertainty for future
+speakers. Strata run from least to most impaired.}
+\label{tab:severity}
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Corpus (stratification) & Stratum & Speakers & Correct / pairs & ROC-AUC vs.\ controls \\
+\midrule
+TORGO & Control & 7 & 30/35 & -- \\
+(corpus severity label) & Mild & 2 & 7/10 & 0.786 [0.143, 1.000] \\
+ & Moderate & 2 & 7/10 & 0.729 [0.500, 0.929] \\
+ & \emph{Non-severe (mild + moderate)} & 4 & 14/20 & 0.757 [0.321, 0.929] \\
+ & Severe & 4 & 20/20 & 0.943 [0.929, 1.000] \\
+\addlinespace
+UA-Speech M3 & Control & 13 & 65/65 & -- \\
+(intelligibility category) & High & 5 & 13/25 & 0.898 [0.846, 0.954] \\
+ & Mid & 3 & 6/15 & 1.000 [1.000, 1.000] \\
+ & Low & 3 & 15/15 & 1.000 [1.000, 1.000] \\
+ & Very low & 4 & 20/20 & 1.000 [1.000, 1.000] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Utterance budget and microphone channel}\label{sec:res-budget}
+
+With one recording per speaker, TORGO accuracy was 0.655 versus 0.853 with
+all recordings; UA-Speech M3 ROC-AUC rose from 0.881 to 0.966
+(Fig.~\ref{fig:budget}; Supplementary Table~S3). Across UA-Speech channels,
+ROC-AUC ranged from 0.854 to 0.974. Channel comparisons also change the
+speaker set: M2, M4 and M8 omit dysarthric speakers, mostly from the
+very-low-intelligibility stratum (Supplementary Table~S2).
+
+\begin{figure}[pos=t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_budget_channels.pdf}
+\caption{Utterance budget and microphone channel. (a) Accuracy on TORGO and
+UA-Speech M3 when each speaker is scored from a random subset of recordings
+(mean $\pm$ seed SD); dashed lines: all recordings. (b) Accuracy of the
+locked models on each UA-Speech channel (mean over five seeds), on all
+available recordings and on the 23 speakers present on every channel; $n$:
+speakers with recordings on that channel. M2, M4 and M8 lack some speakers;
+M3 was the pre-specified primary channel.}
+\label{fig:budget}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Interpreting the detector's accuracy}
+
+Cue-only prediction and trained-detector response gave different answers
+(Table~\ref{tab:evidence}). The locked UA-Speech ROC-AUC of 0.966 describes a
+fixed-model transfer test after earlier exposure to that corpus; it is not
+independent external validation. The confound battery further constrains
+that reading: a duration classifier fitted on TORGO numerically exceeded the
+detector on both corpora, although the paired TORGO interval permits a
+detector advantage; the speech detector also separated UA-Speech groups on
+silence-only input. The detector kept its TORGO discrimination when the
+difference in typical recording length was removed, but it was not shown to
+add information beyond duration. Schu et al.\ \cite{schu2023torgo} showed
+that separately trained non-speech classifiers separate the groups in these
+corpora. Our trained-model audit adds restricted-input and processed-audio
+responses. It does not isolate ordinary-speech reliance on background or
+natural speaking rate.
+
+The cross-corpus result itself points to such properties. UA-Speech controls
+received near-zero probabilities in every seed, and a single recording per speaker already gave ROC-AUC 0.881. Both observations
+fit a cue present in most recordings, such as channel or session
+characteristics, and agree with the perfect separation by duration and with
+the silence result; the gain with more recordings (0.936 with five) shows
+that evidence also accumulates across recordings. Matched prompts argue
+against lexical content as the driver, but not against recording conditions.
+The higher cross-corpus than internal discrimination may reflect differences
+between the corpora, including duration or recording conditions, but these
+analyses do not isolate their contributions or establish better generalization.
+This is consistent with the
+finding that detection accuracy depends more on the dataset than on the
+embedding \cite{wihlborg2026evaluating}. Evaluation protocol alone can shift
+such figures substantially \cite{joshy2022severity,han2022sounds}; here,
+random utterance-level folds raised a simple classifier's ROC-AUC from 0.577
+to 0.837.
+
+Duration is not a pure artifact, because slow speech is a defining feature
+of dysarthria \cite{darley1969differential,tjaden2004rate}. The relevant
+question is therefore incremental value, which these corpora cannot resolve
+through speaker-level ranking. The properly nested exploratory stack gave a
+ROC-AUC increment of $+0.025$ over its duration-only stack, with an interval
+crossing zero. A secondary leave-one-speaker-out stack suggested lower Brier
+score with the detector, but its training logits can come from heads that saw
+the test speaker, so that result is especially tentative. Resolving the
+question requires corpora in which duration does not separate the groups.
+
+\subsection{Cue availability versus trained-detector response}
+
+Schu et al.\ showed that classifiers trained on non-speech audio can separate
+groups in TORGO and UA-Speech \cite{schu2023torgo}. Our added test audited a
+trained speech detector: a separate head trained here on TORGO low-energy
+segments reached 0.804 (exploratory), while the locked speech detector scored
+the tested TORGO segments near chance (0.461) and separated UA-Speech groups
+on silence-only input (0.927). The TORGO result does not exclude background
+reliance when speech is present, and the UA-Speech result does not establish
+it. Leading and trailing silence was trimmed before ordinary speech was
+encoded; scoring isolated segments does not measure their contribution to
+those ordinary-speech decisions. An intervention that isolates background
+while preserving speech is needed to test that reliance.
+
+\begin{table}[pos=t]
+\caption{Evidence matrix separating cue availability, cue-only numerical
+performance and trained-detector response. Numerical matching is not an
+equivalence result, and restricted-input or processed-audio responses do not
+establish reliance during ordinary speech. Values are ROC-AUC unless stated;
+brackets: 95\% speaker-bootstrap intervals; --: not applicable.
+LR: logistic regression.}
+\label{tab:evidence}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Cue, corpus & Available & Cue-only versus detector & Locked-detector response and ordinary-speech reliance \\
+\midrule
+Duration, TORGO & Yes: duration SD ranks the original 15 speakers perfectly (1.000; in-sample); matched SD AUC 0.893 & Numerical matching only: original LR 0.964 vs.\ detector 0.850; paired detector minus duration $-0.114$ [$-0.304$, 0.054] permits a detector advantage. Matched: 0.825 vs.\ 0.750; paired $-0.075$ [$-0.354$, 0.225] & Scores rise on slowed, vocoder-processed speech (1.15 logit per doubling [0.65, 1.68]); $F=0.05$ [$-0.07$, 0.26]. Processing effects leave natural-rate and duration-spread reliance unresolved \\
+\addlinespace
+Duration, UA-Speech & Yes: duration LR 1.000 on observed speakers & Numerical matching: 1.000 vs.\ 0.966; zero observed ranking headroom, with boundary uncertainty (Section~\ref{sec:res-battery}) & Ordinary-speech rate reliance not tested \\
+\addlinespace
+Non-speech audio, TORGO & Yes: low-energy head 0.804 [0.564, 1.000]; prior non-speech finding \cite{schu2023torgo} & Uncertain: head minus locked speech detector on the same recordings $+0.082$ [$-0.125$, 0.311] & Restricted-input AUC 0.461; ordinary-speech background reliance unresolved \\
+\addlinespace
+Non-speech audio, UA-Speech & Yes in prior work \cite{schu2023torgo} & Independent contribution beyond duration unresolved (duration + level LR 1.000) & Restricted-input AUC 0.927; ordinary-speech background reliance unresolved \\
+\addlinespace
+Lexical content, UA-Speech & Not tested & Not tested & Matched-prompt detector AUC 0.982 vs.\ 0.958 on all prompts; lexical reliance not isolated \\
+\addlinespace
+Vocoder processing, TORGO & -- & -- & Processing response observed (exploratory): round trip raised control logits by 3.29 [2.07, 4.70]; specificity 0.886 $\to$ 0.171. Reliance on natural speaking rate unresolved \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity to tempo and audio processing}
+
+The controls left open whether the detector relies on natural speaking rate.
+Recording length is not an explicit input, yet with the
+number of vocoder passes held equal, the same recordings scored higher when
+slowed. This is compatible with tempo encoding, a legitimate sign of
+dysarthria \cite{tjaden2004rate}, but direction-specific vocoder artifacts
+cannot be excluded
+\cite{driedger2016review}. How much of the separation tempo explains remains
+unresolved: in the subset the groups differed in typical duration by only
+about a tenth, and the upper bound of $F$ (0.26) lay just above the
+pre-specified 0.25 margin. If the point estimate (0.05) is close to the
+truth, the separation rests mainly on other properties, such as the spread
+of recording lengths, voice quality or recording conditions, which the
+experiment cannot tell apart.
+
+For deployment, the exploratory processing result matters more. Stretching
+that keeps the words intact, and a round trip that restores the original
+length, turned control speakers positive at the locked thresholds, and the
+shift was already present in the frozen encoder's representations. Vocoder
+artifacts may resemble dysarthric voice quality, or the model may respond to
+signal degradation in general; whether the artifacts were audible was not
+assessed. Either way, decisions were not robust to word-preserving
+processing, and the channel and silence results on UA-Speech point the same
+way, so locked thresholds would need to be re-verified whenever recording equipment,
+codecs or preprocessing change.
+
+\subsection{Missed patients and clinical consequences}
+
+UA-Speech errors concentrated in higher-intelligibility speakers. Two failure modes can be
+distinguished on UA-Speech. All three mid-intelligibility speakers were
+ranked above every control, yet F04 and M05 fell below the locked threshold
+in nine of their ten speaker--seed pairs; here the threshold, not the
+ranking, failed to transfer. The high-intelligibility speakers M08 and M14,
+in contrast, were scored like controls, so the problem lies in the
+representation itself. Perfect ranking of the mid stratum is not evidence of a
+speech marker, because a recording cue shared by all UA-Speech patients would
+produce the same pattern. These higher-intelligibility speakers warrant
+attention when considering screening, but their corpus categories do not
+establish clinical stage or disease severity. Aggregate accuracy hides their errors.
+
+\subsection{Implications for evaluation and reporting}\label{sec:implications}
+
+Four practices follow from these results. First, simple-cue baselines
+(duration, recording-condition descriptors and silence) should be reported
+under the same speaker-level protocol as the proposed model, and the model's
+contribution framed as its increment over them. The same remedy applies in
+other speech-health domains, where a confound with a plausible clinical link
+carried much of the signal
+\cite{coppock2024audio,han2022sounds,hires2023parkinson}. Second,
+threshold-free and thresholded metrics should be reported together, and
+thresholds locked before a fixed-model transfer test: the same inner-selected rule
+gave a sensitivity of 0.850 on TORGO and 0.720 on UA-Speech. The observed
+13/13 UA-Speech controls classified correctly imply only a 0.753 exact 95\%
+lower bound for specificity; they do not justify a zero-false-referral claim
+in a target population. Third, errors should be stratified by
+severity. Fourth, a suspected cue should be tested by intervening on it at
+test time, with a processing-only control and the change in locked decisions
+reported. Table~\ref{tab:checklist} lists these items together with the
+partitioning and uncertainty items enforced by the protocol. They complement
+general guidance for clinical prediction models such as TRIPOD+AI
+\cite{collins2024tripodai} and can be computed on any corpus with speaker
+identifiers.
+
+A future dysarthria corpus should align patient and control microphone, room
+and session protocols, measure duration and speaking rate, and recruit enough
+speakers for useful precision (about 40--120 per class for a $\pm0.05$
+interval at AUCs of 0.95--0.85; Fig.~\ref{fig:precision}b). It could test an
+increment over duration if the groups also have overlapping duration
+distributions. Multiple rate manipulations, listening checks and
+processing-only controls could help distinguish tempo from artifacts.
+
+\begin{table}[pos=t]
+\caption{Reporting items for confound-aware evaluation of speech-based
+clinical classifiers on small corpora, and where each is reported here.}
+\label{tab:checklist}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Domain & Item & This study \\
+\midrule
+Partitioning & Physical speaker as unit; all sessions/microphones together; size of the speaker-overlap effect & Sect.~\ref{sec:data}, \ref{sec:protocol}, \ref{sec:res-torgo} \\
+ & Model selection and threshold inside inner folds only & Sect.~\ref{sec:protocol} \\
+\addlinespace
+Uncertainty & Speaker-cluster intervals; seeds reported separately & Tables~\ref{tab:main}, \ref{tab:seeds} \\
+ & Attainable precision at the available number of speakers (critical AUC, standard error) & Sect.~\ref{sec:stats}, Fig.~\ref{fig:precision} \\
+\addlinespace
+External data & Models and thresholds locked and hashed before access & Sect.~\ref{sec:external} \\
+\addlinespace
+Thresholds & Threshold-free and thresholded metrics; transfer reported & Tables~\ref{tab:main}, \ref{tab:battery} \\
+\addlinespace
+Confounds & Inventory of recordings and duration statistics per speaker & Fig.~\ref{fig:inventory} \\
+ & Duration-only, recording-level (without duration), silence-only controls & Fig.~\ref{fig:confounds}, Table~\ref{tab:battery} \\
+ & Simple baselines (linear probe, standard acoustic features) under the same protocol & Table~\ref{tab:ablation} \\
+ & Paired comparison with the strongest control; incremental value & Sect.~\ref{sec:res-battery} \\
+ & Matched content and channel variation & Sect.~\ref{sec:res-battery}, \ref{sec:res-budget} \\
+ & Test-time intervention on the suspected cue, with a processing-only control and the change in locked decisions & Sect.~\ref{sec:res-rate}, Fig.~\ref{fig:rate} \\
+\addlinespace
+Clinical relevance & Errors by severity stratum & Table~\ref{tab:severity} \\
+ & Performance versus recordings available per speaker & Fig.~\ref{fig:budget}a \\
+\addlinespace
+Reproducibility & Full configuration and software versions; configuration and weight hashes & Table~\ref{tab:config}, Sect.~\ref{sec:external}, \ref{sec:stats} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}\label{sec:limitations}
+
+The controls show that simple cues can numerically match the detector's
+discrimination; the paired interval still permits a detector advantage. The
+restricted-input and processing responses do not resolve ordinary-speech
+reliance. The duration-overlap subset removed the
+difference in recording length but not differences in speaking rate within
+recordings, and within each
+diagnostic group speaker scores did not consistently track mean duration
+(Supplementary Section~S4). The increment over duration remained imprecise
+(95\% interval $-0.10$ to 0.20 in ROC-AUC in the original folds), and the
+leave-one-speaker-out estimate has second-stage leakage,
+because the stacker's training logits could come from models that had seen
+the test speaker. The rate intervention was limited by a processing effect larger than
+the rate effect, possibly direction-specific artifacts and a single
+stretching method; $F$ extrapolates linearly from $\pm25\%$ rate changes,
+reflects only the mean-duration difference and rests on 50 recordings per
+speaker. The same processing effect left reliance on the within-speaker spread of
+durations unresolved (Supplementary Section~S6).
+Prompt matching reduced the duration classifier's AUC by point estimate,
+but retained only 87 recordings per speaker and relied on a third-party
+text index that was not checked against the original \texttt{prompts/} files. The
+paired interval includes no change, so this analysis does not quantify a
+causal contribution of prompt mix to the original AUC. Annotation coverage
+was lower in dysarthric speakers, leaving the full prompt-type composition
+uncertain.
+
+Prior exposure to UA-Speech limits claims of independent validation despite
+the hash lock in the current cross-corpus evaluation (Section~\ref{sec:external}),
+and the severity, locked-decision and follow-up analyses were specified after
+the primary analysis or the main
+results. Inner-fold thresholds were set on the speakers used for early
+stopping and are likely optimistic, consistent with the shortfall from the
+0.90 sensitivity target; Youden's $J$ did no better. The silence segments may
+contain residual speech, although the speech model scored them at chance on
+TORGO; TORGO severity labels are relative; and microphone-specific
+preprocessing could create or amplify channel cues. A logistic regression on
+the same frozen features matched the head in ROC-AUC
+(Section~\ref{sec:res-ablation}), so the head adds no demonstrated
+discrimination over a linear probe.
+
+Both corpora are small, consist of English read or isolated-word speech and
+are dominated by cerebral palsy, so the results may not transfer to
+spontaneous speech, other etiologies or languages, or recordings in which
+patients and controls share equipment and setting. With three or four female
+speakers per TORGO group, performance was not analyzed by sex. Only one
+encoder family was studied, and only frozen; a fine-tuned encoder may absorb
+recording cues differently. Finally, only large effects are detectable at
+these sample sizes (Section~\ref{sec:stats}), and seeds are repeated
+partitions of the same people, not additional participants.
+
+\section{Conclusions}\label{sec:conclusions}
+
+Whether a shortcut cue is available, whether a cue-only model numerically
+matches a detector and whether the detector relies on that cue in ordinary
+speech are separate questions. We provide a locked, speaker-level protocol
+for cue-only comparisons and trained-model response tests. The frozen WavLM detector reached a pooled
+cross-validation ROC-AUC of 0.850 on held-out TORGO speakers, using scores from
+different fold models, and 0.966 in a UA-Speech fixed-model transfer test. Recording duration
+alone reached 0.964 on the original unmatched TORGO inventory and 1.000 on
+UA-Speech; the speech model separated UA-Speech groups
+from silence (0.927), and UA-Speech misses concentrated among
+higher-intelligibility speakers.
+
+Two conclusions extend beyond this detector. First, duration leaves little
+observed ROC-AUC headroom on the original, unmatched TORGO inventory (0.036
+as a point estimate) and none on the observed UA-Speech speakers, but the
+prompt-matched TORGO point-estimate ceiling is 0.175. These sample-based
+ceilings and numerical cue-only matching do not establish equivalence or a
+disease-specific speech marker. Second, the locked models
+responded differently to isolated non-speech audio across the corpora; that
+response does not identify background reliance when speech is present.
+Reporting confound controls under the detector's
+own protocol, locked thresholds, attainable precision and
+severity-stratified errors would let readers judge what an accuracy figure on
+a small clinical speech corpus actually shows.
+
+\section*{CRediT authorship contribution statement}
+\textbf{S M Asiful Islam Saky:} Conceptualization, Methodology, Software, Formal analysis,
+Investigation, Data curation, Validation, Visualization, Writing -- original
+draft, Writing -- review \& editing.
+\textbf{Jahid Hassan Noor:} Methodology, Software, Data curation, Validation,
+Visualization, Writing -- original draft.
+\textbf{Hum Yan Chai:} Conceptualization, Validation, Project administration,
+Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work
+reported in this paper.
+
+\section*{Data availability}
+The TORGO dataset is available from the University of Toronto
+(\url{https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html}).
+The UA-Speech dataset is available upon request from the University of
+Illinois Urbana-Champaign (\url{https://speechtechnology.web.illinois.edu/uaspeech/}).
+The accompanying \texttt{reproducibility/} archive includes the TORGO outer-
+and inner-fold speaker IDs and predictions, UA-Speech M3 per-speaker
+predictions, the five deployment heads and scalers, their SHA-256 hashes and
+thresholds, and the analysis plans. The V10.3 rate plan preceded that
+intervention; the V10.4 and V10.5 plans document exploratory follow-ups.
+The code and further analysis data are available from the corresponding
+author upon reasonable request.
+
+\section*{Supplementary material}
+Supplementary material associated with this article (Supplementary Tables
+S1--S11 and Figures S1--S8) is provided as a separate file.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references} % Ensure references.bib is present in the Overleaf project
+
+\end{document}

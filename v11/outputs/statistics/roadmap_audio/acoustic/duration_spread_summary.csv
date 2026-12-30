@@ -1,0 +1,2 @@
+n_speakers,mean_original_sd,mean_equalized_sd,mean_roundtrip_sd,scope
+43,0.3985392441860464,0.08208066860465117,0.3985392441860464,selected recordings only; no independent acoustic-artifact validation

@@ -1,0 +1,3 @@
+dataset,status,n_speakers,per_cell
+TORGO,diagnostic; target-label-informed subset only,12,3
+UA-Speech,diagnostic; target-label-informed subset only,16,4

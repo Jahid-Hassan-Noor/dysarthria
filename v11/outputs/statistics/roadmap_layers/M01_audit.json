@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "ee69baa3f5f2dd37493516acd5a5018797dd9fa25fedafc6c7f7ce53e7bd6ce3",
+  "code": "ec53d3bcda375d1d759c56973b9e9e40f17a004132b8b322d33c5d3d031f42ee",
+  "cross_model_cka": "blocked: a second encoder checkpoint/extraction required",
+  "layers": 12,
+  "model": "M01",
+  "records": 86,
+  "scope": "real-weight fresh small identity sample; grouped recording probes; no clinical interpretation",
+  "speakers": 43
+}

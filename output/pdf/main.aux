@@ -1,0 +1,216 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\csgdef{mark@corau3}{1}
+\emailauthor{humyc@utar.edu.my}{Hum Yan Chai}
+\HyPL@Entry{0<</P(\376\377\0000)>>}
+\providecommand \oddpage@label [2]{}
+\citation{darley1969differential}
+\citation{berisha2024responsible}
+\citation{rudzicz2012torgo}
+\citation{kim2008uaspeech}
+\citation{baevski2020wav2vec,hsu2021hubert,chen2022wavlm}
+\citation{javanmardi2024pretrained}
+\citation{kapoor2023leakage}
+\citation{joshy2022severity}
+\citation{berisha2022reported}
+\citation{cabitza2021external}
+\citation{botelho2022challenges}
+\citation{darley1969differential,tjaden2004rate}
+\citation{zech2018variable,degrave2021shortcuts,geirhos2020shortcut}
+\HyPL@Entry{1<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{schu2023torgo}
+\citation{wihlborg2026evaluating}
+\citation{liu2024cleverhans}
+\citation{schu2023torgo}
+\citation{wihlborg2026evaluating}
+\citation{brown2023shortcut}
+\citation{belinkov2022probing,elazar2021amnesic}
+\citation{elazar2021amnesic,brown2023shortcut}
+\citation{pencina2008evaluating}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Closest prior work and the levels at which each examines a suspected shortcut (levels defined in Section\nobreakspace  {}\ref  {sec:intro}; headroom: whether the corpus leaves room for an increment over the cue). CV: cross-validation; --: not applicable.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:related}{{1}{2}{Closest prior work and the levels at which each examines a suspected shortcut (levels defined in Section~\ref {sec:intro}; headroom: whether the corpus leaves room for an increment over the cue). CV: cross-validation; --: not applicable}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Methods}{3}{section.2}\protected@file@percent }
+\newlabel{sec:methods}{{2}{3}{Methods}{section.2}{}}
+\citation{rudzicz2012torgo}
+\citation{kim2008uaspeech}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Study design. (A) A speaker-bag attention head on frozen WavLM features is evaluated on TORGO by nested speaker-level cross-validation; every speaker is held out once per seed and thresholds are chosen on inner folds only (internal estimate $\theta _{\mathrm  {int}}$). (B) Heads and thresholds refitted on all TORGO speakers are fingerprinted (SHA-256) before UA-Speech is scored after locking for this run and without adaptation (fixed-model transfer estimate $\theta _{\mathrm  {ext}}$). The authors had earlier exposure to UA-Speech, so the lock does not establish independent external validation. (C) Each suspected cue is examined under the same partitions, seeds and threshold rule for availability, numerical matching (gap $\Gamma _c$; ceiling on $\Delta _c$) and restricted-input or processing response (silence response $\mathrm  {AUC}_{\mathrm  {sil}}$; hypothetical rate-response ratio $F$), together with robustness checks and severity-stratified errors. Estimands are defined in Section\nobreakspace  {}\ref  {sec:estimands}.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:design}{{1}{4}{Study design. (A) A speaker-bag attention head on frozen WavLM features is evaluated on TORGO by nested speaker-level cross-validation; every speaker is held out once per seed and thresholds are chosen on inner folds only (internal estimate $\theta _{\mathrm {int}}$). (B) Heads and thresholds refitted on all TORGO speakers are fingerprinted (SHA-256) before UA-Speech is scored after locking for this run and without adaptation (fixed-model transfer estimate $\theta _{\mathrm {ext}}$). The authors had earlier exposure to UA-Speech, so the lock does not establish independent external validation. (C) Each suspected cue is examined under the same partitions, seeds and threshold rule for availability, numerical matching (gap $\Gamma _c$; ceiling on $\Delta _c$) and restricted-input or processing response (silence response $\mathrm {AUC}_{\mathrm {sil}}$; hypothetical rate-response ratio $F$), together with robustness checks and severity-stratified errors. Estimands are defined in Section~\ref {sec:estimands}}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Corpora}{4}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:data}{{2.1}{4}{Corpora}{subsection.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Corpora and their role in the study. Speaker counts refer to physical speakers. CV: cross-validation; F/M: female/male; ALS: amyotrophic lateral sclerosis.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:corpora}{{2}{5}{Corpora and their role in the study. Speaker counts refer to physical speakers. CV: cross-validation; F/M: female/male; ALS: amyotrophic lateral sclerosis}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces TORGO inventory at the speaker level. (a) Recordings per physical speaker (11{,}454 control, 6{,}176 dysarthric): control speakers contribute up to about 2{,}250 recordings and dysarthric speakers mostly 260--840, with F03 the exception. (b) Median recording duration versus the within-speaker standard deviation of duration (raw recordings). Median duration overlaps between the groups (speaker-level ROC-AUC 0.554), whereas the spread of durations separates every dysarthric speaker from every control (ROC-AUC 1.000; shaded band: gap between the groups). The four-feature duration-only classifier's ROC-AUC of 0.964 uses the original unmatched inventory; the exploratory 0.825 estimate jointly restricts to 87 shared prompts, one microphone and equal recording counts. Neither property depends on the acoustic content of a single word, so both are candidate shortcuts.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:inventory}{{2}{5}{TORGO inventory at the speaker level. (a) Recordings per physical speaker (11{,}454 control, 6{,}176 dysarthric): control speakers contribute up to about 2{,}250 recordings and dysarthric speakers mostly 260--840, with F03 the exception. (b) Median recording duration versus the within-speaker standard deviation of duration (raw recordings). Median duration overlaps between the groups (speaker-level ROC-AUC 0.554), whereas the spread of durations separates every dysarthric speaker from every control (ROC-AUC 1.000; shaded band: gap between the groups). The four-feature duration-only classifier's ROC-AUC of 0.964 uses the original unmatched inventory; the exploratory 0.825 estimate jointly restricts to 87 shared prompts, one microphone and equal recording counts. Neither property depends on the acoustic content of a single word, so both are candidate shortcuts}{figure.2}{}}
+\citation{pencina2008evaluating}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Estimands: availability, numerical matching and response}{6}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:estimands}{{2.2}{6}{Estimands: availability, numerical matching and response}{subsection.2.2}{}}
+\newlabel{eq:rate}{{1}{6}{Estimands: availability, numerical matching and response}{equation.2.1}{}}
+\citation{chen2022wavlm}
+\citation{yang2022torchaudio}
+\citation{xiong2025mitigating}
+\citation{ilse2018attention}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Preprocessing and frozen WavLM features}{7}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:features}{{2.3}{7}{Preprocessing and frozen WavLM features}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Speaker-bag attention detector}{7}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:model}{{2.4}{7}{Speaker-bag attention detector}{subsection.2.4}{}}
+\newlabel{eq:mix}{{2}{7}{Speaker-bag attention detector}{equation.2.2}{}}
+\citation{loshchilov2019adamw}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Configuration of the reference detector (frozen WavLM Base encoder and speaker-bag attention head). SD: standard deviation; LN: layer normalization; GELU: Gaussian error linear unit; lr: learning rate.}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:config}{{3}{8}{Configuration of the reference detector (frozen WavLM Base encoder and speaker-bag attention head). SD: standard deviation; LN: layer normalization; GELU: Gaussian error linear unit; lr: learning rate}{table.3}{}}
+\newlabel{eq:att}{{3}{8}{Speaker-bag attention detector}{equation.2.3}{}}
+\newlabel{eq:pool}{{4}{8}{Speaker-bag attention detector}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Nested speaker-level cross-validation}{8}{subsection.2.5}\protected@file@percent }
+\newlabel{sec:protocol}{{2.5}{8}{Nested speaker-level cross-validation}{subsection.2.5}{}}
+\citation{varma2006bias}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Locked cross-corpus evaluation}}{9}{algorithm.1}\protected@file@percent }
+\newlabel{alg:lock}{{1}{9}{Locked cross-corpus evaluation}{algorithm.1}{}}
+\newlabel{eq:thr}{{6}{9}{Nested speaker-level cross-validation}{equation.2.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Locked cross-corpus evaluation}{9}{subsection.2.6}\protected@file@percent }
+\newlabel{sec:external}{{2.6}{9}{Locked cross-corpus evaluation}{subsection.2.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Confound battery: cue-only controls and test-time interventions}{9}{subsection.2.7}\protected@file@percent }
+\newlabel{sec:battery}{{2.7}{9}{Confound battery: cue-only controls and test-time interventions}{subsection.2.7}{}}
+\citation{flanagan1966phase,mcfee2015librosa}
+\citation{kim2008uaspeech}
+\citation{alsayegh2025benchmarking}
+\citation{alsayegh2025benchmarking}
+\citation{wu2025dars}
+\citation{guo2017calibration}
+\citation{field2007bootstrap}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8}Severity-stratified error analysis}{12}{subsection.2.8}\protected@file@percent }
+\newlabel{sec:severity}{{2.8}{12}{Severity-stratified error analysis}{subsection.2.8}{}}
+\citation{hanley1982auc}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.9}Metrics and statistical analysis}{13}{subsection.2.9}\protected@file@percent }
+\newlabel{sec:stats}{{2.9}{13}{Metrics and statistical analysis}{subsection.2.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces What a corpus of a given size can establish about a speaker-level ROC-AUC. (a) Smallest AUC that differs from chance at one-sided $\alpha =0.05$ under the exact Mann--Whitney null distribution (balanced classes). (b) Approximate 95\% half-width of an AUC estimate (Hanley--McNeil standard error) at true AUCs of 0.85 and 0.95. Points mark the two corpora at the geometric mean of their class sizes (TORGO $\sqrt  {8\times 7}$, UA-Speech $\sqrt  {15\times 13}$) and the exact values for their unbalanced sizes; the cross marks the lowest TORGO seed, which falls below the critical value.}}{14}{figure.3}\protected@file@percent }
+\newlabel{fig:precision}{{3}{14}{What a corpus of a given size can establish about a speaker-level ROC-AUC. (a) Smallest AUC that differs from chance at one-sided $\alpha =0.05$ under the exact Mann--Whitney null distribution (balanced classes). (b) Approximate 95\% half-width of an AUC estimate (Hanley--McNeil standard error) at true AUCs of 0.85 and 0.95. Points mark the two corpora at the geometric mean of their class sizes (TORGO $\sqrt {8\times 7}$, UA-Speech $\sqrt {15\times 13}$) and the exact values for their unbalanced sizes; the cross marks the lowest TORGO seed, which falls below the critical value}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Results}{14}{section.3}\protected@file@percent }
+\newlabel{sec:results}{{3}{14}{Results}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Speaker-held-out performance on TORGO}{14}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:res-torgo}{{3.1}{14}{Speaker-held-out performance on TORGO}{subsection.3.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Speaker-level performance of the reference detector. TORGO ROC-AUC pools held-out speaker scores from different outer-fold models within each seed; it is not a single deployed-model AUC. Mean $\pm $ SD over five seeds; brackets: speaker-cluster bootstrap 95\% interval except UA-Speech specificity, which uses a two-sided exact binomial interval for 13/13 controls. $n$: number of speakers; PR-AUC: average precision; ECE: expected calibration error.}}{15}{table.4}\protected@file@percent }
+\newlabel{tab:main}{{4}{15}{Speaker-level performance of the reference detector. TORGO ROC-AUC pools held-out speaker scores from different outer-fold models within each seed; it is not a single deployed-model AUC. Mean $\pm $ SD over five seeds; brackets: speaker-cluster bootstrap 95\% interval except UA-Speech specificity, which uses a two-sided exact binomial interval for 13/13 controls. $n$: number of speakers; PR-AUC: average precision; ECE: expected calibration error}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Component ablation and simple baselines}{15}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:res-ablation}{{3.2}{15}{Component ablation and simple baselines}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Per-seed speaker-level results of the reference detector. Seeds are repeated partitions of the same speakers (TORGO) or repeated deployment fits applied to the same speakers (UA-Speech). Bal.\ acc.: balanced accuracy.}}{16}{table.5}\protected@file@percent }
+\newlabel{tab:seeds}{{5}{16}{Per-seed speaker-level results of the reference detector. Seeds are repeated partitions of the same speakers (TORGO) or repeated deployment fits applied to the same speakers (UA-Speech). Bal.\ acc.: balanced accuracy}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Component ablation and simple baselines on TORGO (same seeds, splits and threshold rule; mean $\pm $ SD over five seeds, $n=15$ speakers). The first four rows form a $2\times 2$ design (layers $\times $ pooling); the fifth removes the frame standard deviation from the reference. LR: logistic regression on speaker-mean features; Bal.\ acc.: balanced accuracy; ECE: expected calibration error.}}{16}{table.6}\protected@file@percent }
+\newlabel{tab:ablation}{{6}{16}{Component ablation and simple baselines on TORGO (same seeds, splits and threshold rule; mean $\pm $ SD over five seeds, $n=15$ speakers). The first four rows form a $2\times 2$ design (layers $\times $ pooling); the fifth removes the frame standard deviation from the reference. LR: logistic regression on speaker-mean features; Bal.\ acc.: balanced accuracy; ECE: expected calibration error}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Fixed-model transfer test on UA-Speech}{16}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:res-ua}{{3.3}{16}{Fixed-model transfer test on UA-Speech}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Duration, recording-level and silence controls}{16}{subsection.3.4}\protected@file@percent }
+\newlabel{sec:res-battery}{{3.4}{16}{Duration, recording-level and silence controls}{subsection.3.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Speaker-level ROC (left) and precision--recall (right) curves, one per seed, with the per-seed ROC-AUC and average precision (AP; reported as PR-AUC in Table\nobreakspace  {}\ref  {tab:seeds}). (a) TORGO held-out speakers. (b) UA-Speech M3 scored by the locked TORGO models. The step shapes reflect the small number of speakers; dotted lines: chance (ROC) and prevalence (precision--recall).}}{17}{figure.4}\protected@file@percent }
+\newlabel{fig:roc}{{4}{17}{Speaker-level ROC (left) and precision--recall (right) curves, one per seed, with the per-seed ROC-AUC and average precision (AP; reported as PR-AUC in Table~\ref {tab:seeds}). (a) TORGO held-out speakers. (b) UA-Speech M3 scored by the locked TORGO models. The step shapes reflect the small number of speakers; dotted lines: chance (ROC) and prevalence (precision--recall)}{figure.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Prompt- and microphone-matched TORGO duration (exploratory).}{17}{section*.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Exploratory TORGO duration analysis after exact prompt and array microphone matching. Values are five-seed means of held-out physical-speaker metrics; each seed evaluates the same 15 people. Original rows use the full, unmatched recording inventory. BA: balanced accuracy at the inner-selected threshold.}}{18}{table.7}\protected@file@percent }
+\newlabel{tab:torgo-prompt-match}{{7}{18}{Exploratory TORGO duration analysis after exact prompt and array microphone matching. Values are five-seed means of held-out physical-speaker metrics; each seed evaluates the same 15 people. Original rows use the full, unmatched recording inventory. BA: balanced accuracy at the inner-selected threshold}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Test-time speaking-rate intervention}{19}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:res-rate}{{3.5}{19}{Test-time speaking-rate intervention}{subsection.3.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Reference detector versus confound controls, all under the same speaker-level protocol. (a) Threshold-free discrimination: the duration-only classifier numerically exceeds the speech detector on both corpora (the duration-plus-level classifier contains the same duration statistics), and the speech model separates UA-Speech groups from silence alone. (b) Accuracy at the operative threshold (inner-selected per fold on TORGO, locked on UA-Speech); the thresholds of the confound classifiers did not transfer. Values are means over five seeds; black bars: speaker-bootstrap 95\% intervals of the reference. LR: logistic regression.}}{20}{figure.5}\protected@file@percent }
+\newlabel{fig:confounds}{{5}{20}{Reference detector versus confound controls, all under the same speaker-level protocol. (a) Threshold-free discrimination: the duration-only classifier numerically exceeds the speech detector on both corpora (the duration-plus-level classifier contains the same duration statistics), and the speech model separates UA-Speech groups from silence alone. (b) Accuracy at the operative threshold (inner-selected per fold on TORGO, locked on UA-Speech); the thresholds of the confound classifiers did not transfer. Values are means over five seeds; black bars: speaker-bootstrap 95\% intervals of the reference. LR: logistic regression}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Severity-stratified errors}{20}{subsection.3.6}\protected@file@percent }
+\newlabel{sec:res-severity}{{3.6}{20}{Severity-stratified errors}{subsection.3.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Confound battery, grouped by what each analysis tests. Values are means over five seeds, with the seed SD for Brier score and accuracy; ROC-AUC is computed per seed from speaker-level predictions. The first rows repeat the reference detector; the next block scores the locked detector on restricted or non-speech input, the next replaces the detector by logistic-regression (LR) classifiers given only the suspected cue, and the last adds the detector to them. Bal.\ acc.: balanced accuracy. UA-Speech scores of the LR controls come from one deterministic all-TORGO fit, so their ROC-AUC and Brier score have no seed variation; accuracy can vary because the threshold is selected per seed.}}{21}{table.8}\protected@file@percent }
+\newlabel{tab:battery}{{8}{21}{Confound battery, grouped by what each analysis tests. Values are means over five seeds, with the seed SD for Brier score and accuracy; ROC-AUC is computed per seed from speaker-level predictions. The first rows repeat the reference detector; the next block scores the locked detector on restricted or non-speech input, the next replaces the detector by logistic-regression (LR) classifiers given only the suspected cue, and the last adds the detector to them. Bal.\ acc.: balanced accuracy. UA-Speech scores of the LR controls come from one deterministic all-TORGO fit, so their ROC-AUC and Brier score have no seed variation; accuracy can vary because the threshold is selected per seed}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Pre-specified estimates of the test-time rate intervention (TORGO, 15 speakers, 50 recordings each; unchanged outer-fold models; 95\% speaker-bootstrap intervals within diagnosis, 10{,}000 resamples). Slopes are in logit per doubling of duration (Eq.\nobreakspace  {}\ref  {eq:rate}).}}{21}{table.9}\protected@file@percent }
+\newlabel{tab:ratepre}{{9}{21}{Pre-specified estimates of the test-time rate intervention (TORGO, 15 speakers, 50 recordings each; unchanged outer-fold models; 95\% speaker-bootstrap intervals within diagnosis, 10{,}000 resamples). Slopes are in logit per doubling of duration (Eq.~\ref {eq:rate})}{table.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Pre-specified test-time speaking-rate intervention on TORGO (50 recordings per speaker; unchanged outer-fold models and thresholds; intervals and bands: 95\% speaker bootstrap). (a) Seed-mean speaker logit after pitch-preserving time-stretching; ``none'': unprocessed input; open diamonds: round trip ($\times 0.8$, then $\times 1.25$), which restores the original length. Any processing raises both groups' scores, and among processed inputs slower speech scores higher. (b) Five-seed mean ROC-AUC (bars) and sensitivity and specificity at the locked thresholds; the dotted line separates the unprocessed and round-trip inputs from the single-pass rate changes. (c) Shift of each speaker's mean frozen WavLM representation under processing along the axis from the control to the dysarthric centroid of the unprocessed input (fraction of the axis length; mean and interval); positive values: toward the dysarthric group. ROC-AUC values are from the pre-specified analysis; sensitivity, specificity, panel (c) and the round-trip shifts are exploratory.}}{22}{figure.6}\protected@file@percent }
+\newlabel{fig:rate}{{6}{22}{Pre-specified test-time speaking-rate intervention on TORGO (50 recordings per speaker; unchanged outer-fold models and thresholds; intervals and bands: 95\% speaker bootstrap). (a) Seed-mean speaker logit after pitch-preserving time-stretching; ``none'': unprocessed input; open diamonds: round trip ($\times 0.8$, then $\times 1.25$), which restores the original length. Any processing raises both groups' scores, and among processed inputs slower speech scores higher. (b) Five-seed mean ROC-AUC (bars) and sensitivity and specificity at the locked thresholds; the dotted line separates the unprocessed and round-trip inputs from the single-pass rate changes. (c) Shift of each speaker's mean frozen WavLM representation under processing along the axis from the control to the dysarthric centroid of the unprocessed input (fraction of the axis length; mean and interval); positive values: toward the dysarthric group. ROC-AUC values are from the pre-specified analysis; sensitivity, specificity, panel (c) and the round-trip shifts are exploratory}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Utterance budget and microphone channel}{22}{subsection.3.7}\protected@file@percent }
+\newlabel{sec:res-budget}{{3.7}{22}{Utterance budget and microphone channel}{subsection.3.7}{}}
+\citation{schu2023torgo}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Held-out speaker probabilities by severity stratum. Dots: mean over five seeds (open: controls); vertical lines: range over seeds. Labeled speakers are dysarthric speakers with mean probability below 0.5 and controls above 0.6. The dotted line marks 0.5 for reference; decision thresholds were selected within each fold (Section\nobreakspace  {}\ref  {sec:protocol}) and were 0.429--0.492 for the locked models. (a) TORGO, speaker-held-out folds. (b) UA-Speech M3, locked TORGO models.}}{23}{figure.7}\protected@file@percent }
+\newlabel{fig:severity}{{7}{23}{Held-out speaker probabilities by severity stratum. Dots: mean over five seeds (open: controls); vertical lines: range over seeds. Labeled speakers are dysarthric speakers with mean probability below 0.5 and controls above 0.6. The dotted line marks 0.5 for reference; decision thresholds were selected within each fold (Section~\ref {sec:protocol}) and were 0.429--0.492 for the locked models. (a) TORGO, speaker-held-out folds. (b) UA-Speech M3, locked TORGO models}{figure.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Correct decisions by stratum at the operative threshold (inner-selected per fold on TORGO, locked on UA-Speech), counted over speaker--seed pairs (five seeds), and threshold-free separation from controls (mean ROC-AUC over seeds, range in brackets). The five seeds reuse the same speakers; a [1.000, 1.000] seed range does not quantify uncertainty for future speakers. Strata run from least to most impaired.}}{23}{table.10}\protected@file@percent }
+\newlabel{tab:severity}{{10}{23}{Correct decisions by stratum at the operative threshold (inner-selected per fold on TORGO, locked on UA-Speech), counted over speaker--seed pairs (five seeds), and threshold-free separation from controls (mean ROC-AUC over seeds, range in brackets). The five seeds reuse the same speakers; a [1.000, 1.000] seed range does not quantify uncertainty for future speakers. Strata run from least to most impaired}{table.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Discussion}{23}{section.4}\protected@file@percent }
+\newlabel{sec:discussion}{{4}{23}{Discussion}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Interpreting the detector's accuracy}{23}{subsection.4.1}\protected@file@percent }
+\citation{wihlborg2026evaluating}
+\citation{joshy2022severity,han2022sounds}
+\citation{darley1969differential,tjaden2004rate}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Utterance budget and microphone channel. (a) Accuracy on TORGO and UA-Speech M3 when each speaker is scored from a random subset of recordings (mean $\pm $ seed SD); dashed lines: all recordings. (b) Accuracy of the locked models on each UA-Speech channel (mean over five seeds), on all available recordings and on the 23 speakers present on every channel; $n$: speakers with recordings on that channel. M2, M4 and M8 lack some speakers; M3 was the pre-specified primary channel.}}{24}{figure.8}\protected@file@percent }
+\newlabel{fig:budget}{{8}{24}{Utterance budget and microphone channel. (a) Accuracy on TORGO and UA-Speech M3 when each speaker is scored from a random subset of recordings (mean $\pm $ seed SD); dashed lines: all recordings. (b) Accuracy of the locked models on each UA-Speech channel (mean over five seeds), on all available recordings and on the 23 speakers present on every channel; $n$: speakers with recordings on that channel. M2, M4 and M8 lack some speakers; M3 was the pre-specified primary channel}{figure.8}{}}
+\citation{schu2023torgo}
+\citation{schu2023torgo}
+\citation{schu2023torgo}
+\citation{tjaden2004rate}
+\citation{driedger2016review}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Evidence matrix separating cue availability, cue-only numerical performance and trained-detector response. Numerical matching is not an equivalence result, and restricted-input or processed-audio responses do not establish reliance during ordinary speech. Values are ROC-AUC unless stated; brackets: 95\% speaker-bootstrap intervals; --: not applicable. LR: logistic regression.}}{25}{table.11}\protected@file@percent }
+\newlabel{tab:evidence}{{11}{25}{Evidence matrix separating cue availability, cue-only numerical performance and trained-detector response. Numerical matching is not an equivalence result, and restricted-input or processed-audio responses do not establish reliance during ordinary speech. Values are ROC-AUC unless stated; brackets: 95\% speaker-bootstrap intervals; --: not applicable. LR: logistic regression}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Cue availability versus trained-detector response}{25}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Sensitivity to tempo and audio processing}{25}{subsection.4.3}\protected@file@percent }
+\citation{coppock2024audio,han2022sounds,hires2023parkinson}
+\citation{collins2024tripodai}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Missed patients and clinical consequences}{26}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Implications for evaluation and reporting}{26}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:implications}{{4.5}{26}{Implications for evaluation and reporting}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Reporting items for confound-aware evaluation of speech-based clinical classifiers on small corpora, and where each is reported here.}}{27}{table.12}\protected@file@percent }
+\newlabel{tab:checklist}{{12}{27}{Reporting items for confound-aware evaluation of speech-based clinical classifiers on small corpora, and where each is reported here}{table.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Limitations}{27}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:limitations}{{4.6}{27}{Limitations}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusions}{28}{section.5}\protected@file@percent }
+\newlabel{sec:conclusions}{{5}{28}{Conclusions}{section.5}{}}
+\bibstyle{elsarticle-num}
+\bibdata{references}
+\bibcite{darley1969differential}{{1}{}{{}}{{}}}
+\bibcite{berisha2024responsible}{{2}{}{{}}{{}}}
+\bibcite{rudzicz2012torgo}{{3}{}{{}}{{}}}
+\bibcite{kim2008uaspeech}{{4}{}{{}}{{}}}
+\bibcite{baevski2020wav2vec}{{5}{}{{}}{{}}}
+\bibcite{hsu2021hubert}{{6}{}{{}}{{}}}
+\bibcite{chen2022wavlm}{{7}{}{{}}{{}}}
+\bibcite{javanmardi2024pretrained}{{8}{}{{}}{{}}}
+\bibcite{kapoor2023leakage}{{9}{}{{}}{{}}}
+\bibcite{joshy2022severity}{{10}{}{{}}{{}}}
+\bibcite{berisha2022reported}{{11}{}{{}}{{}}}
+\bibcite{cabitza2021external}{{12}{}{{}}{{}}}
+\bibcite{botelho2022challenges}{{13}{}{{}}{{}}}
+\bibcite{tjaden2004rate}{{14}{}{{}}{{}}}
+\bibcite{zech2018variable}{{15}{}{{}}{{}}}
+\bibcite{degrave2021shortcuts}{{16}{}{{}}{{}}}
+\bibcite{geirhos2020shortcut}{{17}{}{{}}{{}}}
+\bibcite{schu2023torgo}{{18}{}{{}}{{}}}
+\bibcite{wihlborg2026evaluating}{{19}{}{{}}{{}}}
+\bibcite{liu2024cleverhans}{{20}{}{{}}{{}}}
+\bibcite{brown2023shortcut}{{21}{}{{}}{{}}}
+\bibcite{belinkov2022probing}{{22}{}{{}}{{}}}
+\bibcite{elazar2021amnesic}{{23}{}{{}}{{}}}
+\bibcite{pencina2008evaluating}{{24}{}{{}}{{}}}
+\bibcite{yang2022torchaudio}{{25}{}{{}}{{}}}
+\bibcite{xiong2025mitigating}{{26}{}{{}}{{}}}
+\bibcite{ilse2018attention}{{27}{}{{}}{{}}}
+\bibcite{loshchilov2019adamw}{{28}{}{{}}{{}}}
+\bibcite{varma2006bias}{{29}{}{{}}{{}}}
+\bibcite{flanagan1966phase}{{30}{}{{}}{{}}}
+\bibcite{mcfee2015librosa}{{31}{}{{}}{{}}}
+\bibcite{alsayegh2025benchmarking}{{32}{}{{}}{{}}}
+\bibcite{wu2025dars}{{33}{}{{}}{{}}}
+\bibcite{guo2017calibration}{{34}{}{{}}{{}}}
+\bibcite{field2007bootstrap}{{35}{}{{}}{{}}}
+\bibcite{hanley1982auc}{{36}{}{{}}{{}}}
+\bibcite{han2022sounds}{{37}{}{{}}{{}}}
+\bibcite{driedger2016review}{{38}{}{{}}{{}}}
+\bibcite{coppock2024audio}{{39}{}{{}}{{}}}
+\bibcite{hires2023parkinson}{{40}{}{{}}{{}}}
+\bibcite{collins2024tripodai}{{41}{}{{}}{{}}}
+\csxdef{lastpage}{32}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\gdef \@abspage@last{33}

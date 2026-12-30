@@ -1,0 +1,24 @@
+{
+  "version": "v10.5-1",
+  "designation": "exploratory follow-up analyses; not original pre-specified analyses",
+  "frozen_model": "V10 speech-only WavLM outer-fold heads for TORGO and TORGO-trained deployment heads for UASpeech; no speech-model retraining or threshold tuning",
+  "seeds": [42, 43, 44, 45, 46],
+  "bootstrap": "2000 diagnosis-stratified physical-speaker draws; same sampled people reused across five seeds; RNG 20261021",
+  "prompt_match": {
+    "annotation": "Pinned jindaznb/np-torgo text index SHA-256 b07df83c13ce4a3f114dbf1d469419b234716974df1f83d6e1f2c44a0ac5cc47; join by complete original speaker/session/microphone/utterance path identity to frozen mirror WAV paths. Never infer prompt identity from a cross-speaker recording sequence number. Source is a third-party index of TORGO prompt text; 1,236 frozen recordings lack an annotation.",
+    "matching": "Only exact normalized prompt texts available for every TORGO physical speaker on one microphone; choose the microphone with the most such prompts without using labels; one recording per speaker/prompt in session and source-ID order. Report all, word-only and multiword-only subsets, each with identical prompts and recording counts per speaker.",
+    "duration": "Compare source frames/sample rate with the frozen V8 mono-resample-trim-normalize-gate-center-crop waveform duration.",
+    "baseline": "Original four duration statistics; fixed StandardScaler and class-balanced C=1 logistic regression; saved five outer and three inner grouped physical-speaker folds; threshold selected only on inner OOF predictions.",
+    "wavlm": "Subset frozen WavLM features and score with the corresponding saved outer-fold head and locked threshold. No speech-model training.",
+    "stacking": "Report not estimable unless matched-subset inner-fold WavLM predictions exist. Full-recording inner predictions cannot be substituted."
+  },
+  "background_intervention": {
+    "selection": "Three hash-ranked eligible V8 low-energy-edge recordings per physical speaker, with at least 100 ms low-energy frames remaining after frozen preprocessing. Selection and donor assignment use no diagnosis labels.",
+    "waveform": "Intervene after original V8 preprocessing, directly on the waveform supplied to WavLM; edit only complete 20 ms frames at or below -35 dB relative to post-preprocessing peak. Apply 5 ms zero-ended fades at every mask boundary. The complementary foreground samples remain bit-identical.",
+    "conditions": ["original", "sham", "neutralized", "swapped", "intensity_half", "intensity_double"],
+    "donor": "Different-speaker same-microphone V8-selected real quiet edge, selected by deterministic source-ID hash. Donor is scaled to native quiet-frame RMS with a 0.003 floor to test gated silence.",
+    "comparisons": "Every intervention compared with sham on paired physical-speaker ROC-AUC, balanced accuracy, sensitivity, specificity, Brier score, ECE10, mean logit, probability, and locked decision changes.",
+    "integrity": "Fail on changed foreground samples, duration, non-finite values, clipping, or ineffective swap. Report quiet-frame RMS and speech-to-quiet RMS proxy; low-energy frames are not certified speech-free.",
+    "external_policy": "UASpeech M3 is evaluation only. Its labels enter metrics and diagnosis-stratified confidence intervals, never donor selection, model fitting, threshold selection, or tuning."
+  }
+}

@@ -1,0 +1,2 @@
+# Declarations (author verification required)
+Generative AI was used to assist code implementation, auditing, drafting and formatting; human authors must independently verify scientific conclusions, code and all references. Final wording must reflect actual contribution and current publisher guidance. Authorship, conflicts of interest, funding and ethics/access approvals: to be confirmed by authors; no fabricated statements. Data availability: restricted corpus artifacts are not distributed; authorized access via original providers.

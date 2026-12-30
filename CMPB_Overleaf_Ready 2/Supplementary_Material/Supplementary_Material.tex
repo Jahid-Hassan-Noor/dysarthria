@@ -1,0 +1,674 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textit{#1}\hspace{0.5em}}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\newcommand{\grp}[2]{\addlinespace[3pt]\multicolumn{#1}{@{}l}{\emph{#2}}\\[1pt]}
+
+\title{Supplementary Material\\[4pt]
+\large Shortcut cues in self-supervised dysarthria detection: a speaker-level confound audit across TORGO and UA-Speech}
+
+\author{
+S M Asiful Islam Saky$^{a}$,
+Jahid Hassan Noor$^{b}$ and
+Hum Yan Chai$^{a,*}$\\[6pt]
+\small $^{a}$ Lee Kong Chian Faculty of Engineering and Science,\\
+\small Universiti Tunku Abdul Rahman, Cheras, Kajang, Selangor, Malaysia\\
+\small $^{b}$ School of Computing and Informatics,\\
+\small Albukhary International University, Alor Setar, Kedah, Malaysia\\[4pt]
+\small $^{*}$ Corresponding author: humyc@utar.edu.my
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This Supplementary Material reports additional results for the
+main article. Section, table, figure and equation numbers without the prefix S
+refer to the main article.
+
+\begin{table}[h]
+\caption*{Contents of the Supplementary Material.}
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Section & Content & Main article \\
+\midrule
+S1 & Held-out speaker probabilities by seed and misclassified speakers (Table S1; Figs.\ S1, S2) & Sections 2.8, 3.1, 3.3, 3.6 \\
+S2 & Training curves, epoch selection and calibration (Figs.\ S3--S5); layer-wise probes, epoch rule, attention weights and deployment heads & Sections 3.1--3.3 \\
+S3 & Microphone channels and utterance budget (Tables S2, S3); matched prompts (Fig.\ S6) & Sections 3.4, 3.7 \\
+S4 & Duration statistics, duration versus detector score, per-seed paired comparison and incremental value (Tables S4--S6; Fig.\ S7) & Sections 3.4, 4.1, 4.6 \\
+S5 & Speaking-rate intervention: design, decision rule, results by condition and representation shift (Table S7) & Sections 2.7(x), 3.5 \\
+S6 & Follow-up analyses: silence-trained head, increment over duration in the original folds, Youden's $J$, per-fold ROC-AUC and spread intervention (Tables S8, S9) & Sections 2.7(xi), 3.1, 3.4, 4.2, 4.6 \\
+S7 & TORGO prompt- and microphone-matched duration: distributions, prompt mix and held-out AUC (Tables S10, S11; Fig.\ S8) & Sections 2.7(ii), 3.4, 4.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Held-out speaker probabilities}\label{sec:probs}
+
+Table~\ref{tab:probs} gives each speaker's held-out probability by seed;
+these values underlie Section~2.8, Fig.~7 and Figs.~\ref{fig:heatT}
+and~\ref{fig:heatU}. Misclassified speakers by seed were: TORGO 42: MC04,
+F03; 43: MC04; 44: MC04; 45: MC02, F03, M03; 46: MC04, F03, F04, M03;
+UA-Speech M3 42: F04, M05, M08, M10, M14; 43: F04, M08, M14; 44: F04, M05,
+M08, M14; 45: F04, M05, M08, M10, M14; 46: F04, M05, M08, M14. These agree
+with the per-seed sensitivity and specificity in Table~5. Speaker codes are
+corpus-specific (TORGO F03 and UA-Speech F03 are different people).
+
+\begin{table}[H]
+\caption{Held-out speaker probabilities $P(\text{dysarthria})$ by seed.
+Stratum: corpus severity label (TORGO) or intelligibility category and
+percentage (UA-Speech).}\label{tab:probs}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+% begin-probs
+\begin{tabular}[t]{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{Seed} \\
+\cmidrule(l){3-7}
+Speaker & Stratum & 42 & 43 & 44 & 45 & 46 \\
+\midrule
+\grp{7}{TORGO, outer-fold models}
+FC01 & control & 0.196 & 0.012 & 0.016 & 0.092 & 0.245 \\
+FC02 & control & 0.307 & 0.152 & 0.061 & 0.203 & 0.001 \\
+FC03 & control & 0.009 & 0.331 & 0.280 & 0.062 & 0.612 \\
+MC01 & control & 0.211 & 0.238 & 0.150 & 0.085 & 0.184 \\
+MC02 & control & 0.053 & 0.285 & 0.430 & 0.224 & 0.110 \\
+MC03 & control & 0.344 & 0.162 & 0.307 & 0.121 & 0.297 \\
+MC04 & control & 0.921 & 0.959 & 0.852 & 0.313 & 0.997 \\
+F01 & severe & 0.998 & 0.998 & 0.899 & 0.992 & 0.999 \\
+F03 & moderate & 0.099 & 0.433 & 0.375 & 0.217 & 0.003 \\
+F04 & mild & 0.505 & 0.369 & 0.952 & 0.879 & 0.032 \\
+M01 & severe & 0.998 & 0.824 & 0.800 & 0.982 & 0.891 \\
+M02 & severe & 0.890 & 0.932 & 0.896 & 0.995 & 0.829 \\
+M03 & mild & 0.474 & 0.975 & 0.905 & 0.601 & 0.004 \\
+M04 & severe & 0.564 & 0.998 & 0.792 & 0.966 & 0.999 \\
+M05 & moderate & 0.697 & 0.993 & 0.758 & 0.919 & 0.852 \\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{Seed} \\
+\cmidrule(l){3-7}
+Speaker & Stratum & 42 & 43 & 44 & 45 & 46 \\
+\midrule
+\grp{7}{UA-Speech M3, locked models}
+CF02 & control & 0.000 & 0.068 & 0.001 & 0.025 & 0.028 \\
+CF03 & control & 0.001 & 0.096 & 0.001 & 0.034 & 0.040 \\
+CF04 & control & 0.002 & 0.117 & 0.003 & 0.040 & 0.046 \\
+CF05 & control & 0.001 & 0.074 & 0.001 & 0.027 & 0.032 \\
+CM01 & control & 0.001 & 0.089 & 0.001 & 0.032 & 0.033 \\
+CM04 & control & 0.001 & 0.075 & 0.001 & 0.028 & 0.028 \\
+CM05 & control & 0.006 & 0.162 & 0.005 & 0.063 & 0.079 \\
+CM06 & control & 0.001 & 0.077 & 0.001 & 0.029 & 0.032 \\
+CM08 & control & 0.001 & 0.095 & 0.002 & 0.034 & 0.044 \\
+CM09 & control & 0.001 & 0.094 & 0.002 & 0.034 & 0.038 \\
+CM10 & control & 0.000 & 0.066 & 0.001 & 0.025 & 0.025 \\
+CM12 & control & 0.001 & 0.072 & 0.001 & 0.027 & 0.030 \\
+CM13 & control & 0.001 & 0.068 & 0.001 & 0.027 & 0.031 \\
+F02 & low (29\%) & 0.995 & 0.853 & 0.994 & 0.811 & 0.878 \\
+F03 & very low (6\%) & 0.999 & 0.918 & 0.998 & 0.946 & 0.950 \\
+F04 & mid (62\%) & 0.093 & 0.280 & 0.154 & 0.128 & 0.254 \\
+F05 & high (95\%) & 0.921 & 0.665 & 0.926 & 0.531 & 0.635 \\
+M01 & very low (15\%) & 0.998 & 0.890 & 0.997 & 0.934 & 0.928 \\
+M04 & very low (2\%) & 0.998 & 0.836 & 0.996 & 0.797 & 0.866 \\
+M05 & mid (58\%) & 0.162 & 0.482 & 0.174 & 0.169 & 0.405 \\
+M07 & low (28\%) & 0.999 & 0.959 & 0.999 & 0.978 & 0.971 \\
+M08 & high (93\%) & 0.001 & 0.106 & 0.002 & 0.040 & 0.054 \\
+M09 & high (86\%) & 0.985 & 0.761 & 0.992 & 0.715 & 0.777 \\
+M10 & high (93\%) & 0.153 & 0.583 & 0.615 & 0.369 & 0.466 \\
+M11 & mid (62\%) & 0.997 & 0.815 & 0.996 & 0.790 & 0.889 \\
+M12 & very low (7.4\%) & 0.999 & 0.916 & 0.997 & 0.938 & 0.928 \\
+M14 & high (90.4\%) & 0.001 & 0.090 & 0.002 & 0.035 & 0.037 \\
+M16 & low (43\%) & 0.998 & 0.848 & 0.997 & 0.812 & 0.902 \\
+\bottomrule
+\end{tabular}
+% end-probs
+\end{table}
+
+\begin{figure}[H]
+\begin{minipage}[b]{0.475\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/figS1_torgo_speaker_heatmap.png}
+\caption{TORGO held-out speaker probabilities by seed, with the corpus
+severity label of each dysarthric speaker. Boxed cells: errors at the fold's
+inner-selected threshold. Control MC04 is misclassified in four seeds and the
+moderately affected F03 in three.}\label{fig:heatT}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.475\textwidth}\centering
+\includegraphics[width=0.9\linewidth]{figures/figS2_uaspeech_speaker_heatmap.png}
+\caption{UA-Speech M3 speaker probabilities from the five locked TORGO
+models, with the intelligibility category and percentage of each dysarthric
+speaker. Boxed cells: errors at the seed's locked threshold. All 21 errors
+are dysarthric speakers of mid or high intelligibility.}\label{fig:heatU}
+\end{minipage}
+\end{figure}
+
+\section{Training and representation diagnostics}\label{sec:training}
+
+All analyses in this section used the folds, seeds and trained models of the
+main analysis.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS3_training_convergence.png}
+\caption{Training loss (binary cross-entropy) and inner-validation loss
+(speaker log-loss) of the 75 nested inner fits (5 seeds $\times$ 5 outer
+$\times$ 3 inner folds; thin lines) and their mean (thick line). Right: fits
+still training at each epoch; later-epoch means include only these
+fits.}\label{fig:train}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.58\textwidth]{figures/figS4_epoch_selection.png}
+\caption{Epochs selected by early stopping in the 75 inner fits and used by
+the 25 outer final fits (points: fits; boxes: interquartile range and
+median). The best inner epoch ranged from 1 to 40 (median 16) and reached the
+40-epoch limit in four fits, so the limit may have constrained those fits.
+Final fits used 5--39 epochs (median 12).}\label{fig:epochs}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.88\textwidth]{figures/figS5_torgo_calibration.png}
+\caption{Calibration on TORGO after averaging each speaker's probability over
+the five seeds (exploratory). (a) Reliability diagram with equal-count bins
+(three speakers per bin); dashed line: perfect calibration. (b) Seed-mean
+probabilities by diagnosis.}\label{fig:calib}
+\end{figure}
+
+\newpage
+\paragraph{Layer-wise linear probes.} Standardized, class-balanced logistic
+regressions on the speaker-mean frame statistics of each of WavLM layers
+9--12, trained and thresholded within the same folds, reached ROC-AUC 0.896,
+0.904, 0.914 and 0.907 (balanced accuracy 0.738, 0.711, 0.695 and 0.713).
+Each layer alone was thus at least as linearly separable as the output of the
+238{,}214-parameter head (0.850), consistent with its near-uniform layer
+weights (0.246--0.255).
+
+\paragraph{Epoch rule.} Compared with the median of the inner best epochs, a
+pooled one-standard-error rule, which favors shorter training, halved the
+spread of selected epochs across folds (SD 5.8 versus 10.9) but lowered
+balanced accuracy from 0.854 to 0.670. It served only as a sensitivity check;
+the reference detector uses the median rule.
+
+\paragraph{Attention weights.} Across 88{,}150 utterance--seed rows, attention
+weight was rank-correlated with duration ($\rho=-0.22$), silence ratio
+($-0.25$), RMS energy ($+0.23$) and peak amplitude ($+0.20$), so the head
+attends slightly more to short, loud recordings with little silence. Because
+the utterances are not independent, these associations are descriptive (no
+$p$-values are given) and do not show what drives the decision.
+
+\paragraph{Deployment heads.} The five all-TORGO deployment heads (seeds
+42--46) were trained for 39, 12, 34, 14 and 12 epochs; their locked
+thresholds were 0.444, 0.429, 0.492, 0.468 and 0.438 (Section~3.3).
+
+\section{Microphone channels, utterance budget and matched prompts}\label{sec:channels}
+
+All results in this section use the locked TORGO models and thresholds
+without change (Sections~3.4 and 3.7).
+
+\begin{table}[htbp]
+\caption{UA-Speech channels scored by the locked TORGO models (five-seed
+means; accuracy as mean $\pm$ SD). All: every available recording. Matched:
+the 17{,}553 recordings of the 23 speakers that are present on every
+channel.}\label{tab:channels}
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{All} & \multicolumn{3}{c}{Matched} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Channel & Speakers & ROC-AUC & Brier & Accuracy & Brier & ECE & Accuracy \\
+\midrule
+M2 & 23 & 0.974 & 0.151 & $0.826\pm0.053$ & 0.151 & 0.201 & $0.826\pm0.053$ \\
+M3 (primary) & 28 & 0.966 & 0.130 & $0.850\pm0.030$ & 0.155 & 0.181 & $0.817\pm0.036$ \\
+M4 & 26 & 0.878 & 0.173 & $0.792\pm0.021$ & 0.195 & 0.233 & $0.765\pm0.024$ \\
+M5 & 28 & 0.970 & 0.074 & $0.929\pm0.000$ & 0.089 & 0.099 & $0.913\pm0.000$ \\
+M6 & 28 & 0.974 & 0.112 & $0.864\pm0.016$ & 0.135 & 0.167 & $0.835\pm0.019$ \\
+M7 & 28 & 0.947 & 0.127 & $0.857\pm0.025$ & 0.154 & 0.176 & $0.826\pm0.031$ \\
+M8 & 27 & 0.854 & 0.157 & $0.815\pm0.037$ & 0.183 & 0.199 & $0.783\pm0.043$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Recordings: M2 17{,}555 (two absent from another channel, hence excluded from
+the matched set); M3 21{,}126; M4 19{,}851; M5--M7 21{,}381 each; M8
+20{,}615. Specificity was 1.000 in every seed on every channel except M6
+(0.954) and M8 (0.938). M2 lacks dysarthric speakers M01, M04,
+M11, M12 and M16, M4 lacks M01 and M04, and M8 lacks M01; most have very low
+intelligibility, so these channels test a different, generally
+higher-intelligibility patient
+group. ECE: expected calibration error.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Utterance budget: speakers scored from a random subset of their
+recordings. Accuracy: mean $\pm$ SD over seeds; ROC-AUC: mean over seeds and
+draws.}\label{tab:budget}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & TORGO & \multicolumn{2}{c}{UA-Speech M3} \\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+Recordings per speaker & Accuracy & Accuracy & ROC-AUC \\
+\midrule
+1 & $0.655\pm0.034$ & $0.818\pm0.014$ & 0.881 \\
+5 & $0.764\pm0.058$ & $0.835\pm0.025$ & 0.936 \\
+10 & $0.797\pm0.071$ & $0.843\pm0.025$ & 0.947 \\
+20 & $0.813\pm0.080$ & $0.849\pm0.027$ & 0.954 \\
+50 & $0.829\pm0.080$ & $0.849\pm0.026$ & 0.960 \\
+All & $0.853\pm0.087$ & $0.850\pm0.030$ & 0.966 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.46\textwidth]{figures/figS6_matched_words.png}
+\caption{UA-Speech M3 with matched prompts: seed-mean probability of 25
+speakers on all their recordings ($x$) and on the 306 prompts recorded by all
+of them ($y$), with the locked models and thresholds. Seven of 125
+speaker--seed decisions changed. Three speakers whose transcripts did not
+support matching are omitted.}\label{fig:matched}
+\end{figure}
+
+\section{Duration control and incremental value}\label{sec:duration}
+
+The duration-only control is a logistic regression on the four speaker-level
+statistics of Table~\ref{tab:durfeat} (raw recording durations), refitted in
+every outer and inner TORGO fold. The central statistics separate the groups
+poorly (ROC-AUC 0.786 for mean and 0.554 for median duration), whereas the
+within-speaker SD separates them completely in a descriptive, in-sample
+comparison (1.000; controls 1.13--1.51~s, dysarthric speakers 1.99--6.89~s).
+In the duration-overlap subset (Section~2.7(ix)), mean duration gives 0.464.
+Table~\ref{tab:durpair} compares the detector with the duration control seed
+by seed.
+
+Fig.~\ref{fig:durscore} plots median recording duration against seed-mean
+detector probability. The correlations between duration and score,
+summarized in Section~4.6, use speaker mean duration (two-sided permutation
+tests, 20{,}000 permutations); median duration gives similar values except
+for TORGO dysarthric speakers ($\rho=-0.23$, $p=0.59$). On TORGO, control
+scores fell with duration ($\rho=-0.82$, $p=0.034$, $n=7$) and dysarthric
+scores did not ($\rho=0.26$, $p=0.53$, $n=8$). On UA-Speech, control scores
+did not track duration ($\rho=-0.10$, $p=0.75$, $n=13$) and dysarthric scores
+rose weakly ($\rho=0.48$, $p=0.075$, $n=15$). The pooled UA-Speech
+correlation ($\rho=+0.77$) mixes the two diagnoses: all 13 controls have
+median durations of 1.4--2.0~s and near-zero scores.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/figS7_duration_vs_score.png}
+\caption{Median recording duration per speaker versus seed-mean detector
+probability (whiskers: range over five seeds). (a) TORGO held-out speakers.
+(b) UA-Speech M3 with the locked models.}\label{fig:durscore}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Speaker-level duration statistics on TORGO from raw recording
+durations (seconds). Short: fraction of recordings shorter than
+0.5~s.}\label{tab:durfeat}
+\centering\small
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Speaker & Recordings & Mean & Median & SD & Short \\
+\midrule
+\grp{6}{Control}
+FC01 & 419 & 3.769 & 3.300 & 1.506 & 0.000 \\
+FC02 & 2{,}261 & 2.965 & 2.400 & 1.351 & 0.002 \\
+FC03 & 1{,}996 & 2.723 & 2.225 & 1.489 & 0.002 \\
+MC01 & 2{,}216 & 3.130 & 2.850 & 1.348 & 0.000 \\
+MC02 & 1{,}159 & 3.676 & 3.260 & 1.325 & 0.000 \\
+MC03 & 1{,}728 & 2.196 & 1.700 & 1.134 & 0.003 \\
+MC04 & 1{,}675 & 2.146 & 1.650 & 1.385 & 0.002 \\
+\grp{6}{Dysarthric}
+F01 & 266 & 2.799 & 1.800 & 2.359 & 0.000 \\
+F03 & 1{,}425 & 2.728 & 1.925 & 5.467 & 0.004 \\
+F04 & 698 & 3.400 & 2.850 & 1.992 & 0.000 \\
+M01 & 772 & 4.044 & 2.855 & 6.892 & 0.000 \\
+M02 & 809 & 3.778 & 2.700 & 2.854 & 0.006 \\
+M03 & 837 & 3.528 & 2.850 & 3.708 & 0.001 \\
+M04 & 718 & 4.495 & 2.740 & 4.082 & 0.001 \\
+M05 & 651 & 4.556 & 3.135 & 3.771 & 0.054 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Per-seed paired comparison on TORGO held-out speakers: reference
+detector versus duration-only classifier, each at its own inner-selected
+threshold. Paired speaker-bootstrap 95\% intervals of the mean differences
+(10{,}000 resamples, one draw shared across seeds): ROC-AUC $-0.304$ to
+0.054; balanced accuracy $-0.018$ to 0.336.}\label{tab:durpair}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{ROC-AUC} & \multicolumn{3}{c}{Balanced accuracy} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Seed & Detector & Duration & Difference & Detector & Duration & Difference \\
+\midrule
+42 & 0.821 & 0.929 & $-0.107$ & 0.866 & 0.723 & $+0.143$ \\
+43 & 0.929 & 0.946 & $-0.018$ & 0.929 & 0.652 & $+0.277$ \\
+44 & 0.911 & 0.982 & $-0.071$ & 0.929 & 0.571 & $+0.357$ \\
+45 & 0.964 & 0.964 & $0.000$ & 0.804 & 0.714 & $+0.089$ \\
+46 & 0.625 & 1.000 & $-0.375$ & 0.741 & 0.786 & $-0.045$ \\
+\midrule
+Mean & 0.850 & 0.964 & $-0.114$ & 0.854 & 0.689 & $+0.164$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Incremental value over duration (exploratory).} The properly
+nested original-fold ROC-AUC increment in Section~\ref{sec:followup} is the
+leading estimate. The leave-one-speaker-out probability-scale analysis below
+is secondary: its training detector logits can come from heads that saw the
+test speaker, so its apparent improvement is especially tentative. The TORGO ceiling
+of 0.036 is a point estimate; in the leave-one-speaker-out refit below, the
+duration ROC-AUC (0.964) has a 95\% speaker-bootstrap interval of
+0.839--1.000. The increment was therefore also assessed on the probability
+scale, in an analysis specified after the results were seen. Each speaker was
+predicted by a standardized, class-balanced logistic regression ($C=1$)
+fitted on the other 14 speakers, using the four duration statistics with or
+without the detector's held-out logit for that seed (Table~\ref{tab:probs}).
+Per-speaker loss differences, averaged over seeds, were bootstrapped within
+diagnosis (10{,}000 resamples). Ranking was unchanged and probabilities
+improved for 12 of 15 speakers, but neither loss interval excluded zero
+(Table~\ref{tab:increment}).
+
+\begin{table}[htbp]
+\caption{Secondary exploratory incremental-value analysis over the four duration
+statistics on TORGO (leave-one-speaker-out stacking; five-seed means).
+Difference: with minus without the detector, with 95\% speaker-bootstrap
+interval.}\label{tab:increment}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Duration only & Duration + detector & Difference \\
+\midrule
+ROC-AUC & 0.964 & 0.964 & 0.000 (ceiling 0.036) \\
+Brier score & 0.109 & 0.079 & $-0.030$ [$-0.073$, 0.007] \\
+Log-loss & 0.355 & 0.279 & $-0.076$ [$-0.172$, 0.017] \\
+\midrule
+\multicolumn{4}{@{}l}{ROC-AUC with the detector, seeds 42--46: 0.964, 0.964, 1.000, 1.000, 0.893} \\
+\multicolumn{4}{@{}l}{Lower log-loss with the detector in 4 of 5 seeds; lower loss for 12 of 15 speakers} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Test-time speaking-rate intervention}\label{sec:rate}
+
+\paragraph{Design.} No model was retrained. For each TORGO speaker, 50
+recordings were selected by hashing file identifiers, blind to labels (400
+dysarthric and 350 control recordings). Each was preprocessed as in the
+reference pipeline, time-stretched with a pitch-preserving phase vocoder,
+peak-normalized, gated and center-cropped to 12~s again, and re-encoded by
+the frozen WavLM Base encoder. Each speaker was scored only by the five
+outer-fold heads (one per seed) that had held it out, at those folds'
+thresholds; the heads receive no acoustic or duration features. The SHA-256
+fingerprint of the analysis plan (beginning bfe29213) was recorded before any
+audio was processed and confirmed when the results were computed. Unmodified
+recordings passed through the pipeline reproduced the WavLM embeddings and
+speaker probabilities of the main analysis.
+
+\paragraph{Estimands and decision rule.} The estimands are defined in Eq.~1
+and the decision rule in Section~2.7(x). The detector was to be classified as
+rate-reliant if (a) the lower 95\% bound of $F$ was at least 0.25, (b) the
+dysarthric and control slopes both had intervals above zero and (c) the
+median absolute logit change after the round trip was below half that of the
+$\times0.8$ and $\times1.25$ conditions; as not shown to be rate-reliant if
+the upper bound of $F$ was below 0.25; and as inconclusive otherwise. A draft
+rule based on the swap $\Delta$ROC-AUC (95\% interval within $\pm0.10$) was
+dropped before the plan was finalized, because the simulation in
+Section~2.7(x) showed it to be insensitive.
+
+\paragraph{Result.} The classification was inconclusive: condition (b) held,
+(a) and (c) did not, and the upper bound of $F$ (0.262) exceeded 0.25
+(Table~8).
+
+\paragraph{Exploratory analyses.} Table~\ref{tab:ratecond} and the
+pass-matched contrast were defined after the results were seen (speaker
+bootstrap within diagnosis, 10{,}000 resamples). Relative to rate 1.0, mean
+logits rose by $+3.29$ (2.07 to 4.70) for controls and $+1.59$ (0.57 to 2.88)
+for dysarthric speakers after the round trip, and by $+2.33$ (1.42 to 3.42)
+and $+1.10$ (0.35 to 1.99) on average over the four single stretches. The
+pass-matched contrast ($\times0.8$ minus $\times1.25$, one vocoder pass each,
+divided by $\log_2(1.25/0.8)$) was 1.11 logit per doubling of duration (0.60
+to 1.65): 0.74 (0.19 to 1.38) for dysarthric and 1.53 (0.68 to 2.46) for
+control speakers. It equalizes the number of passes but not necessarily the
+artifacts, which differ between slowing and speeding. Half the difference
+between the two swap ROC-AUCs, which cancels a shared artifact effect, was
+$-0.073$ ($-0.121$ to $-0.032$).
+
+\paragraph{Representation shift (exploratory).} To test whether the
+processing effect precedes the detector head, the frozen WavLM utterance
+vectors (6{,}144 values per recording) were analyzed as in Section~2.7(x)
+(same bootstrap). Every condition moved speakers by 0.74--1.02 axis lengths,
+mostly orthogonal to the axis. Along it, toward the dysarthric centroid,
+controls and dysarthric speakers moved $+0.22$ (0.12 to 0.33) and $-0.03$
+($-0.10$ to 0.04) after the round trip, $+0.22$ (0.16 to 0.29) and $+0.06$
+(0.02 to 0.10) after $\times0.8$, and $+0.04$ ($-0.01$ to 0.09) and $-0.13$
+($-0.18$ to $-0.08$) after $\times1.25$. These shifts match the logit shifts
+in direction and in their larger size for controls, so the encoder itself,
+not only the head, is sensitive to the vocoder.
+
+\begin{table}[htbp]
+\caption{Discrimination and locked-threshold decisions by condition
+(five-seed means; 95\% speaker-bootstrap intervals). ROC-AUC values are from
+the pre-specified analysis; their intervals, sensitivity and specificity are
+exploratory. Cropped: recordings longer than 12~s after
+stretching.}\label{tab:ratecond}
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & ROC-AUC & Sensitivity & Specificity & Cropped \\
+\midrule
+Unprocessed $=$ rate 1.0 & 0.861 [0.693, 0.979] & 0.800 [0.550, 0.975] & 0.886 [0.657, 1.000] & 0 \\
+Round trip ($\times0.8$, then $\times1.25$) & 0.739 [0.546, 0.900] & 0.975 [0.925, 1.000] & 0.171 [0.057, 0.315] & 0 \\
+\addlinespace
+$\times1.25$ (faster) & 0.825 [0.632, 0.961] & 0.925 [0.825, 1.000] & 0.486 [0.286, 0.714] & 0 \\
+$\times1.11$ ($=1/0.9$) & 0.821 [0.632, 0.961] & 0.925 [0.825, 1.000] & 0.429 [0.200, 0.686] & 0 \\
+$\times0.9$ & 0.786 [0.575, 0.947] & 0.975 [0.925, 1.000] & 0.371 [0.171, 0.600] & 12 \\
+$\times0.8$ (slower) & 0.768 [0.582, 0.914] & 0.975 [0.925, 1.000] & 0.314 [0.114, 0.571] & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Follow-up analyses}\label{sec:followup}
+
+These analyses were specified after the main results were seen and are
+exploratory (Section~2.7(xi)). All used the original TORGO folds and seeds;
+intervals are 95\% speaker-bootstrap intervals within diagnosis (2{,}000
+resamples, one draw shared across seeds). Table~\ref{tab:followup}
+summarizes the results and Table~\ref{tab:followupseed} gives ROC-AUC by
+seed.
+
+\paragraph{Spread intervention.} For each TORGO speaker, 50 recordings of
+1--6~s, selected by hash blind to labels, were stretched with the pipeline
+of Section~\ref{sec:rate} to the speaker's mean trimmed duration plus 0.88 or
+1.12 times their deviation from it. This preserves each speaker's mean
+duration and scales the within-speaker SD by 0.88 or 1.12. A rate-1.0 pass
+and a round trip (the rate of the $\times0.88$ condition, then its
+reciprocal) served as processing controls. The result was to be called
+inconclusive if the median absolute round-trip logit shift was at least half
+the median absolute spread shift. Unmodified audio reproduced the main
+embeddings and probabilities, and no recording was cropped.
+
+\begin{table}[htbp]
+\caption{Follow-up analyses on TORGO (five-seed means; 95\%
+speaker-bootstrap intervals in brackets).}\label{tab:followup}
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Estimate \\
+\midrule
+\grp{2}{Silence-trained head versus locked detector (same 50 source recordings per speaker)}
+ROC-AUC, silence-trained head & 0.804 [0.564, 1.000] \\
+ROC-AUC, locked detector & 0.721 [0.500, 0.900] \\
+Difference, silence-trained head minus detector & $+0.082$ [$-0.125$, 0.311] \\
+Balanced accuracy, silence-trained head; locked detector & 0.743; 0.636 \\
+\grp{2}{Increment over duration in the original folds}
+ROC-AUC, duration stack & 0.896 [0.825, 0.989] \\
+ROC-AUC, duration + detector stack & 0.921 [0.739, 1.000] \\
+$\Delta_c$ & $+0.025$ [$-0.104$, 0.196] \\
+\grp{2}{Threshold rule}
+Balanced accuracy, sensitivity rule (main analysis) & 0.854 \\
+Balanced accuracy, Youden's $J$ & 0.818 \\
+Difference, Youden's $J$ minus sensitivity rule & $-0.036$ [$-0.096$, 0.016] \\
+Sensitivity; specificity, Youden's $J$ & 0.750; 0.886 \\
+\grp{2}{Per-fold ROC-AUC}
+Folds with ROC-AUC 1.0; 0.5 (of 25) & 24; 1 \\
+Pairs ranked correctly, same fold model & 49 of 50 \\
+Pairs ranked correctly, different fold models & 189 of 230 \\
+\grp{2}{Spread intervention}
+Logit change, spread $\times1.12$ minus $\times0.88$ & $-0.192$ [$-0.296$, $-0.099$] \\
+Median $|\Delta\text{logit}|$, spread change; round trip & 0.065; 0.690 \\
+Decision rule (round-trip shift $<$ half the spread shift) & Not met: inconclusive \\
+Largest deviation from target duration & $3\times10^{-5}$~s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Follow-up analyses by seed (ROC-AUC). Spread subset: 50 recordings
+per speaker of 1--6~s; the unprocessed input and the rate-1.0 pass gave
+identical results.}\label{tab:followupseed}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Seed} & \\
+\cmidrule(lr){2-6}
+Analysis & 42 & 43 & 44 & 45 & 46 & Mean \\
+\midrule
+\grp{7}{Silence analysis}
+Silence-trained head & 0.768 & 0.875 & 0.804 & 0.804 & 0.768 & 0.804 \\
+Locked detector, same recordings & 0.768 & 0.768 & 0.696 & 0.839 & 0.536 & 0.721 \\
+\grp{7}{Increment over duration}
+Duration model (main analysis) & 0.929 & 0.946 & 0.982 & 0.964 & 1.000 & 0.964 \\
+Duration stack & 0.929 & 0.857 & 0.964 & 0.839 & 0.893 & 0.896 \\
+Duration + detector stack & 1.000 & 0.911 & 0.964 & 1.000 & 0.732 & 0.921 \\
+\grp{7}{Spread intervention}
+Unprocessed & 0.857 & 0.911 & 0.911 & 1.000 & 0.643 & 0.864 \\
+Spread $\times0.88$ & 0.893 & 0.911 & 0.786 & 0.893 & 0.518 & 0.800 \\
+Spread $\times1.12$ & 0.893 & 0.911 & 0.839 & 0.911 & 0.571 & 0.825 \\
+Round trip & 0.821 & 0.911 & 0.732 & 0.821 & 0.518 & 0.761 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{TORGO prompt- and microphone-matched duration}
+\label{sec:torgoprompt}
+
+A pinned public TORGO text index was joined to the frozen WAV inventory by
+the complete original speaker/session/microphone/utterance path. The index
+covered 16{,}394 of 17{,}630 recordings and all 15 physical speakers. The
+shared array-microphone set had 87 exact normalized prompts (74 isolated
+words and 13 multiword prompts). Every speaker contributed one recording
+for every prompt, selected in fixed session and path order. The full
+recording inventory had unequal counts per speaker. The index is a
+third-party source. The original corpus \texttt{prompts/} files were
+unavailable locally, so its text was not independently checked against
+those files. The submission audit archive provides hashed selection IDs,
+per-speaker scores, paired-bootstrap results and the pinned source hash
+without redistributing prompt text.
+
+Table~\ref{tab:torgomix} audits the original annotated prompt mix. A
+``multiword'' text contains at least two normalized tokens; this is a
+coarse category rather than a verified stimulus class. Its speaker-weighted
+share was 25.1\% in controls and 23.4\% in dysarthric speakers across both
+microphones, or 25.1\% and 22.2\% on the array channel. Coverage was lower
+for dysarthric recordings. The missing prompts may include non-words,
+picture descriptions, and unusable trials, so complete original
+word-versus-multiword balance cannot be asserted.
+
+For each subset, the four-statistic duration logistic regression was fitted
+in the same nested speaker-disjoint folds as the original analysis; its
+threshold was chosen only from inner out-of-fold speakers. The original
+speech heads, without refitting or threshold changes, scored the matching
+recordings. Table~\ref{tab:torgopromptseed} gives the five seeds separately.
+The matched-minus-original raw-duration AUC was $-0.139$ (95\% paired
+physical-speaker bootstrap interval $-0.393$ to 0.057; 2{,}000 draws). The
+word-only and multiword-only matched AUCs were 0.879 and 0.811. These are
+exploratory analyses of the same 15 speakers, not independent replications.
+The 0.964 original AUC used an unmatched inventory; the 0.825 analysis
+jointly restricts prompt, microphone and recording count and does not
+identify a prompt-mix effect alone.
+
+Across all 87 prompts, dysarthric and control recordings had raw-duration
+medians of 2.40 and 3.00~s, but 95th percentiles of 9.47 and 6.15~s. Among
+words, the corresponding medians were 2.10 and 2.85~s and 95th percentiles
+were 4.15 and 3.62~s. Among the 13 multiword prompts, medians were 7.43 and
+5.55~s and 95th percentiles were 15.73 and 7.58~s (Fig.~\ref{fig:torgoprompt}).
+The speaker-level duration SD alone had descriptive, in-sample AUC 0.893
+after matching, versus 1.000 on all original recordings; it was not the
+held-out four-feature classifier. The retained 7.4\% subset and incomplete
+third-party annotations constrain generalization to the full corpus.
+
+\begin{table}[htbp]
+\caption{TORGO prompt-matched speaker ROC-AUC by seed. Original rows use the
+unmatched inventory; matched rows use the array microphone and identical
+prompts for every speaker.}\label{tab:torgopromptseed}
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Analysis & 42 & 43 & 44 & 45 & 46 & Mean \\
+\midrule
+Duration, original & 0.929 & 0.946 & 0.982 & 0.964 & 1.000 & 0.964 \\
+Duration, matched raw (87) & 0.893 & 0.875 & 0.750 & 0.821 & 0.786 & 0.825 \\
+Duration, words (74) & 0.929 & 0.911 & 0.821 & 0.893 & 0.839 & 0.879 \\
+Duration, multiword prompts (13) & 0.804 & 0.821 & 0.804 & 0.821 & 0.804 & 0.811 \\
+Duration, matched preprocessed (87) & 0.786 & 0.804 & 0.750 & 0.839 & 0.750 & 0.786 \\
+Speech detector, original & 0.821 & 0.929 & 0.911 & 0.964 & 0.625 & 0.850 \\
+Speech detector, matched (87) & 0.786 & 0.839 & 0.625 & 0.893 & 0.607 & 0.750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Original TORGO prompt-type composition in the path-aligned public
+text index. Multiword share is the mean of physical-speaker fractions, so
+speakers have equal weight within diagnosis. Coverage is the fraction of all
+frozen WAV records with a text annotation.}\label{tab:torgomix}
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Microphone & Group & Speakers & WAVs & Annotated & Coverage; multiword share \\
+\midrule
+Both & Control & 7 & 11{,}454 & 10{,}894 & 95.1\%; 25.1\% \\
+Both & Dysarthric & 8 & 6{,}176 & 5{,}500 & 89.1\%; 23.4\% \\
+Array & Control & 7 & 6{,}234 & 5{,}896 & 94.6\%; 25.1\% \\
+Array & Dysarthric & 8 & 3{,}180 & 2{,}712 & 85.3\%; 22.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figS8_torgo_prompt_duration.png}
+\caption{Prompt- and microphone-matched TORGO duration analysis. (a) Each
+point is a seed's held-out physical-speaker ROC-AUC; bars mark means. (b)
+Empirical cumulative distributions of raw recording duration on all 87
+shared array-microphone prompts, showing the full upper tail. Original
+rows in panel (a) use unequal numbers of recordings per speaker.}
+\label{fig:torgoprompt}
+\end{figure}
+
+\end{document}

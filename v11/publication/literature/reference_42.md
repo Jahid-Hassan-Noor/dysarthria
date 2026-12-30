@@ -1,0 +1,4 @@
+# Reference [42] issue
+The current local CMPB_Overleaf_Ready/main.tex has 41 distinct first-appearance cite keys under the inspected LaTeX `\cite` patterns; its numbering cannot be assumed to correspond to a previous PDF's [42]. No matching compiled bibliography was found in that folder. The relevant older PDF/reference version must be supplied or identified before an authoritative numbered-reference correction.
+
+Candidate with accent encoding: key `hires2023parkinson`, first-appearance position 40 in this source. The existing BibTeX correctly encodes Hireš, Máté and Drotár, Peter using LaTeX accents. Publisher metadata DOI [10.1016/j.ijmedinf.2023.105237](https://doi.org/10.1016/j.ijmedinf.2023.105237) and [PubMed](https://pubmed.ncbi.nlm.nih.gov/37801807/) confirm Máté Hireš, Peter Drotár, Nemuel Daniel Pah, Quoc Cuong Ngo, Dinesh Kant Kumar. This is **not** a confirmed identification of reference [42]. No historical bibliography overwritten.

@@ -1,0 +1,8 @@
+{
+  "n_speakers": 15,
+  "prediction_sha256": "caedce29e681f198426f02fcbd2aa9cff62fde5628d501f76f618beae54bfc80",
+  "predictions": "private/runs/E18_M13_plus_ssl/E01/f971fe296511685699feb71032daa6e44e0f0e5e3b399921b6d00a80084da6a2/predictions.csv",
+  "run_key": "f971fe296511685699feb71032daa6e44e0f0e5e3b399921b6d00a80084da6a2",
+  "seconds": 9.406907541997498,
+  "validated": true
+}

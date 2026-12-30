@@ -1,0 +1,201 @@
+setting,seed,training,intelligibility_group,mean,size
+E02,42,E49_silence_augmentation,High,1.0,5
+E02,42,E49_silence_augmentation,Low,1.0,3
+E02,42,E49_silence_augmentation,Mid,1.0,3
+E02,42,E49_silence_augmentation,Very Low,1.0,4
+E02,42,E50_noise_channel_augmentation,High,1.0,5
+E02,42,E50_noise_channel_augmentation,Low,1.0,3
+E02,42,E50_noise_channel_augmentation,Mid,1.0,3
+E02,42,E50_noise_channel_augmentation,Very Low,1.0,4
+E02,42,E51_control,High,1.0,5
+E02,42,E51_control,Low,1.0,3
+E02,42,E51_control,Mid,1.0,3
+E02,42,E51_control,Very Low,1.0,4
+E02,42,E51_duration_adversary,High,1.0,5
+E02,42,E51_duration_adversary,Low,1.0,3
+E02,42,E51_duration_adversary,Mid,1.0,3
+E02,42,E51_duration_adversary,Very Low,1.0,4
+E02,42,E52_combined,High,1.0,5
+E02,42,E52_combined,Low,1.0,3
+E02,42,E52_combined,Mid,1.0,3
+E02,42,E52_combined,Very Low,1.0,4
+E02,43,E49_silence_augmentation,High,1.0,5
+E02,43,E49_silence_augmentation,Low,1.0,3
+E02,43,E49_silence_augmentation,Mid,1.0,3
+E02,43,E49_silence_augmentation,Very Low,1.0,4
+E02,43,E50_noise_channel_augmentation,High,1.0,5
+E02,43,E50_noise_channel_augmentation,Low,1.0,3
+E02,43,E50_noise_channel_augmentation,Mid,0.6666666666666666,3
+E02,43,E50_noise_channel_augmentation,Very Low,1.0,4
+E02,43,E51_control,High,1.0,5
+E02,43,E51_control,Low,1.0,3
+E02,43,E51_control,Mid,1.0,3
+E02,43,E51_control,Very Low,1.0,4
+E02,43,E51_duration_adversary,High,1.0,5
+E02,43,E51_duration_adversary,Low,1.0,3
+E02,43,E51_duration_adversary,Mid,1.0,3
+E02,43,E51_duration_adversary,Very Low,1.0,4
+E02,43,E52_combined,High,1.0,5
+E02,43,E52_combined,Low,1.0,3
+E02,43,E52_combined,Mid,1.0,3
+E02,43,E52_combined,Very Low,1.0,4
+E02,44,E49_silence_augmentation,High,1.0,5
+E02,44,E49_silence_augmentation,Low,1.0,3
+E02,44,E49_silence_augmentation,Mid,1.0,3
+E02,44,E49_silence_augmentation,Very Low,1.0,4
+E02,44,E50_noise_channel_augmentation,High,1.0,5
+E02,44,E50_noise_channel_augmentation,Low,1.0,3
+E02,44,E50_noise_channel_augmentation,Mid,1.0,3
+E02,44,E50_noise_channel_augmentation,Very Low,1.0,4
+E02,44,E51_control,High,1.0,5
+E02,44,E51_control,Low,1.0,3
+E02,44,E51_control,Mid,1.0,3
+E02,44,E51_control,Very Low,1.0,4
+E02,44,E51_duration_adversary,High,1.0,5
+E02,44,E51_duration_adversary,Low,1.0,3
+E02,44,E51_duration_adversary,Mid,1.0,3
+E02,44,E51_duration_adversary,Very Low,1.0,4
+E02,44,E52_combined,High,1.0,5
+E02,44,E52_combined,Low,1.0,3
+E02,44,E52_combined,Mid,1.0,3
+E02,44,E52_combined,Very Low,1.0,4
+E02,45,E49_silence_augmentation,High,1.0,5
+E02,45,E49_silence_augmentation,Low,1.0,3
+E02,45,E49_silence_augmentation,Mid,1.0,3
+E02,45,E49_silence_augmentation,Very Low,1.0,4
+E02,45,E50_noise_channel_augmentation,High,1.0,5
+E02,45,E50_noise_channel_augmentation,Low,1.0,3
+E02,45,E50_noise_channel_augmentation,Mid,1.0,3
+E02,45,E50_noise_channel_augmentation,Very Low,1.0,4
+E02,45,E51_control,High,1.0,5
+E02,45,E51_control,Low,1.0,3
+E02,45,E51_control,Mid,1.0,3
+E02,45,E51_control,Very Low,1.0,4
+E02,45,E51_duration_adversary,High,1.0,5
+E02,45,E51_duration_adversary,Low,1.0,3
+E02,45,E51_duration_adversary,Mid,1.0,3
+E02,45,E51_duration_adversary,Very Low,1.0,4
+E02,45,E52_combined,High,1.0,5
+E02,45,E52_combined,Low,1.0,3
+E02,45,E52_combined,Mid,1.0,3
+E02,45,E52_combined,Very Low,1.0,4
+E02,46,E49_silence_augmentation,High,1.0,5
+E02,46,E49_silence_augmentation,Low,1.0,3
+E02,46,E49_silence_augmentation,Mid,1.0,3
+E02,46,E49_silence_augmentation,Very Low,1.0,4
+E02,46,E50_noise_channel_augmentation,High,1.0,5
+E02,46,E50_noise_channel_augmentation,Low,0.6666666666666666,3
+E02,46,E50_noise_channel_augmentation,Mid,1.0,3
+E02,46,E50_noise_channel_augmentation,Very Low,1.0,4
+E02,46,E51_control,High,1.0,5
+E02,46,E51_control,Low,1.0,3
+E02,46,E51_control,Mid,1.0,3
+E02,46,E51_control,Very Low,1.0,4
+E02,46,E51_duration_adversary,High,1.0,5
+E02,46,E51_duration_adversary,Low,1.0,3
+E02,46,E51_duration_adversary,Mid,1.0,3
+E02,46,E51_duration_adversary,Very Low,1.0,4
+E02,46,E52_combined,High,1.0,5
+E02,46,E52_combined,Low,1.0,3
+E02,46,E52_combined,Mid,1.0,3
+E02,46,E52_combined,Very Low,1.0,4
+E03,42,E49_silence_augmentation,High,1.0,5
+E03,42,E49_silence_augmentation,Low,1.0,3
+E03,42,E49_silence_augmentation,Mid,1.0,3
+E03,42,E49_silence_augmentation,Very Low,0.75,4
+E03,42,E50_noise_channel_augmentation,High,1.0,5
+E03,42,E50_noise_channel_augmentation,Low,1.0,3
+E03,42,E50_noise_channel_augmentation,Mid,1.0,3
+E03,42,E50_noise_channel_augmentation,Very Low,0.5,4
+E03,42,E51_control,High,0.8,5
+E03,42,E51_control,Low,1.0,3
+E03,42,E51_control,Mid,1.0,3
+E03,42,E51_control,Very Low,0.5,4
+E03,42,E51_duration_adversary,High,1.0,5
+E03,42,E51_duration_adversary,Low,1.0,3
+E03,42,E51_duration_adversary,Mid,0.6666666666666666,3
+E03,42,E51_duration_adversary,Very Low,0.75,4
+E03,42,E52_combined,High,1.0,5
+E03,42,E52_combined,Low,1.0,3
+E03,42,E52_combined,Mid,1.0,3
+E03,42,E52_combined,Very Low,1.0,4
+E03,43,E49_silence_augmentation,High,1.0,5
+E03,43,E49_silence_augmentation,Low,1.0,3
+E03,43,E49_silence_augmentation,Mid,1.0,3
+E03,43,E49_silence_augmentation,Very Low,0.75,4
+E03,43,E50_noise_channel_augmentation,High,1.0,5
+E03,43,E50_noise_channel_augmentation,Low,1.0,3
+E03,43,E50_noise_channel_augmentation,Mid,1.0,3
+E03,43,E50_noise_channel_augmentation,Very Low,0.5,4
+E03,43,E51_control,High,1.0,5
+E03,43,E51_control,Low,1.0,3
+E03,43,E51_control,Mid,1.0,3
+E03,43,E51_control,Very Low,0.75,4
+E03,43,E51_duration_adversary,High,1.0,5
+E03,43,E51_duration_adversary,Low,1.0,3
+E03,43,E51_duration_adversary,Mid,1.0,3
+E03,43,E51_duration_adversary,Very Low,1.0,4
+E03,43,E52_combined,High,0.8,5
+E03,43,E52_combined,Low,1.0,3
+E03,43,E52_combined,Mid,1.0,3
+E03,43,E52_combined,Very Low,0.5,4
+E03,44,E49_silence_augmentation,High,1.0,5
+E03,44,E49_silence_augmentation,Low,1.0,3
+E03,44,E49_silence_augmentation,Mid,0.6666666666666666,3
+E03,44,E49_silence_augmentation,Very Low,1.0,4
+E03,44,E50_noise_channel_augmentation,High,1.0,5
+E03,44,E50_noise_channel_augmentation,Low,1.0,3
+E03,44,E50_noise_channel_augmentation,Mid,1.0,3
+E03,44,E50_noise_channel_augmentation,Very Low,0.5,4
+E03,44,E51_control,High,1.0,5
+E03,44,E51_control,Low,1.0,3
+E03,44,E51_control,Mid,1.0,3
+E03,44,E51_control,Very Low,0.75,4
+E03,44,E51_duration_adversary,High,1.0,5
+E03,44,E51_duration_adversary,Low,1.0,3
+E03,44,E51_duration_adversary,Mid,1.0,3
+E03,44,E51_duration_adversary,Very Low,0.75,4
+E03,44,E52_combined,High,1.0,5
+E03,44,E52_combined,Low,0.6666666666666666,3
+E03,44,E52_combined,Mid,1.0,3
+E03,44,E52_combined,Very Low,0.5,4
+E03,45,E49_silence_augmentation,High,0.8,5
+E03,45,E49_silence_augmentation,Low,1.0,3
+E03,45,E49_silence_augmentation,Mid,1.0,3
+E03,45,E49_silence_augmentation,Very Low,0.75,4
+E03,45,E50_noise_channel_augmentation,High,1.0,5
+E03,45,E50_noise_channel_augmentation,Low,1.0,3
+E03,45,E50_noise_channel_augmentation,Mid,1.0,3
+E03,45,E50_noise_channel_augmentation,Very Low,0.5,4
+E03,45,E51_control,High,1.0,5
+E03,45,E51_control,Low,1.0,3
+E03,45,E51_control,Mid,1.0,3
+E03,45,E51_control,Very Low,0.75,4
+E03,45,E51_duration_adversary,High,0.8,5
+E03,45,E51_duration_adversary,Low,1.0,3
+E03,45,E51_duration_adversary,Mid,1.0,3
+E03,45,E51_duration_adversary,Very Low,0.75,4
+E03,45,E52_combined,High,1.0,5
+E03,45,E52_combined,Low,1.0,3
+E03,45,E52_combined,Mid,1.0,3
+E03,45,E52_combined,Very Low,1.0,4
+E03,46,E49_silence_augmentation,High,1.0,5
+E03,46,E49_silence_augmentation,Low,1.0,3
+E03,46,E49_silence_augmentation,Mid,1.0,3
+E03,46,E49_silence_augmentation,Very Low,1.0,4
+E03,46,E50_noise_channel_augmentation,High,1.0,5
+E03,46,E50_noise_channel_augmentation,Low,1.0,3
+E03,46,E50_noise_channel_augmentation,Mid,1.0,3
+E03,46,E50_noise_channel_augmentation,Very Low,0.5,4
+E03,46,E51_control,High,0.8,5
+E03,46,E51_control,Low,1.0,3
+E03,46,E51_control,Mid,1.0,3
+E03,46,E51_control,Very Low,0.5,4
+E03,46,E51_duration_adversary,High,1.0,5
+E03,46,E51_duration_adversary,Low,0.6666666666666666,3
+E03,46,E51_duration_adversary,Mid,1.0,3
+E03,46,E51_duration_adversary,Very Low,0.5,4
+E03,46,E52_combined,High,1.0,5
+E03,46,E52_combined,Low,1.0,3
+E03,46,E52_combined,Mid,1.0,3
+E03,46,E52_combined,Very Low,0.75,4

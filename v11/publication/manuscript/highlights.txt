@@ -1,0 +1,6 @@
+Draft highlights; separate-file requirement to confirm for TASLP.
+• Four speaker-disjoint and locked transfer settings use 43 physical speakers.
+• Recording duration ranks speakers strongly in both transfer directions.
+• Frozen WavLM duration probes retain information after linear projection.
+• High ranking does not guarantee an effective locked threshold.
+• Cue availability alone does not establish causal detector dependence.

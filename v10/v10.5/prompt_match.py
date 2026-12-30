@@ -66,23 +66,29 @@ def align_prompts(meta: pd.DataFrame, prompt_map: pd.DataFrame) -> pd.DataFrame:
 
 
 def select_common_prompts(aligned: pd.DataFrame, all_speakers: set[str]) -> pd.DataFrame:
-    """One fixed microphone and recording per speaker/prompt; same prompts for all."""
+    """Use one microphone and the same exact prompt set for every speaker."""
     if aligned.source_id.duplicated().any():
         raise ValueError("Repeated source ID")
     if set(aligned.physical_speaker_id) != all_speakers:
         raise ValueError("Prompt annotation does not cover every TORGO speaker")
-    candidates = aligned.copy()
-    candidates["_mic_priority"] = candidates.mic_type.map({"head": 0, "array": 1})
-    if candidates._mic_priority.isna().any():
+    if not set(aligned.mic_type).issubset({"head", "array"}):
         raise ValueError("Unknown TORGO microphone type")
-    candidates = candidates.sort_values(["physical_speaker_id", "prompt_key", "_mic_priority",
-                                         "session_id", "source_id"])
-    candidates = candidates.drop_duplicates(["physical_speaker_id", "prompt_key"])
-    coverage = candidates.groupby("prompt_key").physical_speaker_id.nunique()
-    common = set(coverage[coverage == len(all_speakers)].index)
-    subset = candidates[candidates.prompt_key.isin(common)].drop(columns="_mic_priority")
+    choices = []
+    for microphone in ("head", "array"):
+        candidates = aligned[aligned.mic_type == microphone].sort_values(
+            ["physical_speaker_id", "prompt_key", "session_id", "source_id"])
+        candidates = candidates.drop_duplicates(["physical_speaker_id", "prompt_key"])
+        coverage = candidates.groupby("prompt_key").physical_speaker_id.nunique()
+        common = set(coverage[coverage == len(all_speakers)].index)
+        choices.append((len(common), microphone, candidates[candidates.prompt_key.isin(common)]))
+    # More common prompts gives the most informative same-microphone comparison.
+    # The tuple order resolves a tie in favor of head, as listed above.
+    _, _, subset = max(choices, key=lambda item: item[0])
+    common = set(subset.prompt_key)
     if len(subset) != len(common) * len(all_speakers):
         raise AssertionError("Prompt/microphone deduplication failed")
+    if len(subset) and subset.mic_type.nunique() != 1:
+        raise AssertionError("Matched subset mixes microphone channels")
     return subset.sort_values(["physical_speaker_id", "prompt_key"]).reset_index(drop=True)
 
 
@@ -127,9 +133,11 @@ def run(prompt_path: Path = PROMPT_MAP) -> dict:
     full = pd.read_csv(FROZEN / "features/usable_metadata.csv")
     coverage = {"status": "awaiting_prompt_annotations", "source_recordings": len(full),
                 "n_speakers": int(full.physical_speaker_id.nunique()),
-                "annotation_path": str(prompt_path),
-                "reason": "The local TORGO audio release and frozen metadata contain no verified prompt IDs or transcripts. Recording sequence numbers cannot establish shared spoken content."}
+                "annotation_path": (str(prompt_path.resolve().relative_to(ROOT))
+                                    if ROOT in prompt_path.resolve().parents else str(prompt_path))}
     if not prompt_path.is_file():
+        coverage["reason"] = ("The local audio release has no prompt files. Supply a verified "
+                              "recording-to-prompt map; sequence numbers alone do not establish content.")
         write_json(DEST / "coverage.json", coverage)
         return coverage
     prompt_map = pd.read_csv(prompt_path)
@@ -141,17 +149,57 @@ def run(prompt_path: Path = PROMPT_MAP) -> dict:
     coverage.update(annotated_recordings=len(aligned),
                     annotated_speakers=int(aligned.physical_speaker_id.nunique()),
                     annotation_sha256=sha256(prompt_path))
+    audit_path = DEST / "source_alignment_audit.json"
+    if audit_path.is_file() and prompt_path.resolve() == PROMPT_MAP.resolve():
+        audit = read_json(audit_path)
+        if (audit["matched_recordings"] != len(aligned)
+                or audit["mapping_sha256"] != coverage["annotation_sha256"]):
+            raise ValueError("Prompt map differs from source alignment audit")
+        coverage["annotation_source_url"] = audit["source_url"]
+        coverage["annotation_source_sha256"] = audit["source_sha256"]
     if set(aligned.physical_speaker_id) != set(full.physical_speaker_id):
         coverage["status"] = "incomplete_speaker_annotation"
         write_json(DEST / "coverage.json", coverage)
         return coverage
+    mix_rows = []
+    for mic in ("all", "array", "head"):
+        source_part = full if mic == "all" else full[full.mic_type == mic]
+        annotated_part = aligned if mic == "all" else aligned[aligned.mic_type == mic]
+        for (speaker, label), group in annotated_part.groupby(["physical_speaker_id", "label"]):
+            n_full = int((source_part.physical_speaker_id == speaker).sum())
+            n_words = int((group.prompt_type == "word").sum())
+            n_multiword = int((group.prompt_type == "multiword").sum())
+            mix_rows.append({"microphone": mic, "physical_speaker_id": speaker,
+                             "label": int(label), "full_recordings": n_full,
+                             "annotated_recordings": len(group),
+                             "annotation_fraction": len(group) / n_full,
+                             "word_recordings": n_words,
+                             "multiword_recordings": n_multiword,
+                             "multiword_fraction": n_multiword / len(group)})
+    mix = pd.DataFrame(mix_rows)
+    write_csv(DEST / "original_prompt_mix_by_speaker.csv", mix)
+    mix_group = mix.groupby(["microphone", "label"], as_index=False).agg(
+        n_speakers=("physical_speaker_id", "nunique"),
+        full_recordings=("full_recordings", "sum"),
+        annotated_recordings=("annotated_recordings", "sum"),
+        word_recordings=("word_recordings", "sum"),
+        multiword_recordings=("multiword_recordings", "sum"),
+        mean_speaker_multiword_fraction=("multiword_fraction", "mean"),
+        min_speaker_multiword_fraction=("multiword_fraction", "min"),
+        max_speaker_multiword_fraction=("multiword_fraction", "max"))
+    mix_group["pooled_multiword_fraction"] = (mix_group.multiword_recordings
+                                               / mix_group.annotated_recordings)
+    mix_group["annotation_fraction"] = (mix_group.annotated_recordings
+                                         / mix_group.full_recordings)
+    write_csv(DEST / "original_prompt_mix_by_group.csv", mix_group)
     subset = select_common_prompts(aligned, set(full.physical_speaker_id))
     coverage.update(status="aligned",
                     shared_prompts=int(subset.prompt_key.nunique()), matched_recordings=len(subset),
                     retained_fraction=float(len(subset) / len(full)),
                     original_recordings_per_speaker_mean=float(len(full) / 15),
                     matched_recordings_per_speaker=int(subset.prompt_key.nunique()),
-                    microphone_policy="head preferred, then session/source ID; one recording per speaker/prompt")
+                    microphone_policy="single microphone maximizing all-speaker common prompts; one recording per speaker/prompt",
+                    matched_microphone=str(subset.mic_type.iloc[0]) if len(subset) else None)
     coverage["matched_prompt_types"] = subset.drop_duplicates("prompt_key").prompt_type.value_counts().to_dict()
     write_json(DEST / "coverage.json", coverage)
     write_csv(DEST / "aligned_recordings.csv", aligned)
@@ -180,16 +228,39 @@ def run(prompt_path: Path = PROMPT_MAP) -> dict:
     for name in ("raw", "preprocessed"):
         table = speaker_features(subset, name + "_seconds")
         table["duration_basis"] = name
+        table["arm"] = "duration_" + name
+        tables.append(table)
+    for prompt_type, arm in (("word", "duration_raw_word"),
+                             ("multiword", "duration_raw_multiword")):
+        table = speaker_features(subset[subset.prompt_type == prompt_type], "raw_seconds")
+        table["duration_basis"] = "raw"
+        table["arm"] = arm
         tables.append(table)
     write_csv(DEST / "speaker_duration_features.csv", pd.concat(tables, ignore_index=True))
+    distribution = []
+    for prompt_type, group in (("all", subset),
+                               ("word", subset[subset.prompt_type == "word"]),
+                               ("multiword", subset[subset.prompt_type == "multiword"])):
+        for label, part in group.groupby("label"):
+            duration = part.raw_seconds.to_numpy(dtype=float)
+            distribution.append({
+                "prompt_type": prompt_type, "label": int(label),
+                "n_speakers": part.physical_speaker_id.nunique(),
+                "recordings_per_speaker": int(len(part) / part.physical_speaker_id.nunique()),
+                "n_recordings": len(part), "mean_seconds": float(duration.mean()),
+                "sd_seconds": float(duration.std(ddof=0)),
+                **{f"p{int(q*100):02d}_seconds": float(np.quantile(duration, q))
+                   for q in (.05, .25, .5, .75, .95, .99)},
+            })
+    write_csv(DEST / "duration_distribution.csv", pd.DataFrame(distribution))
     scores = []
     for table in tables:
-        name = table.duration_basis.iloc[0]
+        name = table.arm.iloc[0]
         outer, inner = duration_oof(table, backbone)
-        outer["arm"] = "duration_" + name
-        inner["arm"] = "duration_" + name
+        outer["arm"] = name
+        inner["arm"] = name
         scores.append(outer)
-        write_csv(DEST / f"duration_{name}_inner_oof.csv", inner)
+        write_csv(DEST / f"{name}_inner_oof.csv", inner)
     speech = np.load(FROZEN / "features/speech_embeddings.npy", mmap_mode="r")
     acoustic = np.load(FROZEN / "features/acoustic_features.npy", mmap_mode="r")
     positions = subset.frozen_index.to_numpy(dtype=int)
@@ -214,6 +285,8 @@ def run(prompt_path: Path = PROMPT_MAP) -> dict:
     write_csv(DEST / "per_seed_metrics.csv", per_seed)
     comparisons = []
     for first, second in (("duration_raw", "duration_original"),
+                          ("duration_raw_word", "duration_original"),
+                          ("duration_raw_multiword", "duration_original"),
                           ("duration_preprocessed", "duration_raw"),
                           ("wavlm_matched", "duration_raw"),
                           ("wavlm_matched", "wavlm_original")):

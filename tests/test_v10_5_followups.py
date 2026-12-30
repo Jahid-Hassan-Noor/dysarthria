@@ -50,6 +50,16 @@ class PromptTests(unittest.TestCase):
         selected = select_common_prompts(align_prompts(self.meta, mapping), {"C1", "D1"})
         self.assertEqual(set(selected.prompt_key), {"one"})
 
+    def test_one_microphone_is_shared_by_every_speaker(self):
+        mapping = self.meta[["source_id"]].copy()
+        mapping["transcript"] = mapping.source_id.str.split("-").str[1]
+        aligned = align_prompts(self.meta, mapping)
+        aligned = aligned[~aligned.source_id.eq("D1-two-head")]
+        selected = select_common_prompts(aligned, {"C1", "D1"})
+        self.assertEqual(len(selected), 4)
+        self.assertEqual(set(selected.mic_type), {"array"})
+        self.assertEqual(set(selected.prompt_key), {"one", "two"})
+
 
 class BackgroundTests(unittest.TestCase):
     def test_foreground_duration_clipping_and_sham_identity(self):

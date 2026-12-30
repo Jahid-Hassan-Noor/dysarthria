@@ -5,8 +5,8 @@
   "seeds": [42, 43, 44, 45, 46],
   "bootstrap": "2000 diagnosis-stratified physical-speaker draws; same sampled people reused across five seeds; RNG 20261021",
   "prompt_match": {
-    "annotation": "Verified source_id or relative_path to prompt_id and/or transcript mapping required. Never infer prompt identity from recording sequence number.",
-    "matching": "Only prompts available for every TORGO physical speaker; one recording per speaker and prompt, head microphone preferred, then session and source ID order.",
+    "annotation": "Pinned jindaznb/np-torgo text index SHA-256 b07df83c13ce4a3f114dbf1d469419b234716974df1f83d6e1f2c44a0ac5cc47; join by complete original speaker/session/microphone/utterance path identity to frozen mirror WAV paths. Never infer prompt identity from a cross-speaker recording sequence number. Source is a third-party index of TORGO prompt text; 1,236 frozen recordings lack an annotation.",
+    "matching": "Only exact normalized prompt texts available for every TORGO physical speaker on one microphone; choose the microphone with the most such prompts without using labels; one recording per speaker/prompt in session and source-ID order. Report all, word-only and multiword-only subsets, each with identical prompts and recording counts per speaker.",
     "duration": "Compare source frames/sample rate with the frozen V8 mono-resample-trim-normalize-gate-center-crop waveform duration.",
     "baseline": "Original four duration statistics; fixed StandardScaler and class-balanced C=1 logistic regression; saved five outer and three inner grouped physical-speaker folds; threshold selected only on inner OOF predictions.",
     "wavlm": "Subset frozen WavLM features and score with the corresponding saved outer-fold head and locked threshold. No speech-model training.",

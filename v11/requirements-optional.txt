@@ -1,0 +1,3 @@
+# Exact optional package pins pending platform validation; do not install into frozen venv.
+transformers
+opensmile

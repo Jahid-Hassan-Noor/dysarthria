@@ -1,0 +1,5 @@
+{
+  "code": "1c0e526dad61a5ad8c575eb579582a6b5b5aeacf3fbf525c7aad02b582a4840e",
+  "scope": "existing cached baseline models; exploratory recording-level split warning, LOSO, test-only budgets and label-informed diagnostic subset",
+  "splits": "c04e10d4e15a4c7c1307e11029ee33c5cedb003890dbb9b1f3c7db8ef1586380"
+}

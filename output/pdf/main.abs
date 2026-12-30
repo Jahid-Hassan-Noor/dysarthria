@@ -1,0 +1,30 @@
+\textbf{Background and objective:} Duration and recording conditions may
+predict dysarthria. We distinguish cue-only numerical
+matching from trained-detector response and reliance during ordinary speech.
+
+\textbf{Methods:} A frozen WavLM Base encoder and speaker-attention head were
+assessed on 15 TORGO speakers by nested speaker-grouped cross-validation over
+five seeds, then used in a locked cross-corpus evaluation on 28 UA-Speech speakers. Cue-only
+classifiers, paired speaker-bootstrap comparisons, silence-only scoring and
+time-stretching with processing controls probed different shortcut claims.
+
+\textbf{Results:} Detector area under the receiver operating characteristic
+curve (ROC-AUC) was 0.850 for pooled held-out TORGO predictions from different
+fold models, not one deployed model, and 0.966 in the UA-Speech fixed-model
+transfer test. Duration-only
+ROC-AUC was 0.964 on the original unmatched TORGO inventory and 1.000 on
+UA-Speech. The TORGO paired
+detector-minus-duration difference was $-0.114$ (95\% interval $-0.304$ to
+0.054), permitting a detector advantage despite the numerical ordering.
+In an exploratory joint restriction to 87 shared prompts, the array
+microphone and equal recording counts, TORGO duration ROC-AUC was 0.825
+(paired change $-0.139$; interval $-0.393$ to 0.057).
+Silence-only detector ROC-AUC was 0.461 on TORGO and 0.927 on UA-Speech; a
+separately trained TORGO low-energy head reached 0.804. Vocoder processing
+alone moved detector scores more than slowing did. UA-Speech specificity was
+13/13 controls (exact 95\% lower bound 0.753).
+
+\textbf{Conclusions:} Duration numerically matches or exceeds detector
+ranking, but the paired interval does not establish equivalence. Silence-only
+discrimination does not establish background reliance during ordinary speech;
+processing effects leave reliance on natural speaking rate unresolved.

@@ -1,0 +1,7 @@
+{
+  "max_absolute_probability_difference": 8.776674120802852e-08,
+  "n_rows": 140,
+  "passed": true,
+  "scope": "locked M3 cached inference only",
+  "tolerance": 1e-05
+}

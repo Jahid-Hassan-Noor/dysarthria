@@ -158,16 +158,32 @@
     "recordings_per_speaker": 3
   },
   "prompt_match": {
-    "annotation_path": "/Users/Noor/Documents/projects/dysarthia/v10/v10.5/torgo_prompts.csv",
+    "annotated_recordings": 16394,
+    "annotated_speakers": 15,
+    "annotation_path": "v10/v10.5/torgo_prompts.csv",
+    "annotation_sha256": "43e2fc9a4ff0aa5cce6fee8a62df821048f9380557c20cebf8fb1fcb70a81a71",
+    "annotation_source_sha256": "b07df83c13ce4a3f114dbf1d469419b234716974df1f83d6e1f2c44a0ac5cc47",
+    "annotation_source_url": "https://huggingface.co/datasets/jindaznb/np-torgo/resolve/c8727bcc236e546df3bc8551a67f71e1c1596408/torgo%20%281%29.csv",
+    "matched_microphone": "array",
+    "matched_prompt_types": {
+      "multiword": 13,
+      "word": 74
+    },
+    "matched_recordings": 1305,
+    "matched_recordings_per_speaker": 87,
+    "microphone_policy": "single microphone maximizing all-speaker common prompts; one recording per speaker/prompt",
     "n_speakers": 15,
-    "reason": "The local TORGO audio release and frozen metadata contain no verified prompt IDs or transcripts. Recording sequence numbers cannot establish shared spoken content.",
+    "original_recordings_per_speaker_mean": 1175.3333333333333,
+    "retained_fraction": 0.07402155416903006,
+    "shared_prompts": 87,
     "source_recordings": 17630,
-    "status": "awaiting_prompt_annotations"
+    "stacking": "not_estimable: matched-subset inner-fold WavLM predictions are not available; original full-recording inner scores are not interchangeable",
+    "status": "complete"
   },
   "report": {
     "TORGO": "complete",
     "UASpeech": "complete",
     "designation": "exploratory follow-up analyses",
-    "prompt_match": "awaiting_prompt_annotations"
+    "prompt_match": "complete"
   }
 }

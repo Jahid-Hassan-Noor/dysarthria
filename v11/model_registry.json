@@ -1,0 +1,185 @@
+[
+  {
+    "checkpoint_identifier": "WAVLM_BASE",
+    "checkpoint_sha256": "ee69baa3f5f2dd37493516acd5a5018797dd9fa25fedafc6c7f7ce53e7bd6ce3",
+    "execution_code": "v11/features/frozen.py",
+    "id": "M01",
+    "n_verified_common_settings": 4,
+    "name": "Frozen WavLM Base",
+    "note": "Historical locked-head checks and common WavLM mean protocol; matched full model comparison pending",
+    "parameters": 94381168,
+    "preprocessing": "frozen V8/V10 cache; UA normalized M3",
+    "status": "PARTIAL",
+    "trainable_encoder_parameters": 0,
+    "verified_common_settings": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ]
+  },
+  {
+    "blocker": "checkpoint absent or no verified run; prior DNS failure",
+    "checkpoint_identifier": "WAVLM_LARGE",
+    "execution_code": "v11/encoders/frozen.py",
+    "id": "M02",
+    "n_verified_common_settings": 0,
+    "name": "Frozen WavLM Large",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "M01 real-weight interface only",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "checkpoint absent or no verified run; prior DNS failure",
+    "checkpoint_identifier": "WAV2VEC2_BASE",
+    "execution_code": "v11/encoders/frozen.py",
+    "id": "M03",
+    "n_verified_common_settings": 0,
+    "name": "Frozen wav2vec 2.0 Base",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "M01 real-weight interface only",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "checkpoint absent or no verified run; prior DNS failure",
+    "checkpoint_identifier": "WAV2VEC2_LARGE",
+    "execution_code": "v11/encoders/frozen.py",
+    "id": "M04",
+    "n_verified_common_settings": 0,
+    "name": "Frozen wav2vec 2.0 Large",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "M01 real-weight interface only",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "checkpoint absent or no verified run; prior DNS failure",
+    "checkpoint_identifier": "HUBERT_BASE",
+    "execution_code": "v11/encoders/frozen.py",
+    "id": "M05",
+    "n_verified_common_settings": 0,
+    "name": "Frozen HuBERT Base",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "M01 real-weight interface only",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "checkpoint absent or no verified run; prior DNS failure",
+    "checkpoint_identifier": "HUBERT_LARGE",
+    "execution_code": "v11/encoders/frozen.py",
+    "id": "M06",
+    "n_verified_common_settings": 0,
+    "name": "Frozen HuBERT Large",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "M01 real-weight interface only",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "optional package or verified run unavailable",
+    "checkpoint_identifier": "openai/whisper-base",
+    "execution_code": "v11/encoders/optional.py",
+    "id": "M07",
+    "n_verified_common_settings": 0,
+    "name": "Frozen Whisper encoder",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "not tested",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "CUDA and scratch requirements; full scientific run not tested",
+    "checkpoint_identifier": "WAVLM_BASE",
+    "execution_code": "v11/training/finetune.py",
+    "id": "M08",
+    "n_verified_common_settings": 0,
+    "name": "Fully fine-tuned WavLM Base",
+    "note": "CUDA and storage unavailable; matched training implementation exists",
+    "smoke": "real-weight synthetic waveform backward passed; full run not validated",
+    "status": "BLOCKED",
+    "trainable_parameters_in_smoke": 94381937,
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "CUDA and scratch requirements; full scientific run not tested",
+    "checkpoint_identifier": "WAVLM_BASE",
+    "execution_code": "v11/training/finetune.py",
+    "id": "M09",
+    "n_verified_common_settings": 0,
+    "name": "LoRA fine-tuned WavLM Base",
+    "note": "CUDA and storage unavailable; matched training implementation exists",
+    "smoke": "LoRA real WavLM backward passed",
+    "status": "BLOCKED",
+    "trainable_parameters_in_smoke": 738049,
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "optional package or verified run unavailable",
+    "checkpoint_identifier": "eGeMAPSv02",
+    "execution_code": "v11/encoders/optional.py",
+    "id": "M10",
+    "n_verified_common_settings": 0,
+    "name": "openSMILE eGeMAPS",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "not tested",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "blocker": "optional package or verified run unavailable",
+    "checkpoint_identifier": "ComParE_2016",
+    "execution_code": "v11/encoders/optional.py",
+    "id": "M11",
+    "n_verified_common_settings": 0,
+    "name": "openSMILE ComParE",
+    "note": "Exact checkpoint or optional dependency required",
+    "smoke": "not tested",
+    "status": "BLOCKED",
+    "verified_common_settings": []
+  },
+  {
+    "checkpoint_identifier": "frozen V8 13 mean+SD",
+    "id": "M12",
+    "n_verified_common_settings": 4,
+    "name": "MFCC baseline",
+    "note": "Completed source-only common protocol settings; not full roadmap coverage",
+    "status": "VALIDATED",
+    "verified_common_settings": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ]
+  },
+  {
+    "checkpoint_identifier": "raw four-statistic",
+    "id": "M13",
+    "n_verified_common_settings": 4,
+    "name": "Recording-duration baseline",
+    "note": "Completed source-only common protocol settings; not full roadmap coverage",
+    "status": "VALIDATED",
+    "verified_common_settings": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ]
+  },
+  {
+    "checkpoint_identifier": "raw and fixed V8 spectral descriptors",
+    "id": "M14",
+    "n_verified_common_settings": 4,
+    "name": "Recording-level descriptor baseline",
+    "note": "Completed source-only common protocol settings; not full roadmap coverage",
+    "status": "VALIDATED",
+    "verified_common_settings": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ]
+  }
+]

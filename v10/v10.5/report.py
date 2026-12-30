@@ -57,6 +57,7 @@ def main() -> dict:
         if frames:
             write_csv(tables / filename, pd.concat(frames, ignore_index=True))
     source_paths = [HERE / name for name in ("analysis_plan.json", "support.py", "prompt_match.py",
+                                             "build_torgo_prompt_map.py",
                                              "background_intervention.py", "figures.py", "report.py",
                                              "run_v10_5.py")]
     source_paths += [ROOT / "v10/v10.4/source_manifest.json",

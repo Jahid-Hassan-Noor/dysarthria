@@ -1,0 +1,4 @@
+# M10/M11 acoustic baselines (required only for these models)
+opensmile>=2.5,<3
+# Notebook progress widgets; not required for numerical results
+ipywidgets>=8,<9

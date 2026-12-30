@@ -1,0 +1,14 @@
+{
+  "aggregation": "mean over utterances of existing layer frame mean+SD",
+  "layers": "last four",
+  "serialized_sha256": "47c1a50b57487a48cf84afa3d9b831292066cf061f2e92ba3b015b0d75a89adf",
+  "shape": [
+    43,
+    4,
+    1536
+  ],
+  "source_sha256": {
+    "TORGO": "243f10b299d3cb1f98256e97c4784fe260152ee3d5592a310335906b3e216374",
+    "UA-Speech": "a77bc4562861121d1fe646d5065d3b8b355a9d3fffe2036a00c646d05adbff2e"
+  }
+}

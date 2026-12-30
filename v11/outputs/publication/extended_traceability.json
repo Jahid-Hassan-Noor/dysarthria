@@ -1,0 +1,55 @@
+{
+  "figures": {
+    "fig07_duration_projection": {
+      "csv": "65b6f4cb192ea2fe726d9032a53a6dd2db8ecb28dd682041493dfcf123c26521",
+      "pdf": "aa642b46a461e9ae8698fbe68e29a31c0abb728e1582ef660959497b83d53b6b",
+      "png": "dc1fb2639f5d2e01176dc9939042928002026ac8cdd9752a18a28184da5fe495"
+    },
+    "fig08_incremental_value": {
+      "csv": "fb68812eb7fc398ff45bbda64dbcc2e03eff03f292dff57c464ec07d5b2e2e4a",
+      "pdf": "52b367557ca8b87a9a88409d073a196c808e69da14fb78d0b8f2c6abf6cd57cc",
+      "png": "61a659227cb64eec1bed3a2fdd5c6b2c8ca0c6f9e7ebd99339804ac19e362820"
+    },
+    "fig09_split_leakage": {
+      "csv": "a8baebf70dd7e9f035180093f541d8d3059c5079e8b56eabc3fa3b64b4477448",
+      "pdf": "a0a35a8814145f4c71bf4f229710f989c3dbedec444ffbf0f8a0c8ee3b2b91a5",
+      "png": "0346cf43394dec8a7d7cc9bbafcaebcf7f6d353aa367e0b90146ec04772722a2"
+    },
+    "fig10_failure_agreement": {
+      "csv": "94b2fda1560c50a85de9b032d9b106f1d65269ef74e71a14a74a1349b63271c1",
+      "pdf": "c73e3bbfef8bfc859f541253c93b6af109cf87fef4403209d7797ef1439ce96b",
+      "png": "996456eecff9f9cedcfb7391e17f921c91146789579019e8aa0e73961c458e5f"
+    },
+    "fig11_intelligibility": {
+      "csv": "8a0cd4c8844eae96847b9bdad7c515c88799faf8bfaafddc34fbc01f275115a5",
+      "pdf": "337d8fc5c675b3cc08c8871f41b36f71974bb7ee8a68815378624065a5d7f25d",
+      "png": "59ad50464504f2d1aa77e274700f80405ac67dac07656cee1ba387e111c8252a"
+    },
+    "fig12_padding_dose": {
+      "csv": "8aac3ecc475c42d5aafa297655e6f97310885ed2c6aff421dbbb561f4b1afb67",
+      "pdf": "6755fba1c0e36747973513ef7d09ce11b93e0d411e1d07391568b37a4a626b24",
+      "png": "373e8c3f669f7f9ab8e48e26b099029edb21f58809c546ccdb36a270df96228b"
+    },
+    "fig13_recording_budgets": {
+      "csv": "89c646035532f524c0d54828b4f3537da701c095ee5ec4f3db2f367bdf07a7f5",
+      "pdf": "1462002a4228cbd0dd2de2b3833004262a6a99a6625493b772a2a45ceb404560",
+      "png": "b13e4d7c274841eda8cfcfa1bffb0c822215b99062ca66b47b689f4241ddeecf"
+    }
+  },
+  "inputs": {
+    "duration_projection.csv": "513c728b80e977b6e8078559fd12c7e2d9411c0a0a63a953d34eaa9cdce596af",
+    "failure_agreement.csv": "c6642087885b731a8915971fc9895ac421b87c2be23319e750e160ff9306f75a",
+    "incremental_auc.csv": "85f69f8bde818cf3042a32a601de5c955a8bd745dd2cc4eb58f32e00b2ab660f",
+    "intelligibility_errors.csv": "8a0cd4c8844eae96847b9bdad7c515c88799faf8bfaafddc34fbc01f275115a5",
+    "loso.csv": "210c34a1a2107862c57aa713b403fefdcbca6c968160af86f4418dfe938dce86",
+    "padding_effects.csv": "5666baf5156532bddb4c24ca1f341c2c554431b20452a40d4df2e28c8ad85891",
+    "padding_logit_ci.csv": "c7bf61fd1676449d596422e39fc9222766aadf26a9f30f5a9be35532617f810a",
+    "padding_metrics.csv": "654d8712b9a7ddd334c56ee6845ec493aa3b39772eb62491da9872c45d83a28a",
+    "padding_monotonicity.csv": "f3fc7146a868b7f745f565ad9ba322f3caa45b03f59b4306b3d879cfc22696bb",
+    "paired_auc.csv": "792d1c821b92ab8bb16d47d768c2f5762fe46be461d363c5ee51b1dedc41e1b3",
+    "recording_budget.csv": "84443022be41202fe7d0f32d0d859574e095fb8a6dcf6b1ee2806594c10e4c46",
+    "sex_stratified_errors.csv": "7b0e6ca53fd6fa334cc15bdbb21ed331511b1c590bccb193bd68431d536299f9",
+    "threshold_sensitivity.csv": "728663629c5df59f30292a885d65c4660110b6ae76ad26745e9176d5905ff675",
+    "utterance_split_diagnostic.csv": "79fae18729644e5b8d2e816693c06d969ea1b6d7c71ebfc5df449a5fa94f2b31"
+  }
+}

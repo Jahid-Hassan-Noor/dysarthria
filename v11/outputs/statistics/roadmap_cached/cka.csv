@@ -1,0 +1,11 @@
+model_a,model_b,layer_a,layer_b,cka,n_recordings,scope
+M01,M01,1,1,1.0000000000000002,1290,last-four cached layers
+M01,M01,1,2,0.9840900993620724,1290,last-four cached layers
+M01,M01,1,3,0.9701409240844815,1290,last-four cached layers
+M01,M01,1,4,0.948172577146853,1290,last-four cached layers
+M01,M01,2,2,0.9999999999999997,1290,last-four cached layers
+M01,M01,2,3,0.9799164902382737,1290,last-four cached layers
+M01,M01,2,4,0.9475507394545536,1290,last-four cached layers
+M01,M01,3,3,1.0,1290,last-four cached layers
+M01,M01,3,4,0.9708421781126985,1290,last-four cached layers
+M01,M01,4,4,1.0,1290,last-four cached layers

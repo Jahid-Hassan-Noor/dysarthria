@@ -1,0 +1,5 @@
+setting,n_paired_speakers,opposite_minus_same_abs_shift,scope
+E01,9,0.05364880487966265,"diagnosis-aware diagnostic intervention; donor selection matched corpus/mic, quiet mask is proxy"
+E02,14,0.000550279659197834,"diagnosis-aware diagnostic intervention; donor selection matched corpus/mic, quiet mask is proxy"
+E03,14,0.05415448603983935,"diagnosis-aware diagnostic intervention; donor selection matched corpus/mic, quiet mask is proxy"
+E04,9,-0.06683867872475038,"diagnosis-aware diagnostic intervention; donor selection matched corpus/mic, quiet mask is proxy"

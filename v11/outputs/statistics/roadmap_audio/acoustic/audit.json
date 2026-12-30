@@ -1,0 +1,10 @@
+{
+  "checkpoint": "fixed cepstral spectral summaries",
+  "code": "3607054f5450975b48df60a54245e8189da8427a6449e2c43665ff5176c4f6d8",
+  "model": "acoustic",
+  "recordings": 86,
+  "scope": "exploratory small recording sample; acoustic baseline distinct from M12; energy gate not independent speech validation; no causal claim",
+  "source_manifest": "16178b70df6ce41c6ce53612ada19c0aeeaf12a064b016a389e3d2421daebbed",
+  "speakers": 43,
+  "splits_sha256": "c04e10d4e15a4c7c1307e11029ee33c5cedb003890dbb9b1f3c7db8ef1586380"
+}

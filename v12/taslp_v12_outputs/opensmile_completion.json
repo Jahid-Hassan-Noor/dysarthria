@@ -1,0 +1,41 @@
+{
+  "audio_signature": "572d37ca2dfa1102bf37203dd913a33bd649cf7771397334bf69cc6440215ecc",
+  "cohort_signature": "8ac3b9dc6032d6b43c2070c1988bd81eadeca687740b382dc04b0eb3b7f5e493",
+  "dependencies": {
+    "audeer": "2.7.1",
+    "audformat": "1.4.4",
+    "audinterface": "1.4.0",
+    "audiofile": "1.6.1",
+    "audmath": "1.4.5",
+    "audobject": "0.7.13",
+    "audresample": "1.3.6",
+    "librosa": "1.0.0",
+    "numpy": "2.5.3",
+    "opensmile": "2.6.0",
+    "pandas": "3.0.5",
+    "soundfile": "0.14.0"
+  },
+  "models": {
+    "M10": {
+      "feature_width": 88,
+      "migrated_shards": 274,
+      "plan_key": "9608df2de36f5483fbcbb88e83871fb36181a1ba95c0ead795c7b57f3d74206e",
+      "recipe_key": "581407be0c821029b07f5b82bc07156098467f690258ad1d99fc7d066fb03ef3",
+      "recordings": 38756,
+      "repaired_recordings": 31,
+      "shards": 606
+    },
+    "M11": {
+      "feature_width": 6373,
+      "migrated_shards": 274,
+      "plan_key": "5fff1492d7dabcba6e188c965675c4dcd6b076dfe410af45420f6b6127058b42",
+      "recipe_key": "81affd9bfe381a88bfdd15c6647680bbf2a9477c76ef33500d75310b0f6d14f2",
+      "recordings": 38756,
+      "repaired_recordings": 31,
+      "shards": 606
+    }
+  },
+  "padding_policy": "original finite functionals unchanged; all-NaN clips below 1600 samples zero-padded to 1600; otherwise fail",
+  "sample_rate": 16000,
+  "unique_repaired_recordings": 31
+}
